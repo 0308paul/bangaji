@@ -194,6 +194,19 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
 .textout { margin: 0; white-space: pre-wrap; font-family: var(--font); font-size: 14px; line-height: 1.75; background: var(--card); border-radius: 14px; padding: 14px 16px; max-height: 50vh; overflow: auto; }
 .confirm { padding: 12px; border-radius: 14px; background: var(--sun-soft); color: var(--warn); font-size: 14.5px; font-weight: 500; display: grid; gap: 10px; }
 .example-note { font-size: 13px; color: var(--ink-2); text-align: center; }
+.drive-set { border-top: 1px dashed var(--line); padding-top: 12px; }
+.drive-set > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; }
+.drive-set > summary::-webkit-details-marker { display: none; }
+.drive-set > summary span { font-size: 12.5px; font-weight: 700; padding: 2px 10px; border-radius: 999px; background: var(--bg); color: var(--ink-2); }
+.drive-set > summary span.on { background: var(--leaf-soft); color: var(--leaf); }
+.drive-body { display: grid; gap: 12px; margin-top: 12px; }
+.drive-steps { margin: 0; padding-left: 20px; display: grid; gap: 8px; font-size: 14px; color: var(--ink-2); }
+.drive-steps a { color: var(--eggplant); font-weight: 700; }
+.drive-steps b { color: var(--ink); }
+.drive-out { background: var(--leaf-soft); border-radius: 18px; padding: 16px; display: grid; gap: 10px; text-align: center; }
+.drive-out p { font-weight: 700; color: var(--leaf); }
+.drive-out a.link { font-size: 14px; color: var(--ink-2); }
+a.btn { text-decoration: none; }
 
 @media (max-width: 420px) {
   .paper { padding: 20px 14px 18px; }
@@ -246,6 +259,24 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
         <li><b>판단은 하지 않아요.</b> 계약 추천, 시세, 등기부등본 이야기는 빼요.</li>
       </ol>
       <p class="bring">챙길 것: 충전 80% 이상, 보조배터리, 휴대폰 충전기(콘센트 확인용), 덧신, 줄자(통화·실측 상품)</p>
+      <details class="drive-set" id="driveSet">
+        <summary>구글 드라이브 저장 설정 <span id="driveState">꺼짐</span></summary>
+        <div class="drive-body">
+          <ol class="drive-steps">
+            <li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener">script.google.com</a>에서 새 프로젝트를 만들어요. 컴퓨터에서 하는 게 편해요.</li>
+            <li><button type="button" class="mini-btn" id="gsCopy">스크립트 코드 복사</button> 를 누르고, 원래 있던 코드를 지운 뒤 붙여넣어요. 맨 위 <b>SECRET</b>에 나만 아는 비밀번호를 넣고 저장해요.</li>
+            <li><b>배포 → 새 배포 → 웹 앱</b>을 고르고, 실행은 <b>나</b>, 액세스는 <b>모든 사용자</b>로 배포해요. 권한 허용 창이 뜨면 허용해요.</li>
+            <li>나온 <b>웹 앱 URL</b>과 비밀번호를 아래에 넣고 저장해요. 휴대폰마다 한 번만 하면 돼요.</li>
+          </ol>
+          <div class="field"><label class="lab" for="driveUrl">웹 앱 URL</label><input class="inp" id="driveUrl" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off"></div>
+          <div class="field"><label class="lab" for="driveKey">비밀번호 (스크립트의 SECRET)</label><input class="inp" id="driveKey" type="password" autocomplete="off"></div>
+          <div class="btn-row">
+            <button type="button" class="btn" id="driveSaveCfg">설정 저장</button>
+            <button type="button" class="btn ghost" id="driveTest">연결 확인</button>
+          </div>
+          <p class="msg" id="driveCfgMsg" role="status" aria-live="polite"></p>
+        </div>
+      </details>
     </div>
   </details>
 
@@ -299,6 +330,15 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
 
   <section class="actions" id="out">
     <div class="missing" id="missing" hidden></div>
+    <button type="button" class="btn" id="driveBtn">구글 드라이브에 저장</button>
+    <div class="drive-out" id="driveOut" hidden>
+      <p>드라이브에 저장했어요</p>
+      <div class="btn-row">
+        <a class="btn kakao" id="driveImg" href="#" target="_blank" rel="noopener">확인서 열기</a>
+        <button type="button" class="btn ghost" id="driveCopy">링크 복사</button>
+      </div>
+      <a class="link" id="driveFolder" href="#" target="_blank" rel="noopener">드라이브 폴더와 방문 기록 시트 열기</a>
+    </div>
     <button type="button" class="btn kakao" id="imgBtn">확인서 이미지 만들기</button>
     <div class="shot" id="shot" hidden>
       <img id="shotImg" alt="방가지 현장 확인서 이미지">
@@ -750,12 +790,93 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
     else say(ok ? '글로 복사했어요. 카톡에 붙여넣으세요.' : '아래 글을 길게 눌러 복사해 주세요.');
   });
 
+  /* ---------- 구글 드라이브 저장 ---------- */
+  const DKEY = 'bangaji-drive';
+  let drive = { url: '', key: '' };
+  try { drive = Object.assign(drive, JSON.parse(localStorage.getItem(DKEY) || '{}')); } catch (e) { /* 무시 */ }
+  let lastLink = '';
+  const copyText = (text) => {
+    let ok = false;
+    try {
+      const ta = document.createElement('textarea'); ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select();
+      ok = document.execCommand('copy'); ta.remove();
+    } catch (e) { ok = false; }
+    if (!ok && navigator.clipboard) { navigator.clipboard.writeText(text).catch(() => {}); ok = true; }
+    return ok;
+  };
+  const syncDrive = () => {
+    const on = !!(drive.url && drive.key);
+    $('driveUrl').value = drive.url; $('driveKey').value = drive.key;
+    $('driveState').textContent = on ? '켜짐' : '꺼짐';
+    $('driveState').classList.toggle('on', on);
+    $('driveBtn').textContent = on ? '구글 드라이브에 저장' : '구글 드라이브 저장 설정하기';
+  };
+  $('driveSaveCfg').addEventListener('click', () => {
+    drive.url = $('driveUrl').value.trim(); drive.key = $('driveKey').value.trim();
+    try { localStorage.setItem(DKEY, JSON.stringify(drive)); } catch (e) { /* 무시 */ }
+    syncDrive();
+    $('driveCfgMsg').textContent = drive.url && drive.key ? '저장했어요. 연결 확인을 눌러보세요.' : 'URL과 비밀번호를 모두 넣어주세요.';
+  });
+  $('driveTest').addEventListener('click', async () => {
+    const url = $('driveUrl').value.trim();
+    if (!url) { $('driveCfgMsg').textContent = '웹 앱 URL을 먼저 넣어주세요.'; return; }
+    $('driveCfgMsg').textContent = '확인하는 중이에요…';
+    try {
+      const j = await (await fetch(url)).json();
+      $('driveCfgMsg').textContent = j && j.ok ? '연결됐어요. 이제 드라이브에 저장할 수 있어요.' : '응답이 이상해요. 배포 설정을 확인해 주세요.';
+    } catch (e) { $('driveCfgMsg').textContent = '연결하지 못했어요. URL이 /exec 로 끝나는지, 액세스가 모든 사용자인지 확인해 주세요.'; }
+  });
+  $('gsCopy').addEventListener('click', async () => {
+    try {
+      const code = await (await fetch('drive_save.gs.txt')).text();
+      $('driveCfgMsg').textContent = copyText(code) ? '스크립트 코드를 복사했어요. script.google.com에 붙여넣으세요.' : '복사하지 못했어요.';
+    } catch (e) { $('driveCfgMsg').textContent = '코드를 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'; }
+  });
+  $('driveBtn').addEventListener('click', async () => {
+    if (!(drive.url && drive.key)) {
+      $('prep').open = true; $('driveSet').open = true;
+      $('driveSet').scrollIntoView({ block: 'center' });
+      return;
+    }
+    if (!window.html2canvas) { say('이미지 기능을 불러오지 못했어요. 인터넷 연결을 확인해 주세요.'); return; }
+    $('driveBtn').disabled = true;
+    say('드라이브에 저장하고 있어요…');
+    try {
+      setMode('view', false); save();
+      if (document.fonts && document.fonts.ready) await document.fonts.ready;
+      const canvas = await html2canvas($('board'), { scale: 2, backgroundColor: '#F5F3F8', logging: false });
+      const c = counts(), i = state.info;
+      const payload = {
+        secret: drive.key, addr: i.addr.trim(), plan: (PLANS[i.plan] || PLANS.photo).name,
+        visit: i.start ? dateKo(i.start) : '', ok: c.ok, warn: c.warn, unk: c.unk,
+        text: makeText(), image: canvas.toDataURL('image/jpeg', 0.86)
+      };
+      const res = await fetch(drive.url, { method: 'POST', body: JSON.stringify(payload) });
+      const j = await res.json();
+      if (!j || !j.ok) throw new Error((j && j.error) || '저장하지 못했어요');
+      lastLink = j.imageUrl || j.textUrl || '';
+      $('driveImg').href = lastLink || '#';
+      $('driveFolder').href = j.folderUrl || '#';
+      $('driveOut').hidden = false;
+      say('드라이브에 저장했어요. 링크를 복사해서 고객에게 보내세요.');
+      $('driveOut').scrollIntoView({ block: 'center' });
+    } catch (e) {
+      say('저장하지 못했어요. ' + (e && e.message ? e.message + '. ' : '') + '설정의 URL과 비밀번호를 확인해 주세요.');
+    } finally { $('driveBtn').disabled = false; }
+  });
+  $('driveCopy').addEventListener('click', () => {
+    if (!lastLink) return;
+    say(copyText(lastLink) ? '확인서 링크를 복사했어요. 카톡에 붙여넣으세요.' : '링크를 길게 눌러 복사해 주세요.');
+  });
+  syncDrive();
+
   /* ---------- reset & example ---------- */
   $('resetBtn').addEventListener('click', () => { $('confirmBox').hidden = false; });
   $('resetNo').addEventListener('click', () => { $('confirmBox').hidden = true; });
   $('resetYes').addEventListener('click', () => {
     state = blank(); save();
-    $('confirmBox').hidden = true; $('shot').hidden = true; $('textOut').hidden = true; say('');
+    $('confirmBox').hidden = true; $('shot').hidden = true; $('textOut').hidden = true; $('driveOut').hidden = true; say('');
     $('prep').open = true;
     syncAll(); window.scrollTo({ top: 0 });
   });

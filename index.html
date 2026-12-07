@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>방가지 · 수지구청역 원룸 현장 확인 대행</title>
-<meta name="description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 확인서와 사진, 영상으로 보내드려요. 1회 39,000원부터, 결과 받고 결제.">
+<meta name="description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 확인서와 사진, 영상으로 보내드려요. 1회 39,000원부터.">
 <link rel="canonical" href="https://0308paul.github.io/bangaji/">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
@@ -14,7 +14,7 @@
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://0308paul.github.io/bangaji/">
 <meta property="og:title" content="방가지 | 방 보러 직접 가지 마세요">
-<meta property="og:description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 확인서와 사진, 영상으로 보내드려요. 1회 39,000원부터, 결과 받고 결제.">
+<meta property="og:description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 확인서와 사진, 영상으로 보내드려요. 1회 39,000원부터.">
 <meta property="og:image" content="https://0308paul.github.io/bangaji/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -30,6 +30,7 @@ img{max-width:100%}
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gaegu:wght@700&family=Jua&display=swap">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<link rel="stylesheet" href="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.css">
 <style>
 /* Layout: 애플식 세로 흐름. 맨 위는 하늘·동네 그림 위에 큰 제목, 그 아래 가지 셋이 길에 서 있는 장면. 섹션마다 큰 제목 하나와 큰 그림 하나, 흰 바탕과 연회색 바탕을 번갈아 쓰고 '안심' 구간만 검은 띠. 밝은 화면 하나로만 디자인 */
 :root {
@@ -121,7 +122,14 @@ section[id] { scroll-margin-top: 64px; }
 /* ---------- hero ---------- */
 .hero { padding-top: 4px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
 .hero-card { position: relative; overflow: hidden; border-radius: 32px; aspect-ratio: 3 / 2; min-height: 520px; max-height: 880px; background: #E7DDF3; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; transform-origin: 50% 85%; animation: drift 24s ease-in-out infinite alternate; }
+@keyframes drift { from { transform: scale(1); } to { transform: scale(1.045); } }
+.crew3d { position: absolute; z-index: 1; left: 50%; bottom: 5%; transform: translateX(-50%); height: 36%; display: flex; align-items: flex-end; gap: clamp(4px, 1.6vw, 22px); pointer-events: none; }
+.c3d { display: block; width: auto; filter: drop-shadow(0 14px 10px rgb(60 40 70 / .22)); transform-origin: 50% 100%; }
+.c3d.c-clip { height: 100%; animation: hop 2.6s ease-in-out infinite; }
+.c3d.c-cam { height: 82%; animation: sway 3.2s ease-in-out infinite; animation-delay: -.8s; }
+@keyframes hop { 0%, 100% { transform: translateY(0) rotate(0deg); } 40% { transform: translateY(-4%) rotate(-2deg); } 60% { transform: translateY(-4%) rotate(1.5deg); } }
+@keyframes sway { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2.5%); } }
 .cloud { position: absolute; z-index: 0; width: 120px; height: 38px; border-radius: 40px; background: #FFFFFF; opacity: .75;
   box-shadow: 34px -18px 0 4px #FFFFFF, 70px -6px 0 -2px #FFFFFF; }
 .cloud.c1 { top: 15%; left: 7%; }
@@ -154,9 +162,11 @@ br.m { display: none; }
 .stage { position: relative; display: flex; justify-content: center; padding-block: 12px 8px; overflow: clip; }
 .pal { position: absolute; z-index: 1; height: auto; }
 .pal-1 { left: calc(50% - 400px); top: 30px; width: 100px; transform: rotate(-14deg); filter: hue-rotate(28deg) saturate(.7) brightness(1.18); }
-.pal-2 { left: calc(50% - 290px); bottom: 0; width: 170px; transform: rotate(6deg); }
+.pal-2 { left: calc(50% - 300px); bottom: 0; width: 180px; animation: palL 3s ease-in-out infinite; }
+@keyframes palL { 0%, 100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-12px); } }
 .pal-3 { right: calc(50% - 410px); top: 90px; width: 120px; transform: scaleX(-1) rotate(12deg); filter: brightness(.82) saturate(1.1); }
-.pal-4 { right: calc(50% - 300px); bottom: 0; width: 140px; transform: scaleX(-1) rotate(-6deg); filter: hue-rotate(-18deg) saturate(.85) brightness(1.08); }
+.pal-4 { right: calc(50% - 300px); bottom: 10px; width: 160px; animation: palR 3.4s ease-in-out infinite; animation-delay: -1.2s; }
+@keyframes palR { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-10px); } }
 .phone {
   position: relative; z-index: 2; width: 300px; max-width: 80vw; aspect-ratio: 300 / 612;
   border-radius: 48px; background: #121016; padding: 10px;
@@ -382,7 +392,10 @@ br.m { display: none; }
 .ring-label { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; border-radius: 999px; padding: 5px 12px; font-family: var(--font); font-size: 13.5px; font-weight: 700; color: #FFFFFF; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .6); }
 .ring-label.z1 { background: var(--leaf); }
 .ring-label.z2 { background: #D98200; }
-.pin { display: inline-flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); }
+.pin { display: inline-flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); animation: drop .45s cubic-bezier(.2, 1.4, .5, 1) both; }
+@keyframes drop { from { transform: translate(-50%, -160%); opacity: 0; } to { transform: translate(-50%, -100%); opacity: 1; } }
+.rv.in { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(32px); } to { opacity: 1; transform: none; } }
 .pin span { background: var(--ink); color: #FFFFFF; border-radius: 999px; padding: 5px 12px; font-family: var(--font); font-size: 13.5px; font-weight: 700; white-space: nowrap; box-shadow: 0 8px 18px -8px rgb(0 0 0 / .6); }
 .pin i { width: 2px; height: 14px; background: var(--ink); }
 .pin b { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 3px solid #FFFFFF; margin-top: -2px; }
@@ -448,8 +461,11 @@ br.m { display: none; }
 .biz a { color: inherit; }
 .foot-note { margin-top: 10px; }
 .friends { display: flex; justify-content: center; align-items: flex-end; gap: clamp(2px, 2.5vw, 34px); height: clamp(96px, 13vw, 170px); overflow: hidden; }
-.friends img { height: 190%; width: auto; flex: none; transform: translateY(38%) rotate(var(--r)); filter: var(--f); }
-.friends img:nth-child(even) { transform: translateY(46%) scaleX(-1) rotate(var(--r)); }
+.friends img { height: 200%; width: auto; flex: none; transform: translateY(42%); }
+.friends .fr-a { animation: peekA 4s ease-in-out infinite; }
+.friends .fr-b { animation: peekB 4s ease-in-out infinite; animation-delay: -2s; }
+@keyframes peekA { 0%, 100% { transform: translateY(46%) rotate(-6deg); } 50% { transform: translateY(36%) rotate(-2deg); } }
+@keyframes peekB { 0%, 100% { transform: translateY(42%) rotate(5deg); } 50% { transform: translateY(32%) rotate(1deg); } }
 
 .mbar { display: none; }
 
@@ -477,7 +493,8 @@ br.m { display: none; }
 }
 @media (max-width: 699px) {
   .pal-1, .pal-3, .cloud.c1, .cloud.c3, .town .sign { display: none; }
-  .hero-card { aspect-ratio: 2 / 3; min-height: 0; max-height: none; }
+  .hero-card { aspect-ratio: 3 / 4; min-height: 0; max-height: none; }
+  .crew3d { height: 34%; bottom: 6%; }
   .cloud.c2 { top: 3%; right: 6%; transform: scale(.55); }
   .hero-cta .pill.big { min-height: 50px; padding: 0 20px; font-size: 15.5px; }
   .pal-2 { left: calc(50% - 215px); width: 110px; bottom: 20px; }
@@ -496,7 +513,7 @@ br.m { display: none; }
   .map-card { height: 460px; border-radius: 26px; }
   .cmp { padding: 24px 22px; }
   .foot { padding-bottom: 76px; }
-  .friends img:nth-child(n+6) { display: none; }
+
   .mbar {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
     align-items: center; justify-content: space-between; gap: 12px;
@@ -510,7 +527,8 @@ br.m { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float { animation: none; }
+  .float, .hero-img, .c3d, .pal, .friends img, .pin { animation: none !important; }
+  .rv.in { animation: none; }
   .chips-track { animation: none; width: auto; justify-content: center; }
   .chips { -webkit-mask-image: none; mask-image: none; }
   .chip-set { flex-wrap: wrap; justify-content: center; padding-right: 0; }
@@ -574,11 +592,13 @@ br.m { display: none; }
   <section class="hero" aria-label="방가지 소개">
     <div class="hero-card">
       <picture>
-        <source media="(max-width: 699px)" srcset="img/hero-tall.webp" type="image/webp">
-        <source media="(max-width: 699px)" srcset="img/hero-tall.jpg">
-        <source srcset="img/hero-wide.webp" type="image/webp">
-        <img class="hero-img" src="img/hero-wide.jpg" alt="카메라, 클립보드, 줄자를 든 가지 세 친구가 동네 길에 서 있어요" width="1536" height="1024" fetchpriority="high">
+        <source srcset="img/hero-bg.webp" type="image/webp">
+        <img class="hero-img" src="img/hero-bg.jpg" alt="" width="1536" height="1024" fetchpriority="high">
       </picture>
+      <div class="crew3d" role="img" aria-label="카메라와 클립보드를 든 가지 두 친구가 동네 길에 서 있어요">
+        <img class="c3d c-cam" src="img/gaji-camera.webp" alt="" width="382" height="640">
+        <img class="c3d c-clip" src="img/gaji.webp" alt="" width="409" height="640">
+      </div>
       <div class="hero-text">
         <h1>방 보러 직접<br>가지 마세요</h1>
         <p class="hero-sub">가지가 대신 갈게요</p>
@@ -600,10 +620,8 @@ br.m { display: none; }
       </div>
     </div>
     <div class="stage">
-      <img class="pal pal-1" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
       <img class="pal pal-2" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="pal pal-3" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="pal pal-4" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="pal pal-4" src="img/gaji-camera.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="phone" role="img" aria-label="카톡 대화 예시. 고객이 방 확인을 부탁하고, 방가지가 다녀와서 확인서와 사진 14장, 영상을 보내요">
         <div class="screen" aria-hidden="true">
           <div class="status"><span>9:41</span><span>●●●</span></div>
@@ -613,7 +631,7 @@ br.m { display: none; }
           </div>
           <div class="chat">
             <p class="msg me">수지구청역 근처 원룸 하나 봐주실 수 있나요? 매물 링크 보내드려요!</p>
-            <p class="msg them">네, 중개사님께 방문이랑 촬영 허락 받았어요. 12일 토요일 오후 2시에 다녀올게요.</p>
+            <p class="msg them">중개사님께 허락 받았어요. 12일 토요일 오후 2시로 확정됐어요. 입금 확인되면 그날 방문할게요!</p>
             <p class="msg them">다녀왔어요! 확인서랑 사진 14장, 영상 1분 보내드려요.</p>
             <div class="attach">
               <p class="attach-title">풍덕천동 302호 확인서</p>
@@ -659,7 +677,7 @@ br.m { display: none; }
   <section class="stats" aria-label="방가지 한눈에">
     <div class="wrap stats-in">
       <div class="stat-card">
-        <p class="big">30<small>가지+</small></p>
+        <p class="big" data-count="30">30<small>가지+</small></p>
         <h3>직접 해보고 확인합니다</h3>
         <p>수압, 온수, 배수부터 관리비까지<br>정해진 순서대로 확인합니다.</p>
       </div>
@@ -669,9 +687,9 @@ br.m { display: none; }
         <p>확인서와 사진, 영상을<br>방문 당일 카톡으로 보내드립니다.</p>
       </div>
       <div class="stat-card">
-        <p class="big">0<small>원</small></p>
-        <h3>선결제가 없습니다</h3>
-        <p>결과를 받아보신 뒤<br>계좌이체로 결제합니다.</p>
+        <p class="big">1<small>회</small></p>
+        <h3>방문 한 번에 한 번 결제</h3>
+        <p>방문 일정이 확정되면 결제합니다.<br>정기 결제는 없습니다.</p>
       </div>
     </div>
   </section>
@@ -937,7 +955,7 @@ br.m { display: none; }
       <div class="center-head">
         <p class="eyebrow">상품</p>
         <h2>필요한 만큼 골라서<br><em>한 번만</em> 결제하세요</h2>
-        <p class="lead">모든 상품은 방 한 곳, 1회 방문 기준입니다. <br class="d">정기 결제 없이 결과를 받아보신 뒤 결제합니다.</p>
+        <p class="lead">모든 상품은 방 한 곳, 1회 방문 기준입니다. <br class="d">방문 일정이 확정되면 결제하고, 결제 확인 후 방문합니다.</p>
       </div>
 
       <div class="buy">
@@ -1028,9 +1046,9 @@ br.m { display: none; }
             <pre class="apply-copy" id="applyCopy" hidden></pre>
             <ol class="flow4" aria-label="신청하면 이렇게 진행돼요">
               <li>카톡으로 주소와 날짜 보내기</li>
-              <li>금액과 일정 확정</li>
-              <li>방문하고 그날 결과 전달</li>
-              <li>결과 보고 계좌이체</li>
+              <li>집주인과 방문 일정 확정</li>
+              <li>계좌이체로 결제</li>
+              <li>결제 확인 후 방문, 당일 결과 전달</li>
             </ol>
           </div>
 
@@ -1132,8 +1150,8 @@ br.m { display: none; }
           </div>
           <div class="ncard-body">
             <small>결제</small>
-            <h3>결과를 보고 결제합니다</h3>
-            <p>확인서와 사진, 영상을 먼저 받아보신 뒤 계좌이체로 결제합니다.</p>
+            <h3>일정이 정해지면 결제합니다</h3>
+            <p>집주인, 중개사와 방문 일정이 확정되면 결제를 안내드리고, 입금이 확인되면 방문합니다.</p>
           </div>
         </article>
       </div>
@@ -1171,7 +1189,11 @@ br.m { display: none; }
           </details>
           <details>
             <summary>매달 돈이 나가나요?</summary>
-            <p>아니요. 신청할 때마다 한 번씩 결제하는 상품이에요. 결과를 받아보신 뒤 계좌이체로 결제해요.</p>
+            <p>아니요. 방문할 때마다 한 번씩 결제하는 상품이에요. 집주인과 방문 일정이 확정되면 계좌이체로 결제하고, 입금이 확인되면 방문해요.</p>
+          </details>
+          <details>
+            <summary>방문이 취소되면 어떻게 되나요?</summary>
+            <p>집주인이나 세입자 사정으로 방문이 취소되면 다른 날로 다시 잡아드리거나, 원하시면 결제한 금액을 전부 돌려드려요.</p>
           </details>
           <details>
             <summary>출장 지역 밖도 갈 수 있나요?</summary>
@@ -1224,25 +1246,21 @@ br.m { display: none; }
     </div>
   </div>
   <div class="friends" aria-hidden="true">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-9deg; --f:hue-rotate(30deg) saturate(.6) brightness(1.2)">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:5deg; --f:none">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-3deg; --f:saturate(.35) brightness(1.35)">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:2deg; --f:brightness(.85)">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-7deg; --f:hue-rotate(-20deg) brightness(1.08)">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:8deg; --f:hue-rotate(15deg) saturate(.8) brightness(1.12)">
-    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-4deg; --f:brightness(.9) saturate(1.2)">
+    <img src="img/gaji-camera.webp" alt="" loading="lazy" class="fr-a">
+    <img src="img/gaji.webp" alt="" loading="lazy" class="fr-b">
   </div>
 </footer>
 
 <div class="mbar">
   <div>
     <b>1회 39,000원부터</b>
-    <span>결과를 받고 결제해요</span>
+    <span>일정 확정 후 결제</span>
   </div>
   <a class="pill black" href="#buy">신청하기</a>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-gesture-handling@1.2.2/dist/leaflet-gesture-handling.min.js"></script>
 <script>
 (() => {
   // 카카오톡 채널 채팅 주소가 생기면 여기에 넣으세요. 예: 'https://pf.kakao.com/_xxxxxx/chat'
@@ -1360,7 +1378,7 @@ br.m { display: none; }
   };
   if (window.L) {
     try {
-      map = L.map('map', { scrollWheelZoom: false, dragging: !L.Browser.mobile, tap: false, zoomSnap: 0.25, zoomControl: false });
+      map = L.map('map', { zoomSnap: 0.25, zoomControl: false, tap: false, gestureHandling: !!window.leafletGestureHandling, gestureHandlingOptions: { text: { touch: '두 손가락으로 지도를 움직이거나 확대해 보세요', scroll: 'Ctrl을 누른 채 스크롤하면 지도가 확대·축소돼요', scrollMac: '⌘를 누른 채 스크롤하면 지도가 확대·축소돼요' }, duration: 1200 } });
       L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
       map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
@@ -1453,6 +1471,24 @@ br.m { display: none; }
     $('areaQ').value = b.dataset.q;
     $('areaForm').requestSubmit();
   }));
+  /* ---------- 움직임 ---------- */
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in'); io.unobserve(en.target);
+      const big = en.target.querySelector && en.target.querySelector('.big[data-count]');
+      if (big) {
+        const end = Number(big.dataset.count), unit = big.querySelector('small').outerHTML, t0 = performance.now();
+        const step = (t) => { const k = Math.min(1, (t - t0) / 900); big.innerHTML = Math.round(end * (1 - Math.pow(1 - k, 3))) + unit; if (k < 1) requestAnimationFrame(step); };
+        requestAnimationFrame(step);
+      }
+    }), { threshold: 0, rootMargin: '0px 0px 8% 0px' });
+    document.querySelectorAll('.center-head, .stat-card, .tl, .compare, .board, .feats, .buy, .map-shell, .ncards, .faq-wrap, .final .wrap').forEach((el) => {
+      if (el.getBoundingClientRect().top > window.innerHeight * 0.9) { el.classList.add('rv'); io.observe(el); }
+    });
+  }
+
   $('areaResult').addEventListener('click', (e) => {
     const a = e.target.closest('[data-pick]'); if (!a) return;
     const r = $('trip-' + a.dataset.pick);

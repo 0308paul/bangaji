@@ -1,0 +1,73 @@
+/**
+ * 방가지 현장 체크리스트 → 구글 드라이브 저장
+ *
+ * 체크리스트에서 "구글 드라이브에 저장"을 누르면 이 스크립트가 받아서
+ *  1) 내 드라이브의 '방가지 확인서' 폴더에 확인서 이미지와 글을 저장하고
+ *  2) '방가지 방문 기록' 시트에 한 줄씩 기록해요.
+ * 저장된 이미지는 "링크가 있는 사람은 보기"로 열려서, 링크를 고객에게 바로 보낼 수 있어요.
+ *
+ * 설정 방법은 체크리스트의 '구글 드라이브 저장' 안내를 따라 하세요.
+ */
+
+// ▼ 여기에 나만 아는 비밀번호를 정해서 넣으세요. 체크리스트 설정에도 똑같이 넣어요.
+const SECRET = '여기에-비밀번호-입력';
+
+const FOLDER_NAME = '방가지 확인서';
+const SHEET_NAME = '방가지 방문 기록';
+
+function doPost(e) {
+  try {
+    const data = JSON.parse(e.postData.contents);
+    if (!SECRET || SECRET === '여기에-비밀번호-입력' || data.secret !== SECRET) {
+      return json_({ ok: false, error: '비밀번호가 맞지 않아요' });
+    }
+    const folder = getFolder_();
+    const stamp = Utilities.formatDate(new Date(), 'Asia/Seoul', 'yyyy-MM-dd HHmm');
+    const base = (stamp + ' ' + (data.addr || '주소 없음')).replace(/[\\/:*?"<>|]/g, ' ').slice(0, 120);
+
+    let imageUrl = '';
+    if (data.image) {
+      const bytes = Utilities.base64Decode(String(data.image).split(',').pop());
+      const img = folder.createFile(Utilities.newBlob(bytes, 'image/jpeg', base + '.jpg'));
+      img.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+      imageUrl = img.getUrl();
+    }
+    const txt = folder.createFile(Utilities.newBlob(String(data.text || ''), 'text/plain', base + '.txt'));
+    txt.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+
+    logRow_(folder, stamp, data, imageUrl, txt.getUrl());
+    return json_({ ok: true, imageUrl: imageUrl, textUrl: txt.getUrl(), folderUrl: folder.getUrl() });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
+}
+
+// 브라우저에서 웹 앱 주소를 열었을 때 연결 확인용
+function doGet() {
+  return json_({ ok: true, message: '방가지 드라이브 저장이 켜져 있어요' });
+}
+
+function getFolder_() {
+  const it = DriveApp.getFoldersByName(FOLDER_NAME);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(FOLDER_NAME);
+}
+
+function logRow_(folder, stamp, d, imageUrl, textUrl) {
+  const it = folder.getFilesByName(SHEET_NAME);
+  let ss;
+  if (it.hasNext()) {
+    ss = SpreadsheetApp.open(it.next());
+  } else {
+    ss = SpreadsheetApp.create(SHEET_NAME);
+    DriveApp.getFileById(ss.getId()).moveTo(folder);
+  }
+  const sh = ss.getSheets()[0];
+  if (sh.getLastRow() === 0) {
+    sh.appendRow(['저장 시각', '주소', '상품', '방문', '양호', '주의', '미확인', '확인서 이미지', '확인서 글']);
+  }
+  sh.appendRow([stamp, d.addr || '', d.plan || '', d.visit || '', d.ok || 0, d.warn || 0, d.unk || 0, imageUrl, textUrl]);
+}
+
+function json_(obj) {
+  return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);
+}
