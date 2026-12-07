@@ -57,7 +57,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .bar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--card); border-bottom: 1px solid var(--line); }
 .bar-in { display: flex; align-items: center; gap: 12px; min-height: 56px; }
 .brand { display: flex; align-items: center; gap: 6px; font-family: var(--cute); font-size: 1.125rem; color: var(--eggplant); flex: none; }
-.brand svg { width: 20px; height: 24px; }
+.brand img { height: 24px; width: auto; display: block; }
 .stat { display: flex; flex-direction: column; line-height: 1.15; }
 .stat small { font-size: 11px; color: var(--ink-2); }
 .stat b { font-size: 15px; font-variant-numeric: tabular-nums; }
@@ -209,7 +209,7 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
 <header class="bar">
   <div class="wrap bar-in">
     <span class="brand">
-      <svg viewBox="-4 0 48 48" aria-hidden="true"><path d="M20 13C28.5 13 33.5 20 33.5 29C33.5 38.5 27.5 45 20 45C12.5 45 6.5 38.5 6.5 29.5C6.5 20.5 11.5 13 20 13Z" fill="#6E3C9E"/><path d="M11.5 17.5C13.5 12.5 16.8 11.2 20 11.6C23.2 11.2 26.5 12.5 28.5 17.5C26 16 23.8 16.6 22.2 18.4C21.2 16.4 18.8 16.4 17.8 18.4C16.2 16.6 14 16 11.5 17.5Z" fill="#4E9A3A"/><circle cx="16" cy="28" r="2.1" fill="#24122F"/><circle cx="24" cy="28" r="2.1" fill="#24122F"/></svg>
+      <img src="../img/gaji-96.png" alt="">
       <span>현장 체크</span>
     </span>
     <div class="stat"><small>진행</small><b id="progTxt">0 / 0</b></div>

@@ -120,13 +120,8 @@ section[id] { scroll-margin-top: 64px; }
 
 /* ---------- hero ---------- */
 .hero { padding-top: 4px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-.hero-card {
-  position: relative; overflow: hidden; border-radius: 32px;
-  background:
-    radial-gradient(55% 60% at 88% 0%, rgb(255 216 176 / .65), transparent 70%),
-    radial-gradient(40% 50% at 6% 18%, rgb(255 255 255 / .7), transparent 70%),
-    linear-gradient(180deg, #E3DAF5 0%, #EFE8F7 42%, #FAF3EE 100%);
-}
+.hero-card { position: relative; overflow: hidden; border-radius: 32px; aspect-ratio: 3 / 2; min-height: 520px; max-height: 880px; background: #E7DDF3; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
 .cloud { position: absolute; z-index: 0; width: 120px; height: 38px; border-radius: 40px; background: #FFFFFF; opacity: .75;
   box-shadow: 34px -18px 0 4px #FFFFFF, 70px -6px 0 -2px #FFFFFF; }
 .cloud.c1 { top: 15%; left: 7%; }
@@ -154,10 +149,10 @@ section[id] { scroll-margin-top: 64px; }
 .intro { padding-block: clamp(84px, 11vw, 140px) clamp(64px, 8vw, 100px); }
 .stage { position: relative; display: flex; justify-content: center; padding-block: 12px 8px; overflow: clip; }
 .pal { position: absolute; z-index: 1; height: auto; }
-.pal-1 { left: calc(50% - 410px); top: 40px; width: 140px; transform: rotate(-14deg); }
-.pal-2 { left: calc(50% - 300px); bottom: 6px; width: 200px; transform: rotate(7deg); }
-.pal-3 { right: calc(50% - 420px); top: 110px; width: 170px; transform: rotate(13deg); }
-.pal-4 { right: calc(50% - 320px); bottom: 0; width: 140px; transform: rotate(-6deg); }
+.pal-1 { left: calc(50% - 400px); top: 30px; width: 100px; transform: rotate(-14deg); filter: hue-rotate(28deg) saturate(.7) brightness(1.18); }
+.pal-2 { left: calc(50% - 290px); bottom: 0; width: 170px; transform: rotate(6deg); }
+.pal-3 { right: calc(50% - 410px); top: 90px; width: 120px; transform: scaleX(-1) rotate(12deg); filter: brightness(.82) saturate(1.1); }
+.pal-4 { right: calc(50% - 300px); bottom: 0; width: 140px; transform: scaleX(-1) rotate(-6deg); filter: hue-rotate(-18deg) saturate(.85) brightness(1.08); }
 .phone {
   position: relative; z-index: 2; width: 300px; max-width: 80vw; aspect-ratio: 300 / 612;
   border-radius: 48px; background: #121016; padding: 10px;
@@ -167,7 +162,7 @@ section[id] { scroll-margin-top: 64px; }
 .status { display: flex; justify-content: space-between; padding: 13px 26px 4px; font-size: 12px; font-weight: 700; }
 .chat-head { display: flex; align-items: center; gap: 9px; padding: 6px 14px 10px; border-bottom: 1px solid var(--line); }
 .avatar { width: 32px; height: 32px; border-radius: 50%; background: var(--eggplant-soft); display: grid; place-items: center; flex: none; }
-.avatar svg { width: 20px; height: 24px; }
+.avatar img { height: 24px; width: auto; display: block; }
 .chat-head b { display: block; font-size: 14px; line-height: 1.2; }
 .chat-head small { font-size: 11px; color: var(--ink-2); }
 .chat { flex: 1; min-height: 0; overflow: hidden; display: flex; flex-direction: column; gap: 8px; padding: 12px; background: #F3F0F7; font-size: 12.5px; line-height: 1.5; }
@@ -380,7 +375,7 @@ section[id] { scroll-margin-top: 64px; }
 .mk.z1 i { background: var(--leaf); }
 .mk.z2 i { background: #E08A00; }
 .mk.home { background: var(--eggplant); color: #FFFFFF; padding: 4px 12px 4px 4px; font-size: 14px; }
-.mk.home svg { width: 22px; height: 26px; }
+.mk.home img { height: 24px; width: auto; display: block; }
 .map-fallback svg { display: block; width: 100%; height: auto; }
 .z1 { fill: var(--leaf-soft); stroke: var(--leaf); stroke-width: 2; stroke-dasharray: 6 6; }
 .z2 { fill: var(--sun-soft); stroke: #C98A1A; stroke-width: 2; stroke-dasharray: 6 6; }
@@ -436,7 +431,9 @@ section[id] { scroll-margin-top: 64px; }
 .biz dd { margin: 0; }
 .biz a { color: inherit; }
 .foot-note { margin-top: 10px; }
-.friends { display: block; width: 100%; height: clamp(90px, 13vw, 170px); }
+.friends { display: flex; justify-content: center; align-items: flex-end; gap: clamp(2px, 2.5vw, 34px); height: clamp(96px, 13vw, 170px); overflow: hidden; }
+.friends img { height: 190%; width: auto; flex: none; transform: translateY(38%) rotate(var(--r)); filter: var(--f); }
+.friends img:nth-child(even) { transform: translateY(46%) scaleX(-1) rotate(var(--r)); }
 
 .mbar { display: none; }
 
@@ -463,10 +460,11 @@ section[id] { scroll-margin-top: 64px; }
 }
 @media (max-width: 699px) {
   .pal-1, .pal-3, .cloud.c1, .cloud.c3, .town .sign { display: none; }
+  .hero-card { aspect-ratio: 2 / 3; min-height: 0; max-height: none; }
   .cloud.c2 { top: 3%; right: 6%; transform: scale(.55); }
   .hero-cta .pill.big { min-height: 50px; padding: 0 20px; font-size: 15.5px; }
-  .pal-2 { left: calc(50% - 222px); width: 130px; bottom: 30px; }
-  .pal-4 { right: calc(50% - 222px); width: 120px; }
+  .pal-2 { left: calc(50% - 215px); width: 110px; bottom: 20px; }
+  .pal-4 { right: calc(50% - 215px); width: 100px; }
   .bx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opts.row { grid-template-columns: minmax(0, 1fr); }
   .opts.row .opt { text-align: left; }
@@ -481,6 +479,7 @@ section[id] { scroll-margin-top: 64px; }
   .map-card { height: 460px; border-radius: 26px; }
   .cmp { padding: 24px 22px; }
   .foot { padding-bottom: 76px; }
+  .friends img:nth-child(n+6) { display: none; }
   .mbar {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 1000;
     align-items: center; justify-content: space-between; gap: 12px;
@@ -557,9 +556,12 @@ section[id] { scroll-margin-top: 64px; }
   <!-- 1. HERO -->
   <section class="hero" aria-label="방가지 소개">
     <div class="hero-card">
-      <span class="cloud c1" aria-hidden="true"></span>
-      <span class="cloud c2" aria-hidden="true"></span>
-      <span class="cloud c3" aria-hidden="true"></span>
+      <picture>
+        <source media="(max-width: 699px)" srcset="img/hero-tall.webp" type="image/webp">
+        <source media="(max-width: 699px)" srcset="img/hero-tall.jpg">
+        <source srcset="img/hero-wide.webp" type="image/webp">
+        <img class="hero-img" src="img/hero-wide.jpg" alt="카메라, 클립보드, 줄자를 든 가지 세 친구가 동네 길에 서 있어요" width="1536" height="1024" fetchpriority="high">
+      </picture>
       <div class="hero-text">
         <h1>방 보러 직접<br>가지 마세요</h1>
         <p class="hero-sub">가지가 대신 갈게요</p>
@@ -567,114 +569,6 @@ section[id] { scroll-margin-top: 64px; }
           <a class="pill black big" href="#buy" data-kakao>카톡으로 문의하기</a>
           <a class="pill white big" href="#buy">상품 보기</a>
         </div>
-      </div>
-      <div class="hero-stage">
-        <svg class="town" viewBox="0 0 2400 420" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-          <defs>
-            <pattern id="winFar" width="30" height="36" patternUnits="userSpaceOnUse"><rect x="8" y="9" width="14" height="16" rx="2" fill="#F7F3FC"/></pattern>
-            <pattern id="winMid" width="44" height="50" patternUnits="userSpaceOnUse"><rect x="9" y="10" width="26" height="26" rx="3" fill="#DCD1EC"/><rect x="7" y="34" width="30" height="4" rx="2" fill="#C9BBDF"/></pattern>
-          </defs>
-          <path d="M0 300C300 262 600 282 900 292S1500 256 1800 276S2200 270 2400 262V420H0Z" fill="#DEEBD4"/>
-          <g fill="#E3D9F1">
-            <rect x="60" y="180" width="140" height="160"/><rect x="220" y="120" width="110" height="220"/><rect x="350" y="200" width="150" height="140"/>
-            <rect x="540" y="150" width="120" height="190"/><rect x="690" y="100" width="140" height="240"/><rect x="860" y="170" width="110" height="170"/>
-            <rect x="1000" y="230" width="150" height="110"/><rect x="1250" y="236" width="160" height="104"/><rect x="1440" y="170" width="120" height="170"/>
-            <rect x="1590" y="120" width="150" height="220"/><rect x="1770" y="190" width="110" height="150"/><rect x="1910" y="140" width="150" height="200"/>
-            <rect x="2090" y="200" width="120" height="140"/><rect x="2240" y="150" width="140" height="190"/>
-          </g>
-          <g fill="url(#winFar)">
-            <rect x="70" y="194" width="120" height="120"/><rect x="230" y="134" width="90" height="180"/><rect x="360" y="214" width="130" height="100"/>
-            <rect x="550" y="164" width="100" height="150"/><rect x="700" y="114" width="120" height="200"/><rect x="870" y="184" width="90" height="130"/>
-            <rect x="1450" y="184" width="100" height="130"/><rect x="1600" y="134" width="130" height="180"/><rect x="1780" y="204" width="90" height="110"/>
-            <rect x="1920" y="154" width="130" height="160"/><rect x="2100" y="214" width="100" height="100"/><rect x="2250" y="164" width="120" height="150"/>
-          </g>
-          <!-- villas -->
-          <g>
-            <rect x="372" y="138" width="246" height="16" rx="4" fill="#E8D4C1"/>
-            <rect x="380" y="150" width="230" height="222" fill="#FFF8F0"/>
-            <rect x="398" y="170" width="194" height="140" fill="url(#winMid)"/>
-            <rect x="473" y="318" width="44" height="54" rx="4" fill="#BDAAD9"/>
-            <rect x="632" y="188" width="196" height="16" rx="4" fill="#D9CAEC"/>
-            <rect x="640" y="200" width="180" height="172" fill="#F6F0FD"/>
-            <rect x="656" y="218" width="148" height="96" fill="url(#winMid)"/>
-            <rect x="708" y="322" width="44" height="50" rx="4" fill="#C9B7E2"/>
-            <rect x="1552" y="168" width="216" height="16" rx="4" fill="#E9D3BF"/>
-            <rect x="1560" y="180" width="200" height="192" fill="#FFF4EA"/>
-            <rect x="1576" y="198" width="168" height="112" fill="url(#winMid)"/>
-            <rect x="1638" y="320" width="44" height="52" rx="4" fill="#BDAAD9"/>
-            <rect x="1782" y="118" width="256" height="16" rx="4" fill="#D7C7EA"/>
-            <rect x="1790" y="130" width="240" height="242" fill="#F5F0FC"/>
-            <rect x="1808" y="150" width="204" height="160" fill="url(#winMid)"/>
-            <rect x="1888" y="318" width="44" height="54" rx="4" fill="#C9B7E2"/>
-          </g>
-          <!-- trees -->
-          <g>
-            <rect x="115" y="320" width="10" height="56" fill="#A88466"/><circle cx="120" cy="300" r="38" fill="#B8DAA0"/><circle cx="96" cy="320" r="24" fill="#A7CF8C"/><circle cx="146" cy="318" r="26" fill="#A7CF8C"/>
-            <rect x="325" y="326" width="10" height="50" fill="#A88466"/><circle cx="330" cy="308" r="32" fill="#A7CF8C"/><circle cx="352" cy="326" r="20" fill="#B8DAA0"/>
-            <rect x="895" y="322" width="10" height="54" fill="#A88466"/><circle cx="900" cy="300" r="36" fill="#B8DAA0"/><circle cx="878" cy="322" r="22" fill="#A7CF8C"/><circle cx="924" cy="320" r="24" fill="#A7CF8C"/>
-            <rect x="1505" y="326" width="10" height="50" fill="#A88466"/><circle cx="1510" cy="306" r="32" fill="#A7CF8C"/><circle cx="1488" cy="324" r="20" fill="#B8DAA0"/>
-            <rect x="2095" y="320" width="10" height="56" fill="#A88466"/><circle cx="2100" cy="298" r="38" fill="#B8DAA0"/><circle cx="2124" cy="320" r="24" fill="#A7CF8C"/>
-            <rect x="2305" y="326" width="10" height="50" fill="#A88466"/><circle cx="2310" cy="306" r="32" fill="#A7CF8C"/><circle cx="2288" cy="324" r="20" fill="#B8DAA0"/>
-          </g>
-          <!-- station sign -->
-          <g class="sign">
-            <rect x="1727" y="262" width="6" height="114" fill="#8E8A99"/>
-            <rect x="1660" y="226" width="140" height="42" rx="10" fill="#FFFFFF" stroke="#D21C3E" stroke-width="3"/>
-            <circle cx="1682" cy="247" r="11" fill="#D21C3E"/>
-            <text x="1700" y="254" font-family="Noto Sans KR, Malgun Gothic, sans-serif" font-size="19" font-weight="700" fill="#121016">수지구청</text>
-          </g>
-          <!-- ground + sidewalk -->
-          <path d="M0 356C400 344 800 360 1200 354S2000 346 2400 356V420H0Z" fill="#CDE4B9"/>
-          <rect x="0" y="378" width="2400" height="5" fill="#DCD2E7"/>
-          <rect x="0" y="383" width="2400" height="37" fill="#EFE9F5"/>
-          <g fill="#BEDDA4">
-            <ellipse cx="240" cy="372" rx="46" ry="14"/><ellipse cx="600" cy="374" rx="40" ry="12"/><ellipse cx="1020" cy="372" rx="44" ry="13"/>
-            <ellipse cx="1380" cy="374" rx="40" ry="12"/><ellipse cx="1820" cy="372" rx="46" ry="14"/><ellipse cx="2200" cy="374" rx="40" ry="12"/>
-          </g>
-        </svg>
-        <svg class="crew" viewBox="0 0 640 300" role="img" aria-label="카메라, 클립보드, 줄자를 든 가지 세 명이 길에 서 있어요">
-          <ellipse cx="116" cy="290" rx="52" ry="8" fill="#3E5A2A" opacity=".16"/>
-          <ellipse cx="330" cy="292" rx="70" ry="9" fill="#3E5A2A" opacity=".18"/>
-          <ellipse cx="540" cy="290" rx="48" ry="8" fill="#3E5A2A" opacity=".16"/>
-          <!-- left: camera -->
-          <use href="#gaji" x="40" y="108" width="150" height="180" style="color:#9466CC"/>
-          <g transform="translate(176 232) rotate(-6)">
-            <circle cx="-22" cy="6" r="8" fill="#9466CC"/>
-            <rect x="-26" y="-18" width="52" height="36" rx="8" fill="#2B2631"/>
-            <rect x="-11" y="-25" width="22" height="9" rx="3" fill="#2B2631"/>
-            <circle r="11" fill="#6E6A75" stroke="#E9E4EF" stroke-width="3"/>
-            <circle r="4" fill="#2B2631"/>
-            <circle cx="16" cy="-10" r="2.5" fill="#FFD54A"/>
-            <circle cx="24" cy="8" r="8" fill="#9466CC"/>
-          </g>
-          <!-- center: clipboard -->
-          <g transform="translate(222 50)">
-            <g class="float">
-              <path d="M46 152C32 144 24 132 21 118" fill="none" stroke="#4A2270" stroke-width="9" stroke-linecap="round"/>
-              <circle cx="20" cy="112" r="9" fill="#6E3C9E"/>
-              <path d="M150 170C162 174 168 180 171 188" fill="none" stroke="#4A2270" stroke-width="9" stroke-linecap="round"/>
-              <use href="#gaji" width="200" height="240" style="color:#6E3C9E"/>
-              <g transform="translate(150 152) rotate(-10)">
-                <rect width="60" height="74" rx="8" fill="#C98B52"/>
-                <rect x="6" y="10" width="48" height="58" rx="3" fill="#FFFEF9"/>
-                <rect x="19" y="-5" width="22" height="12" rx="4" fill="#9AA0AA"/>
-                <path d="M13 24l4 4 7-8M13 39l4 4 7-8" fill="none" stroke="#2E8A3B" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                <rect x="13" y="50" width="10" height="10" rx="2" fill="none" stroke="#B9AFC2" stroke-width="2"/>
-                <path d="M28 25h18M28 40h18M28 55h14" stroke="#D8CFE0" stroke-width="3" stroke-linecap="round"/>
-              </g>
-              <circle cx="173" cy="188" r="9" fill="#6E3C9E"/>
-            </g>
-          </g>
-          <!-- right: tape measure -->
-          <use href="#gaji" x="470" y="120" width="140" height="168" style="color:#55297F"/>
-          <g transform="translate(494 236)">
-            <rect x="-62" y="4" width="46" height="10" rx="2" fill="#FFE58A" stroke="#D9A91A" stroke-width="1.5"/>
-            <path d="M-54 4v5M-46 4v3M-38 4v5M-30 4v3M-22 4v5" stroke="#B8901A" stroke-width="1.5"/>
-            <rect x="-20" y="-20" width="40" height="40" rx="11" fill="#FFD54A" stroke="#D9A91A" stroke-width="3"/>
-            <circle r="7" fill="#FFFFFF" stroke="#D9A91A" stroke-width="2.5"/>
-            <circle cx="16" cy="12" r="8" fill="#55297F"/>
-          </g>
-        </svg>
       </div>
     </div>
   </section>
@@ -689,15 +583,15 @@ section[id] { scroll-margin-top: 64px; }
       </div>
     </div>
     <div class="stage">
-      <svg class="pal pal-1" viewBox="0 0 200 240" aria-hidden="true"><use href="#gaji" style="color:#C7A6EC"/></svg>
-      <svg class="pal pal-2" viewBox="0 0 200 240" aria-hidden="true"><use href="#gaji" style="color:#8F5FC7"/></svg>
-      <svg class="pal pal-3" viewBox="0 0 200 240" aria-hidden="true"><use href="#gaji" style="color:#A57AD6"/></svg>
-      <svg class="pal pal-4" viewBox="0 0 200 240" aria-hidden="true"><use href="#gaji" style="color:#4F2678"/></svg>
+      <img class="pal pal-1" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="pal pal-2" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="pal pal-3" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
+      <img class="pal pal-4" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
       <div class="phone" role="img" aria-label="카톡 대화 예시. 고객이 방 확인을 부탁하고, 방가지가 다녀와서 확인서와 사진 14장, 영상을 보내요">
         <div class="screen" aria-hidden="true">
           <div class="status"><span>9:41</span><span>●●●</span></div>
           <div class="chat-head">
-            <span class="avatar"><svg viewBox="0 0 200 240"><use href="#gaji" style="color:#6E3C9E"/></svg></span>
+            <span class="avatar"><img src="img/gaji-96.png" alt=""></span>
             <div><b>방가지</b><small>원룸 현장 확인 대행</small></div>
           </div>
           <div class="chat">
@@ -1291,15 +1185,15 @@ section[id] { scroll-margin-top: 64px; }
       </nav>
     </div>
   </div>
-  <svg class="friends" viewBox="0 0 1200 170" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-    <use href="#gaji" x="20" y="44" width="150" height="180" style="color:#C7A6EC" transform="rotate(-10 95 134)"/>
-    <use href="#gaji" x="180" y="26" width="150" height="180" style="color:#6E3C9E" transform="rotate(6 255 116)"/>
-    <use href="#gaji" x="340" y="54" width="150" height="180" style="color:#E9DDF7" transform="rotate(-4 415 144)"/>
-    <use href="#gaji" x="500" y="20" width="160" height="192" style="color:#8F5FC7" transform="rotate(3 580 116)"/>
-    <use href="#gaji" x="670" y="48" width="150" height="180" style="color:#4F2678" transform="rotate(-7 745 138)"/>
-    <use href="#gaji" x="830" y="30" width="150" height="180" style="color:#A57AD6" transform="rotate(8 905 120)"/>
-    <use href="#gaji" x="990" y="50" width="150" height="180" style="color:#7C4BB4" transform="rotate(-5 1065 140)"/>
-  </svg>
+  <div class="friends" aria-hidden="true">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-9deg; --f:hue-rotate(30deg) saturate(.6) brightness(1.2)">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:5deg; --f:none">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-3deg; --f:saturate(.35) brightness(1.35)">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:2deg; --f:brightness(.85)">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-7deg; --f:hue-rotate(-20deg) brightness(1.08)">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:8deg; --f:hue-rotate(15deg) saturate(.8) brightness(1.12)">
+    <img src="img/gaji.webp" alt="" loading="lazy" style="--r:-4deg; --f:brightness(.9) saturate(1.2)">
+  </div>
 </footer>
 
 <div class="mbar">
@@ -1443,7 +1337,7 @@ section[id] { scroll-margin-top: 64px; }
       };
       ring(R1, 0, 'z1', '2km 안 · 출장비 없음');
       ring(R2, 0, 'z2', '2~4km · +10,000원');
-      const gajiMini = '<svg viewBox="0 0 200 240" aria-hidden="true"><use href="#gaji" style="color:#B58DE0"/></svg>';
+      const gajiMini = '<img src="img/gaji-96.png" alt="">';
       L.marker(HOME, { icon: L.divIcon({ className: '', html: `<span class="mk home">${gajiMini}수지구청역</span>`, iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
       ['동천역', '성복역', '상현역', '죽전역', '미금역', '단국대학교 죽전캠퍼스', '신봉동'].forEach((n) => {
         const p = PLACES.find((x) => x.n === n);
