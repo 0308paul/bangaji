@@ -121,15 +121,13 @@ section[id] { scroll-margin-top: 64px; }
 
 /* ---------- hero ---------- */
 .hero { padding-top: 4px; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-.hero-card { position: relative; overflow: hidden; border-radius: 32px; aspect-ratio: 3 / 2; min-height: 520px; max-height: 880px; background: #E7DDF3; }
-.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; transform-origin: 50% 85%; animation: drift 24s ease-in-out infinite alternate; }
-@keyframes drift { from { transform: scale(1); } to { transform: scale(1.045); } }
+.hero-card { position: relative; overflow: hidden; border-radius: 32px; width: 100%; height: clamp(520px, calc((100vw - 24px) * .62), 860px); background: #E7DDF3; }
+.hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
 .crew3d { position: absolute; z-index: 1; left: 50%; bottom: 5%; transform: translateX(-50%); height: 36%; display: flex; align-items: flex-end; gap: clamp(4px, 1.6vw, 22px); pointer-events: none; }
 .c3d { display: block; width: auto; filter: drop-shadow(0 14px 10px rgb(60 40 70 / .22)); transform-origin: 50% 100%; }
-.c3d.c-clip { height: 100%; animation: hop 2.6s ease-in-out infinite; }
-.c3d.c-cam { height: 82%; animation: sway 3.2s ease-in-out infinite; animation-delay: -.8s; }
-@keyframes hop { 0%, 100% { transform: translateY(0) rotate(0deg); } 40% { transform: translateY(-4%) rotate(-2deg); } 60% { transform: translateY(-4%) rotate(1.5deg); } }
-@keyframes sway { 0%, 100% { transform: rotate(-3deg) translateY(0); } 50% { transform: rotate(3deg) translateY(-2.5%); } }
+.c3d.c-clip { height: 100%; animation: breathe 4.6s ease-in-out infinite; }
+.c3d.c-cam { height: 82%; animation: breathe 5.2s ease-in-out infinite; animation-delay: -1.9s; }
+@keyframes breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-1.6%) scale(1.006, 1.014); } }
 .cloud { position: absolute; z-index: 0; width: 120px; height: 38px; border-radius: 40px; background: #FFFFFF; opacity: .75;
   box-shadow: 34px -18px 0 4px #FFFFFF, 70px -6px 0 -2px #FFFFFF; }
 .cloud.c1 { top: 15%; left: 7%; }
@@ -162,11 +160,11 @@ br.m { display: none; }
 .stage { position: relative; display: flex; justify-content: center; padding-block: 12px 8px; overflow: clip; }
 .pal { position: absolute; z-index: 1; height: auto; }
 .pal-1 { left: calc(50% - 400px); top: 30px; width: 100px; transform: rotate(-14deg); filter: hue-rotate(28deg) saturate(.7) brightness(1.18); }
-.pal-2 { left: calc(50% - 300px); bottom: 0; width: 180px; animation: palL 3s ease-in-out infinite; }
-@keyframes palL { 0%, 100% { transform: rotate(6deg) translateY(0); } 50% { transform: rotate(2deg) translateY(-12px); } }
+.pal-2 { left: calc(50% - 300px); bottom: 0; width: 180px; transform-origin: 50% 100%; animation: palL 4.6s ease-in-out infinite; }
+@keyframes palL { 0%, 100% { transform: rotate(5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-6px); } }
 .pal-3 { right: calc(50% - 410px); top: 90px; width: 120px; transform: scaleX(-1) rotate(12deg); filter: brightness(.82) saturate(1.1); }
-.pal-4 { right: calc(50% - 300px); bottom: 10px; width: 160px; animation: palR 3.4s ease-in-out infinite; animation-delay: -1.2s; }
-@keyframes palR { 0%, 100% { transform: rotate(-6deg) translateY(0); } 50% { transform: rotate(-2deg) translateY(-10px); } }
+.pal-4 { right: calc(50% - 300px); bottom: 10px; width: 160px; transform-origin: 50% 100%; animation: palR 5.2s ease-in-out infinite; animation-delay: -2s; }
+@keyframes palR { 0%, 100% { transform: rotate(-5deg) translateY(0); } 50% { transform: rotate(-5deg) translateY(-5px); } }
 .phone {
   position: relative; z-index: 2; width: 300px; max-width: 80vw; aspect-ratio: 300 / 612;
   border-radius: 48px; background: #121016; padding: 10px;
@@ -219,15 +217,13 @@ br.m { display: none; }
 
 /* ---------- process timeline ---------- */
 .tl { position: relative; list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 4fr); gap: 12px; }
-.tl::before { content: ""; position: absolute; left: 10%; right: 9%; top: 84px; border-top: 2px dashed #CFC8D8; }
+.tl::before { content: ""; position: absolute; left: 10%; right: 9%; top: 60px; border-top: 2px dashed #CFC8D8; }
+.tl { margin-top: 56px; }
 .tl-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .tl-step { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; min-width: 0; }
-.tl > .tl-step { padding: 52px 8px 24px; }
-.tl-group { position: relative; background: var(--eggplant-soft); border-radius: 32px; padding: 52px 12px 24px; }
-.tl-label {
-  position: absolute; top: 14px; left: 50%; transform: translateX(-50%); white-space: nowrap;
-  background: var(--eggplant); color: #FFFFFF; font-size: 14px; font-weight: 700; padding: 5px 14px; border-radius: 999px;
-}
+.tl > .tl-step { padding: 28px 8px 24px; }
+.tl-group { position: relative; background: var(--eggplant-soft); border-radius: 32px; padding: 28px 12px 24px; }
+.tl-label { position: absolute; top: -42px; left: 50%; transform: translateX(-50%); white-space: nowrap; color: var(--eggplant); font-size: 19px; font-weight: 800; letter-spacing: -0.03em; }
 .dot { position: relative; width: 64px; height: 64px; border-radius: 50%; background: #FFFFFF; border: 1.5px solid var(--line); display: grid; place-items: center; flex: none; margin-bottom: 8px; }
 .tl-group .dot { border-color: transparent; box-shadow: 0 8px 20px -12px rgb(80 40 130 / .6); }
 .dot svg { width: 28px; height: 28px; fill: none; stroke: var(--eggplant); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
@@ -245,7 +241,7 @@ br.m { display: none; }
 .cmp h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
 .cmp ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; font-size: 17.5px; font-weight: 500; }
 .cmp li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
-.cmp.self li::before { content: ""; width: 14px; height: 14px; margin-top: 6px; border-radius: 50%; border: 2px solid var(--ink-3); }
+.cmp.self li::before { content: ""; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%; background: linear-gradient(45deg, transparent 43%, #E5484D 43% 57%, transparent 57%) center / 9px 9px no-repeat, linear-gradient(-45deg, transparent 43%, #E5484D 43% 57%, transparent 57%) center / 9px 9px no-repeat, #FDE8E8; }
 .cmp.us li::before { content: ""; width: 6px; height: 11px; margin: 4px 0 0 6px; border: solid var(--sun); border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
 
 /* ---------- report sample ---------- */
@@ -293,6 +289,13 @@ br.m { display: none; }
 .hand { font-family: var(--font-hand); font-weight: 700; font-size: 22px; line-height: 1.3; color: var(--eggplant); margin-top: 18px; transform: rotate(-1.2deg); }
 .paper-foot { font-size: 13px; color: var(--ink-2); margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
 
+.report-shot { margin: 0 auto; max-width: 640px; display: grid; justify-items: center; gap: 16px; }
+.report-frame { position: relative; width: 100%; max-height: 1100px; overflow: hidden; border-radius: 28px; transition: max-height .6s ease; }
+.report-frame img { display: block; width: 100%; height: auto; }
+.report-frame::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 220px; background: linear-gradient(rgb(255 255 255 / 0), #FFFFFF 88%); pointer-events: none; transition: opacity .3s ease; }
+.report-shot.open .report-frame { max-height: 6000px; }
+.report-shot.open .report-frame::after { opacity: 0; }
+.report-shot figcaption { font-size: 14.5px; color: var(--ink-3); }
 .feats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: clamp(48px, 6vw, 72px); }
 .feat { background: var(--bg-2); border-radius: 28px; overflow: hidden; }
 .feat-art { aspect-ratio: 16 / 10; display: grid; place-items: center; }
@@ -354,9 +357,14 @@ br.m { display: none; }
 
 /* ---------- area ---------- */
 .map-shell { position: relative; padding-left: max(12px, env(safe-area-inset-left, 0px)); padding-right: max(12px, env(safe-area-inset-right, 0px)); }
-.map-card { position: relative; height: clamp(600px, 80vh, 800px); border-radius: 32px; overflow: hidden; background: #E9E4EF; }
+.map-card { position: relative; height: clamp(600px, 80vh, 800px); border-radius: 32px; overflow: hidden; background: #EEF0F3; box-shadow: inset 0 0 0 1px rgb(0 0 0 / .04); }
 .map { position: absolute; inset: 0; z-index: 0; }
-.map .leaflet-tile-pane { filter: saturate(.6) brightness(1.04); }
+.map .leaflet-tile-pane { filter: grayscale(1) contrast(.88) brightness(1.1); }
+.map .leaflet-overlay-pane path { transition: fill-opacity .3s; }
+.home-pin { position: relative; display: inline-block; transform: translate(-50%, -50%); }
+.home-pin .pulse { position: absolute; left: 50%; top: 50%; width: 46px; height: 46px; margin: -23px 0 0 -23px; border-radius: 50%; background: rgb(94 46 150 / .35); animation: pulse 2.4s ease-out infinite; }
+@keyframes pulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
+.home-pin .mk.home { position: relative; transform: none; box-shadow: 0 10px 24px -8px rgb(60 20 100 / .6); }
 .map .leaflet-control-zoom { border: 0 !important; box-shadow: 0 10px 24px -12px rgb(0 0 0 / .5) !important; border-radius: 14px !important; overflow: hidden; margin: 16px 16px 0 0 !important; }
 .map .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 42px !important; font-size: 22px !important; color: var(--ink) !important; }
 .map-panel { position: absolute; z-index: 600; top: 24px; left: calc(max(12px, env(safe-area-inset-left, 0px)) + 24px); width: min(390px, calc(100% - 72px)); max-height: calc(100% - 48px); overflow: auto; background: rgb(255 255 255 / .97); border-radius: 26px; padding: 22px 22px 20px; box-shadow: 0 20px 50px -24px rgb(40 20 60 / .55); }
@@ -390,8 +398,8 @@ br.m { display: none; }
 .legend span { color: var(--ink-2); font-size: 13px; font-variant-numeric: tabular-nums; }
 .map-note { font-size: 12.5px !important; color: var(--ink-3) !important; margin-top: 12px !important; }
 .ring-label { display: inline-block; transform: translate(-50%, -50%); white-space: nowrap; border-radius: 999px; padding: 5px 12px; font-family: var(--font); font-size: 13.5px; font-weight: 700; color: #FFFFFF; box-shadow: 0 6px 14px -8px rgb(0 0 0 / .6); }
-.ring-label.z1 { background: var(--leaf); }
-.ring-label.z2 { background: #D98200; }
+.ring-label.z1 { background: #16A34A; }
+.ring-label.z2 { background: #F59E0B; }
 .pin { display: inline-flex; flex-direction: column; align-items: center; transform: translate(-50%, -100%); animation: drop .45s cubic-bezier(.2, 1.4, .5, 1) both; }
 @keyframes drop { from { transform: translate(-50%, -160%); opacity: 0; } to { transform: translate(-50%, -100%); opacity: 1; } }
 .rv.in { animation: rise .8s cubic-bezier(.2, .8, .2, 1) both; }
@@ -401,8 +409,8 @@ br.m { display: none; }
 .pin b { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); border: 3px solid #FFFFFF; margin-top: -2px; }
 .mk { position: relative; display: inline-flex; align-items: center; gap: 6px; transform: translate(-8px, -50%); white-space: nowrap; background: #FFFFFF; border-radius: 999px; padding: 4px 10px 4px 5px; font-family: var(--font); font-size: 13px; font-weight: 700; color: var(--ink); box-shadow: 0 4px 12px -6px rgb(0 0 0 / .5); }
 .mk i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid #FFFFFF; box-shadow: 0 0 0 1px rgb(0 0 0 / .15); }
-.mk.z1 i { background: var(--leaf); }
-.mk.z2 i { background: #E08A00; }
+.mk.z1 i { background: #16A34A; }
+.mk.z2 i { background: #F59E0B; }
 .mk.home { background: var(--eggplant); color: #FFFFFF; padding: 4px 12px 4px 4px; font-size: 14px; }
 .mk.home img { height: 24px; width: auto; display: block; }
 .map-fallback svg { display: block; width: 100%; height: auto; }
@@ -462,10 +470,10 @@ br.m { display: none; }
 .foot-note { margin-top: 10px; }
 .friends { display: flex; justify-content: center; align-items: flex-end; gap: clamp(2px, 2.5vw, 34px); height: clamp(96px, 13vw, 170px); overflow: hidden; }
 .friends img { height: 200%; width: auto; flex: none; transform: translateY(42%); }
-.friends .fr-a { animation: peekA 4s ease-in-out infinite; }
-.friends .fr-b { animation: peekB 4s ease-in-out infinite; animation-delay: -2s; }
-@keyframes peekA { 0%, 100% { transform: translateY(46%) rotate(-6deg); } 50% { transform: translateY(36%) rotate(-2deg); } }
-@keyframes peekB { 0%, 100% { transform: translateY(42%) rotate(5deg); } 50% { transform: translateY(32%) rotate(1deg); } }
+.friends .fr-a { animation: peekA 5s ease-in-out infinite; }
+.friends .fr-b { animation: peekB 5.6s ease-in-out infinite; animation-delay: -2.4s; }
+@keyframes peekA { 0%, 100% { transform: translateY(44%) rotate(-4deg); } 50% { transform: translateY(40%) rotate(-4deg); } }
+@keyframes peekB { 0%, 100% { transform: translateY(40%) rotate(4deg); } 50% { transform: translateY(36%) rotate(4deg); } }
 
 .mbar { display: none; }
 
@@ -481,8 +489,9 @@ br.m { display: none; }
   .tl-step h3 { padding-top: 6px; }
   .who { margin-top: 4px; }
   .tl > .tl-step { padding: 8px 20px 26px; }
-  .tl-group { padding: 60px 8px 20px 12px; }
-  .tl-label { left: 92px; transform: none; }
+  .tl-group { padding: 20px 8px 20px 12px; margin-top: 44px; }
+  .tl { margin-top: 0; }
+  .tl-label { left: 12px; top: -36px; transform: none; font-size: 17px; }
   .compare { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
   .stats-in { grid-template-columns: minmax(0, 1fr); max-width: 560px; margin-inline: auto; }
   .buy { grid-template-columns: minmax(0, 1fr); }
@@ -493,7 +502,7 @@ br.m { display: none; }
 }
 @media (max-width: 699px) {
   .pal-1, .pal-3, .cloud.c1, .cloud.c3, .town .sign { display: none; }
-  .hero-card { aspect-ratio: 3 / 4; min-height: 0; max-height: none; }
+  .hero-card { height: calc((100vw - 24px) * 1.32); min-height: 0; }
   .crew3d { height: 34%; bottom: 6%; }
   .cloud.c2 { top: 3%; right: 6%; transform: scale(.55); }
   .hero-cta .pill.big { min-height: 50px; padding: 0 20px; font-size: 15.5px; }
@@ -527,7 +536,7 @@ br.m { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float, .hero-img, .c3d, .pal, .friends img, .pin { animation: none !important; }
+  .float, .hero-img, .c3d, .pal, .friends img, .pin, .home-pin .pulse { animation: none !important; }
   .rv.in { animation: none; }
   .chips-track { animation: none; width: auto; justify-content: center; }
   .chips { -webkit-mask-image: none; mask-image: none; }
@@ -775,129 +784,17 @@ br.m { display: none; }
         <p class="lead">30가지가 넘는 항목을 같은 순서로 확인하고 <br class="d">공간별로 정리해 전달합니다.</p>
       </div>
 
-      <div class="board">
-        <span class="clip" aria-hidden="true"></span>
-        <article class="paper" aria-label="현장 확인서 샘플">
-          <header class="paper-head">
-            <div>
-              <p class="paper-kicker">방가지 현장 확인서</p>
-              <h3>풍덕천동 ○○빌 302호</h3>
-            </div>
-            <span class="stamp">샘플</span>
-          </header>
-          <dl class="paper-meta">
-            <div><dt>방문</dt><dd>12월 12일 토요일 오후 2시</dd></div>
-            <div><dt>상품</dt><dd>사진·영상 방문</dd></div>
-            <div><dt>현장</dt><dd>14:02부터 14:31까지</dd></div>
-            <div><dt>자료</dt><dd>사진 14장, 영상 1분</dd></div>
-          </dl>
-
-          <div class="tally" aria-label="결과 요약">
-            <span class="ok"><b>25</b>양호</span>
-            <span class="warn"><b>2</b>주의</span>
-            <span class="unk"><b>1</b>미확인</span>
-          </div>
-
-          <div class="first">
-            <h4>먼저 보세요</h4>
-            <ul class="rows">
-              <li><span class="item">세면대 배수</span><span class="tag warn">40초</span><span class="src">물이 천천히 빠져요. 사진 4</span></li>
-              <li><span class="item">벽지</span><span class="tag warn">주의</span><span class="src">현관 옆 벽지가 한 곳 들떠 있어요. 사진 7</span></li>
-            </ul>
-          </div>
-
-          <div class="rooms">
-            <details class="room">
-              <summary>현관<span>2개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">현관문·도어락</span><span class="tag ok">양호</span></li>
-                <li><span class="item">현관 벽·바닥</span><span class="tag ok">양호</span></li>
-              </ul>
-            </details>
-            <details class="room" open>
-              <summary>욕실<span>8개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">샤워기 수압</span><span class="tag ok">양호</span><span class="src">최대로 틀어도 끊기지 않아요. 영상 0:12</span></li>
-                <li><span class="item">온수 나오기까지</span><span class="tag ok">18초</span></li>
-                <li><span class="item">세면대 배수</span><span class="tag warn">40초</span><span class="src">마개를 열고 물이 다 빠질 때까지 잰 시간이에요</span></li>
-                <li><span class="item">샤워 배수구</span><span class="tag ok">양호</span></li>
-                <li><span class="item">변기 물내림</span><span class="tag ok">양호</span></li>
-                <li><span class="item">하수구 냄새</span><span class="tag ok">양호</span></li>
-                <li><span class="item">곰팡이·물 자국</span><span class="tag ok">양호</span><span class="src">실리콘까지 깨끗해요</span></li>
-                <li><span class="item">환풍기</span><span class="tag ok">양호</span></li>
-              </ul>
-            </details>
-            <details class="room">
-              <summary>주방<span>3개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">싱크대 물·배수</span><span class="tag ok">양호</span></li>
-                <li><span class="item">가스레인지·인덕션</span><span class="tag ok">양호</span><span class="src">인덕션 2구 모두 켜져요</span></li>
-                <li><span class="item">냉장고</span><span class="tag ok">양호</span></li>
-              </ul>
-            </details>
-            <details class="room">
-              <summary>방<span>7개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">벽지</span><span class="tag warn">주의</span><span class="src">현관 옆 한 곳 들뜸. 사진 7</span></li>
-                <li><span class="item">바닥</span><span class="tag ok">양호</span></li>
-                <li><span class="item">천장 자국</span><span class="tag ok">양호</span></li>
-                <li><span class="item">조명</span><span class="tag ok">양호</span></li>
-                <li><span class="item">콘센트</span><span class="tag ok">양호</span><span class="src">충전기로 3곳 확인했어요</span></li>
-                <li><span class="item">에어컨</span><span class="tag ok">양호</span></li>
-                <li><span class="item">보일러 조절기</span><span class="tag ok">양호</span><span class="src">화면 사진 10</span></li>
-              </ul>
-            </details>
-            <details class="room">
-              <summary>창문<span>4개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">창문 잠금</span><span class="tag ok">양호</span><span class="src">창 2개 모두 잠겨요</span></li>
-                <li><span class="item">방충망·창틀 자국</span><span class="tag ok">양호</span></li>
-                <li><span class="item">큰 창 방향</span><span class="val">남동향</span></li>
-                <li><span class="item">창밖 소음</span><span class="tag ok">양호</span><span class="src">토요일 오후 2시 기준, 차 소리가 작게 들려요</span></li>
-              </ul>
-            </details>
-            <details class="room">
-              <summary>건물과 주변<span>4개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">공동현관·CCTV</span><span class="tag ok">양호</span><span class="src">비밀번호 출입, 1층에 CCTV</span></li>
-                <li><span class="item">휴대폰 신호</span><span class="val">SKT 3칸</span></li>
-                <li><span class="item">분리수거·택배</span><span class="tag ok">양호</span><span class="src">1층 뒤편</span></li>
-                <li><span class="item">역까지 걸어서</span><span class="val">9분</span><span class="src">편의점은 2분</span></li>
-              </ul>
-            </details>
-            <details class="room">
-              <summary>들은 내용<span>6개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">보증금 / 월세</span><span class="val">500만 / 48만 원</span><span class="src">출처: 중개사</span></li>
-                <li><span class="item">관리비</span><span class="val">7만 원</span><span class="src">인터넷과 수도 포함. 출처: 매물 안내문</span></li>
-                <li><span class="item">전기·가스</span><span class="val">따로 내요</span><span class="src">출처: 집주인</span></li>
-                <li><span class="item">전기요금</span><span class="val">10월분 21,300원</span><span class="src">출처: 지금 사는 분의 고지서</span></li>
-                <li><span class="item">입주 가능일</span><span class="tag unk">미확인</span><span class="src">답을 받으면 바로 추가해 드려요</span></li>
-                <li><span class="item">최소 계약 기간</span><span class="val">1년</span><span class="src">출처: 중개사</span></li>
-              </ul>
-            </details>
-            <details class="room">
-              <summary>요청하신 항목<span>2개 항목</span></summary>
-              <ul class="rows">
-                <li><span class="item">냉장고 소음</span><span class="tag ok">양호</span><span class="src">문을 닫으면 거의 안 들려요</span></li>
-                <li><span class="item">햇빛 드는 방향</span><span class="tag ok">양호</span><span class="src">오후 2시에 큰 창으로 해가 들어와요. 사진 13</span></li>
-              </ul>
-            </details>
-          </div>
-
-          <div class="shots" aria-label="사진 예시">
-            <figure><div class="ph"></div><figcaption>1 현관</figcaption></figure>
-            <figure><div class="ph"></div><figcaption>4 세면대</figcaption></figure>
-            <figure><div class="ph"></div><figcaption>5 주방</figcaption></figure>
-            <figure><div class="ph"></div><figcaption>7 벽지</figcaption></figure>
-            <figure><div class="ph"></div><figcaption>10 보일러</figcaption></figure>
-            <figure><div class="ph"></div><figcaption>13 창</figcaption></figure>
-          </div>
-
-          <p class="hand">세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요!</p>
-          <p class="paper-foot">예시로 만든 샘플이에요. 실제 확인서는 방문한 방을 기준으로 작성해요.</p>
-        </article>
-      </div>
+      <figure class="report-shot" id="reportShot">
+        <div class="report-frame" id="reportFrame">
+          <picture>
+            <source srcset="img/sample-report.webp" type="image/webp">
+            <img src="img/sample-report.jpg" width="1360" height="6005" loading="lazy"
+              alt="방가지 현장 확인서 예시. 풍덕천동 ○○빌 302호, 12월 12일 토요일 오후 2시 방문, 양호 25, 주의 2, 미확인 1. 먼저 볼 항목은 세면대 배수 40초와 현관 옆 벽지 들뜸. 현관, 욕실, 주방, 방, 창문, 건물과 주변, 들은 내용, 요청하신 항목 순서로 정리되어 있어요.">
+          </picture>
+        </div>
+        <button type="button" class="pill black" id="reportMore" aria-controls="reportFrame" aria-expanded="false">확인서 전체 보기</button>
+        <figcaption>현장 체크리스트로 만든 실제 확인서와 똑같은 모양의 예시예요.</figcaption>
+      </figure>
 
       <div class="feats">
         <article class="feat">
@@ -1085,8 +982,8 @@ br.m { display: none; }
         </div>
         <div id="areaResult" aria-live="polite"></div>
         <ul class="legend">
-          <li><i style="background:#2A7F37"></i><b>2km 안 · 출장비 없음</b><span>39,000원부터</span></li>
-          <li><i style="background:#D98200"></i><b>2~4km · +10,000원</b><span>49,000원부터</span></li>
+          <li><i style="background:#16A34A"></i><b>2km 안 · 출장비 없음</b><span>39,000원부터</span></li>
+          <li><i style="background:#F59E0B"></i><b>2~4km · +10,000원</b><span>49,000원부터</span></li>
           <li><i style="background:#B9B3C0"></i><b>4km 넘는 곳</b><span>추후 가능 예정</span></li>
         </ul>
         <p class="map-note">수지구청역에서 직선거리로 그린 대략적인 범위예요. 정확한 금액은 주소를 받고 이동 시간까지 확인해서 예약 전에 알려드려요. 목록에 없는 곳을 검색하면 OpenStreetMap 검색을 써요.</p>
@@ -1193,7 +1090,7 @@ br.m { display: none; }
           </details>
           <details>
             <summary>방문이 취소되면 어떻게 되나요?</summary>
-            <p>집주인이나 세입자 사정으로 방문이 취소되면 다른 날로 다시 잡아드리거나, 원하시면 결제한 금액을 전부 돌려드려요.</p>
+            <p>집주인이나 세입자 사정으로 방문이 취소되면 다른 날로 다시 잡아드려요. 방문 자체가 어려워진 경우에는 결제한 금액을 전부 돌려드려요.</p>
           </details>
           <details>
             <summary>출장 지역 밖도 갈 수 있나요?</summary>
@@ -1385,8 +1282,8 @@ br.m { display: none; }
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }).addTo(map);
-      L.circle(HOME, { radius: R2, color: '#D98200', weight: 2, dashArray: '6 6', fillColor: '#FFC94D', fillOpacity: 0.16, interactive: false }).addTo(map);
-      L.circle(HOME, { radius: R1, color: '#2A7F37', weight: 2.5, fillColor: '#5DBB63', fillOpacity: 0.2, interactive: false }).addTo(map);
+      L.circle(HOME, { radius: R2, color: '#F59E0B', weight: 1.5, opacity: .9, fillColor: '#F59E0B', fillOpacity: 0.07, interactive: false }).addTo(map);
+      L.circle(HOME, { radius: R1, color: '#16A34A', weight: 2, opacity: .95, fillColor: '#22C55E', fillOpacity: 0.12, interactive: false }).addTo(map);
       const ring = (r, angle, cls, text) => {
         const t = Math.PI / 180;
         const ll = [HOME[0] + (r * Math.cos(angle * t)) / 111320, HOME[1] + (r * Math.sin(angle * t)) / (111320 * Math.cos(HOME[0] * t))];
@@ -1395,7 +1292,7 @@ br.m { display: none; }
       ring(R1, 0, 'z1', '2km 안 · 출장비 없음');
       ring(R2, 0, 'z2', '2~4km · +10,000원');
       const gajiMini = '<img src="img/gaji-96.png" alt="">';
-      L.marker(HOME, { icon: L.divIcon({ className: '', html: `<span class="mk home">${gajiMini}수지구청역</span>`, iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
+      L.marker(HOME, { icon: L.divIcon({ className: '', html: `<span class="home-pin"><span class="pulse"></span><span class="mk home">${gajiMini}수지구청역</span></span>`, iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
       ['동천역', '성복역', '상현역', '죽전역', '미금역', '단국대학교 죽전캠퍼스', '신봉동'].forEach((n) => {
         const p = PLACES.find((x) => x.n === n);
         const z = zoneOf(dist(HOME, p.ll));
@@ -1471,6 +1368,15 @@ br.m { display: none; }
     $('areaQ').value = b.dataset.q;
     $('areaForm').requestSubmit();
   }));
+  /* ---------- 확인서 전체 보기 ---------- */
+  const shot = $('reportShot');
+  if (shot) $('reportMore').addEventListener('click', () => {
+    const open = shot.classList.toggle('open');
+    $('reportMore').textContent = open ? '접기' : '확인서 전체 보기';
+    $('reportMore').setAttribute('aria-expanded', String(open));
+    if (!open) shot.scrollIntoView({ block: 'start' });
+  });
+
   /* ---------- 움직임 ---------- */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (!reduce && 'IntersectionObserver' in window) {

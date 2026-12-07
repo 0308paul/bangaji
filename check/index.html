@@ -194,6 +194,8 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
 .textout { margin: 0; white-space: pre-wrap; font-family: var(--font); font-size: 14px; line-height: 1.75; background: var(--card); border-radius: 14px; padding: 14px 16px; max-height: 50vh; overflow: auto; }
 .confirm { padding: 12px; border-radius: 14px; background: var(--sun-soft); color: var(--warn); font-size: 14.5px; font-weight: 500; display: grid; gap: 10px; }
 .example-note { font-size: 13px; color: var(--ink-2); text-align: center; }
+body.shot .bar, body.shot .prep, body.shot .mode, body.shot .actions { display: none !important; }
+body.shot main { padding: 30px 14px 14px; max-width: 680px; }
 .drive-set { border-top: 1px dashed var(--line); padding-top: 12px; }
 .drive-set > summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; font-size: 15px; font-weight: 700; }
 .drive-set > summary::-webkit-details-marker { display: none; }
@@ -880,10 +882,9 @@ a.btn { text-decoration: none; }
     $('prep').open = true;
     syncAll(); window.scrollTo({ top: 0 });
   });
-  $('exampleBtn').addEventListener('click', () => {
-    const now = Date.now();
+  const fillExample = (start, end, addr, isExample) => {
     state = blank();
-    Object.assign(state.info, { addr: '예시) 풍덕천동 ○○빌 302호', plan: 'photo', req: ['냉장고 소음', '햇빛 드는 방향', ''], perm: true, who: '중개사에게 문자로 허락받음', start: now - 29 * 60000, end: now, example: true, hand: '세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요!' });
+    Object.assign(state.info, { addr, plan: 'photo', req: ['냉장고 소음', '햇빛 드는 방향', ''], perm: true, who: '중개사에게 문자로 허락받음', start, end, example: isExample, hand: '세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요!' });
     state.photos = 14;
     const set = (id, o) => Object.assign(S(id), o);
     ['door-lock', 'door-wall', 'bath-drain', 'bath-toilet', 'bath-smell', 'bath-fan', 'k-sink', 'k-fridge', 'r-floor', 'r-ceiling', 'r-light', 'r-aircon', 'w-screen'].forEach((id) => set(id, { st: '양호' }));
@@ -913,10 +914,22 @@ a.btn { text-decoration: none; }
     set('q2', { st: '해당 없음' });
     state.open = '';
     state.mode = 'view';
+  };
+  $('exampleBtn').addEventListener('click', () => {
+    const now = Date.now();
+    fillExample(now - 29 * 60000, now, '예시) 풍덕천동 ○○빌 302호', true);
     $('prep').open = false;
     save(); syncAll();
     $('board').scrollIntoView({ block: 'start' });
   });
+
+  // 사이트 '확인서 샘플' 사진을 만들 때만 쓰는 화면 (주소 끝에 ?sample)
+  if (new URLSearchParams(location.search).has('sample')) {
+    fillExample(new Date(2026, 11, 12, 14, 2).getTime(), new Date(2026, 11, 12, 14, 31).getTime(), '풍덕천동 ○○빌 302호', false);
+    document.body.classList.add('shot');
+    syncAll();
+    return;
+  }
 
   if (state.info.start) $('prep').open = false;
   syncAll();
