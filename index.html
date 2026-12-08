@@ -62,8 +62,8 @@ img{max-width:100%}
   --font-cute: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
   --font-hand: "Gaegu", "Jua", "Malgun Gothic", cursive;
 
-  --h-hero: clamp(2.75rem, 6.2vw, 5rem);
-  --h-sec: clamp(2.125rem, 4.8vw, 3.75rem);
+  --h-hero: clamp(2.375rem, 4.2vw, 3.5rem);
+  --h-sec: clamp(1.75rem, 3.2vw, 2.75rem);
   --fs-lead: clamp(1.125rem, 1.8vw, 1.375rem);
 }
 
@@ -86,7 +86,7 @@ a { color: inherit; }
   padding-left: max(20px, env(safe-area-inset-left, 0px));
   padding-right: max(20px, env(safe-area-inset-right, 0px));
 }
-section[id] { scroll-margin-top: 64px; }
+section[id] { scroll-margin-top: 88px; }
 
 /* ---------- pills ---------- */
 .pill {
@@ -109,10 +109,11 @@ section[id] { scroll-margin-top: 64px; }
 
 /* ---------- header ---------- */
 .top {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
-  background: rgb(255 255 255 / .86); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px);
+  position: fixed; top: env(safe-area-inset-top, 0px); left: 0; right: 0; z-index: 1100;
+  background: transparent; transition: background-color .25s ease, box-shadow .25s ease;
 }
-.top-in { display: flex; align-items: center; gap: 28px; min-height: 60px; }
+.top.scrolled { background: rgb(255 255 255 / .86); backdrop-filter: saturate(180%) blur(14px); -webkit-backdrop-filter: saturate(180%) blur(14px); box-shadow: 0 1px 0 rgb(0 0 0 / .06); }
+.top-in { display: flex; align-items: center; gap: 28px; min-height: 77px; }
 .logo { display: inline-flex; align-items: center; gap: 7px; text-decoration: none; font-family: var(--font); font-size: 19px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; color: var(--ink); }
 .logo svg { width: 22px; height: 22px; flex: none; display: block; }
 .nav { display: flex; gap: 26px; margin-left: auto; font-size: 15px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink); }
@@ -124,7 +125,14 @@ section[id] { scroll-margin-top: 64px; }
 .hero-card { position: relative; overflow: hidden; border-radius: 32px; width: 100%; height: clamp(520px, calc((100vw - 24px) * .62), 860px); background: #E7DDF3; }
 .hero-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center bottom; display: block; }
 .crew3d { position: absolute; z-index: 1; left: 50%; bottom: 5%; transform: translateX(-50%); height: 36%; display: flex; align-items: flex-end; gap: clamp(4px, 1.6vw, 22px); pointer-events: none; }
-.c3d { display: block; width: auto; filter: drop-shadow(0 14px 10px rgb(60 40 70 / .22)); transform-origin: 50% 100%; }
+.c3d { display: block; filter: drop-shadow(0 14px 10px rgb(60 40 70 / .22)); transform-origin: 50% 100%; }
+.char { position: relative; display: block; line-height: 0; }
+.char img { display: block; height: 100%; width: auto; }
+.pal.char img, .fr.char img { width: 100%; height: auto; }
+.lid { position: absolute; left: var(--x); top: var(--y); width: var(--w); height: var(--h); border-radius: 50%; background: var(--c); box-shadow: inset 0 -2px 0 rgb(36 18 47 / .8); transform: scaleY(0); transform-origin: 50% 0; animation: blink 5.2s infinite; }
+.c-cam .lid, .pal-4 .lid, .fr-a .lid { animation-duration: 6.4s; animation-delay: -2.7s; }
+.pal-2 .lid { animation-delay: -1.3s; }
+@keyframes blink { 0%, 91%, 100% { transform: scaleY(0); } 93%, 95% { transform: scaleY(1); } }
 .c3d.c-clip { height: 100%; animation: breathe 4.6s ease-in-out infinite; }
 .c3d.c-cam { height: 82%; animation: breathe 5.2s ease-in-out infinite; animation-delay: -1.9s; }
 @keyframes breathe { 0%, 100% { transform: translateY(0) scale(1, 1); } 50% { transform: translateY(-1.6%) scale(1.006, 1.014); } }
@@ -133,9 +141,9 @@ section[id] { scroll-margin-top: 64px; }
 .cloud.c1 { top: 15%; left: 7%; }
 .cloud.c2 { top: 9%; right: 13%; transform: scale(.8); }
 .cloud.c3 { top: 32%; right: 4%; transform: scale(.6); opacity: .6; }
-.hero-text { position: relative; z-index: 2; text-align: center; padding: clamp(60px, 8vw, 104px) 20px 0; }
-.hero-text h1 { font-size: var(--h-hero); font-weight: 800; letter-spacing: -0.045em; line-height: 1.12; }
-.hero-sub { margin-top: 14px; font-size: clamp(1.5rem, 2.8vw, 2.125rem); font-weight: 800; letter-spacing: -0.03em; color: var(--eggplant); }
+.hero-text { position: absolute; z-index: 2; left: 0; right: 0; top: 77px; bottom: 40%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 20px; }
+.hero-text h1 { font-size: var(--h-hero); font-weight: 700; letter-spacing: -0.04em; line-height: 1.15; }
+.hero-sub { margin-top: 12px; font-size: clamp(1.25rem, 2vw, 1.625rem); font-weight: 700; letter-spacing: -0.03em; color: var(--eggplant); }
 .hero-cta { margin-top: 26px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
 .hero-stage { position: relative; display: flex; justify-content: center; margin-top: clamp(24px, 4vw, 44px); padding-top: 12px; }
 .town { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
@@ -144,11 +152,11 @@ section[id] { scroll-margin-top: 64px; }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
 
 /* ---------- common section ---------- */
-.sec { padding-block: clamp(84px, 11vw, 140px); }
+.sec { padding-block: clamp(72px, 8vw, 110px); }
 .sec.gray { background: var(--bg-2); }
-.center-head { text-align: center; max-width: 780px; margin: 0 auto clamp(44px, 6vw, 64px); }
+.center-head { text-align: center; max-width: 780px; margin: 0 auto clamp(36px, 4.6vw, 56px); }
 .eyebrow { font-size: 16px; font-weight: 700; color: var(--eggplant); }
-.center-head h2, .night-head h2, .final h2 { margin-top: 12px; font-size: var(--h-sec); font-weight: 800; letter-spacing: -0.04em; line-height: 1.2; }
+.center-head h2, .night-head h2, .final h2 { margin-top: 12px; font-size: var(--h-sec); font-weight: 590; letter-spacing: -0.03em; line-height: 1.25; }
 .center-head h2 em, .night-head h2 em, .final h2 em, .hero-text h1 em { font-style: normal; color: var(--eggplant); }
 .night-head h2 em { color: #C9A6F2; }
 .center-head .lead { margin-top: 20px; font-size: var(--fs-lead); line-height: 1.6; color: var(--ink-2); text-wrap: balance; }
@@ -156,9 +164,9 @@ br.m { display: none; }
 @media (max-width: 699px) { br.d { display: none; } br.m { display: inline; } }
 
 /* ---------- intro: phone stage + marquee ---------- */
-.intro { padding-block: clamp(84px, 11vw, 140px) clamp(64px, 8vw, 100px); }
+.intro { padding-block: clamp(72px, 8vw, 110px) clamp(56px, 6vw, 84px); }
 .stage { position: relative; display: flex; justify-content: center; padding-block: 12px 8px; overflow: clip; }
-.pal { position: absolute; z-index: 1; height: auto; }
+.pal { position: absolute; z-index: 1; }
 .pal-1 { left: calc(50% - 400px); top: 30px; width: 100px; transform: rotate(-14deg); filter: hue-rotate(28deg) saturate(.7) brightness(1.18); }
 .pal-2 { left: calc(50% - 300px); bottom: 0; width: 180px; transform-origin: 50% 100%; animation: palL 4.6s ease-in-out infinite; }
 @keyframes palL { 0%, 100% { transform: rotate(5deg) translateY(0); } 50% { transform: rotate(5deg) translateY(-6px); } }
@@ -207,7 +215,7 @@ br.m { display: none; }
 
 
 /* ---------- big numbers ---------- */
-.stats { padding-block: 0 clamp(72px, 9vw, 120px); }
+.stats { padding-block: 0 clamp(64px, 7vw, 100px); }
 .stats-in { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .stat-card { background: var(--bg-2); border-radius: 30px; padding: clamp(26px, 3vw, 40px); }
 .stat-card .big { font-size: clamp(3.25rem, 7vw, 5.5rem); font-weight: 800; letter-spacing: -0.05em; line-height: 1; color: var(--eggplant); font-variant-numeric: tabular-nums; }
@@ -238,7 +246,7 @@ br.m { display: none; }
 .cmp.us { background: var(--eggplant); color: #FFFFFF; }
 .cmp small { font-size: 13.5px; font-weight: 700; color: var(--ink-3); }
 .cmp.us small { color: #D7C4F0; }
-.cmp h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+.cmp h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 700; letter-spacing: -0.03em; margin-top: 2px; }
 .cmp ul { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 14px; font-size: 17.5px; font-weight: 500; }
 .cmp li { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; }
 .cmp.self li::before { content: ""; width: 20px; height: 20px; margin-top: 3px; border-radius: 50%; background: linear-gradient(45deg, transparent 43%, #E5484D 43% 57%, transparent 57%) center / 9px 9px no-repeat, linear-gradient(-45deg, transparent 43%, #E5484D 43% 57%, transparent 57%) center / 9px 9px no-repeat, #FDE8E8; }
@@ -302,14 +310,14 @@ br.m { display: none; }
 .feat-art svg { width: 46%; height: auto; }
 .feat-body { padding: 20px 24px 26px; }
 .feat-body small { font-size: 13px; font-weight: 700; color: var(--ink-2); }
-.feat-body h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+.feat-body h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
 .feat-body p { font-size: 16px; color: var(--ink-2); margin-top: 6px; }
 
 /* ---------- buy ---------- */
 .buy { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 28px; align-items: start; }
 .box { position: sticky; top: 84px; background: #FFFFFF; border-radius: 32px; padding: 30px; }
 .box-kicker { font-size: 14px; font-weight: 700; color: var(--ink-2); }
-.box h3 { font-size: 30px; font-weight: 800; letter-spacing: -0.03em; margin-top: 2px; }
+.box h3 { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; margin-top: 2px; }
 .box-sub { font-size: 15px; color: var(--ink-2); margin-top: 4px; }
 .bx-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 22px; }
 .bx { background: var(--bg-2); border-radius: 20px; padding: 16px 12px 14px; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; transition: opacity .2s ease; }
@@ -366,9 +374,9 @@ br.m { display: none; }
 @keyframes pulse { from { transform: scale(.6); opacity: .9; } to { transform: scale(2.6); opacity: 0; } }
 .home-pin .mk.home { position: relative; transform: none; box-shadow: 0 10px 24px -8px rgb(60 20 100 / .6); }
 .map .leaflet-control-zoom { border: 0 !important; box-shadow: 0 10px 24px -12px rgb(0 0 0 / .5) !important; border-radius: 14px !important; overflow: hidden; margin: 16px 16px 0 0 !important; }
-.map .leaflet-control-zoom a { width: 44px !important; height: 44px !important; line-height: 42px !important; font-size: 22px !important; color: var(--ink) !important; }
+.map .leaflet-control-zoom a { cursor: pointer !important; width: 44px !important; height: 44px !important; line-height: 42px !important; font-size: 22px !important; color: var(--ink) !important; }
 .map-panel { position: absolute; z-index: 600; top: 24px; left: calc(max(12px, env(safe-area-inset-left, 0px)) + 24px); width: min(390px, calc(100% - 72px)); max-height: calc(100% - 48px); overflow: auto; background: rgb(255 255 255 / .97); border-radius: 26px; padding: 22px 22px 20px; box-shadow: 0 20px 50px -24px rgb(40 20 60 / .55); }
-.map-panel h3 { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; }
+.map-panel h3 { font-size: 24px; font-weight: 700; letter-spacing: -0.03em; }
 .map-panel > p { font-size: 15.5px; color: var(--ink-2); margin-top: 4px; }
 .area-form { display: flex; gap: 8px; margin-top: 14px; }
 .area-form input { flex: 1; min-width: 0; min-height: 48px; border: 1.5px solid var(--line); border-radius: 14px; padding: 0 14px; font-family: var(--font); font-size: 16px; background: #FFFFFF; }
@@ -441,11 +449,11 @@ br.m { display: none; }
 .ncard-art svg { width: 42%; height: auto; }
 .ncard-body { padding: 20px 24px 26px; }
 .ncard-body small { font-size: 13px; font-weight: 700; color: var(--night-ink-2); }
-.ncard-body h3 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-top: 4px; }
+.ncard-body h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
 .ncard-body p { font-size: 16px; color: var(--night-ink-2); margin-top: 6px; }
-.faq-wrap { margin-top: clamp(84px, 11vw, 130px); }
+.faq-wrap { margin-top: clamp(72px, 8vw, 110px); }
 .faq-head { margin-bottom: 20px; }
-.faq-head h2 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -0.03em; }
+.faq-head h2 { font-size: var(--h-sec); font-weight: 590; letter-spacing: -0.03em; }
 .faq details { border-top: 1px solid var(--night-line); }
 .faq details:last-child { border-bottom: 1px solid var(--night-line); }
 .faq summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 24px 4px; font-size: 18.5px; font-weight: 700; }
@@ -455,7 +463,7 @@ br.m { display: none; }
 .faq details p { color: var(--night-ink-2); padding: 0 4px 22px; max-width: 760px; }
 
 /* ---------- final + footer ---------- */
-.final { text-align: center; padding-block: clamp(96px, 12vw, 150px) 40px; }
+.final { text-align: center; padding-block: clamp(80px, 9vw, 120px) 40px; }
 .final .cta-row { margin-top: 28px; display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; }
 .foot { font-size: 13px; color: var(--ink-2); }
 .foot-in { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-block: 40px 28px; border-top: 1px solid var(--line); }
@@ -468,12 +476,10 @@ br.m { display: none; }
 .biz dd { margin: 0; }
 .biz a { color: inherit; }
 .foot-note { margin-top: 10px; }
-.friends { display: flex; justify-content: center; align-items: flex-end; gap: clamp(2px, 2.5vw, 34px); height: clamp(96px, 13vw, 170px); overflow: hidden; }
-.friends img { height: 200%; width: auto; flex: none; transform: translateY(42%); }
-.friends .fr-a { animation: peekA 5s ease-in-out infinite; }
-.friends .fr-b { animation: peekB 5.6s ease-in-out infinite; animation-delay: -2.4s; }
-@keyframes peekA { 0%, 100% { transform: translateY(44%) rotate(-4deg); } 50% { transform: translateY(40%) rotate(-4deg); } }
-@keyframes peekB { 0%, 100% { transform: translateY(40%) rotate(4deg); } 50% { transform: translateY(36%) rotate(4deg); } }
+.friends { display: flex; justify-content: center; align-items: flex-end; gap: clamp(10px, 3vw, 40px); padding: 16px 0 24px; }
+.friends .fr { width: clamp(84px, 9vw, 120px); transform-origin: 50% 100%; filter: drop-shadow(0 10px 8px rgb(60 40 70 / .18)); }
+.friends .fr-a { animation: breathe 5.2s ease-in-out infinite; animation-delay: -1.5s; }
+.friends .fr-b { animation: breathe 4.6s ease-in-out infinite; }
 
 .mbar { display: none; }
 
@@ -506,8 +512,10 @@ br.m { display: none; }
   .crew3d { height: 34%; bottom: 6%; }
   .cloud.c2 { top: 3%; right: 6%; transform: scale(.55); }
   .hero-cta .pill.big { min-height: 50px; padding: 0 20px; font-size: 15.5px; }
-  .pal-2 { left: calc(50% - 215px); width: 110px; bottom: 20px; }
-  .pal-4 { right: calc(50% - 215px); width: 100px; }
+  .phone { max-width: 74vw; }
+  .pal-2 { width: 26vw; left: max(-14px, calc(50% - 37vw - 16vw)); bottom: 4%; }
+  .pal-4 { width: 24vw; right: max(-14px, calc(50% - 37vw - 14vw)); bottom: 2%; }
+  .hero-text { bottom: 41%; }
   .bx-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .opts.row { grid-template-columns: minmax(0, 1fr); }
   .opts.row .opt { text-align: left; }
@@ -536,7 +544,7 @@ br.m { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float, .hero-img, .c3d, .pal, .friends img, .pin, .home-pin .pulse { animation: none !important; }
+  .float, .hero-img, .c3d, .pal, .friends .fr, .pin, .home-pin .pulse, .lid { animation: none !important; }
   .rv.in { animation: none; }
   .chips-track { animation: none; width: auto; justify-content: center; }
   .chips { -webkit-mask-image: none; mask-image: none; }
@@ -591,7 +599,7 @@ br.m { display: none; }
       <a href="#area">출장 지역</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="pill black sm" href="#buy" data-kakao>카톡 문의</a>
+    <a class="pill black sm" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡 문의</a>
   </div>
 </header>
 
@@ -605,14 +613,14 @@ br.m { display: none; }
         <img class="hero-img" src="img/hero-bg.jpg" alt="" width="1536" height="1024" fetchpriority="high">
       </picture>
       <div class="crew3d" role="img" aria-label="카메라와 클립보드를 든 가지 두 친구가 동네 길에 서 있어요">
-        <img class="c3d c-cam" src="img/gaji-camera.webp" alt="" width="382" height="640">
-        <img class="c3d c-clip" src="img/gaji.webp" alt="" width="409" height="640">
+        <span class="char c3d c-cam"><img src="img/gaji-camera.webp" alt="" width="382" height="640" loading="lazy"><i class="lid" style="--x:37.2%;--y:35.0%;--w:9.6%;--h:6.1%;--c:#9D447B"></i><i class="lid" style="--x:62.4%;--y:34.9%;--w:9.0%;--h:6.0%;--c:#B25A8C"></i></span>
+        <span class="char c3d c-clip"><img src="img/gaji.webp" alt="" width="409" height="640" loading="lazy"><i class="lid" style="--x:35.2%;--y:34.6%;--w:9.1%;--h:6.6%;--c:#964479"></i><i class="lid" style="--x:58.7%;--y:34.9%;--w:8.8%;--h:6.0%;--c:#A95284"></i></span>
       </div>
       <div class="hero-text">
-        <h1>방 보러 직접<br>가지 마세요</h1>
+        <h1>방 보러 직접 <br>가지 마세요</h1>
         <p class="hero-sub">가지가 대신 갈게요</p>
         <div class="hero-cta">
-          <a class="pill black big" href="#buy" data-kakao>카톡으로 문의하기</a>
+          <a class="pill black big" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>
           <a class="pill white big" href="#buy">상품 보기</a>
         </div>
       </div>
@@ -629,8 +637,8 @@ br.m { display: none; }
       </div>
     </div>
     <div class="stage">
-      <img class="pal pal-2" src="img/gaji.webp" alt="" aria-hidden="true" loading="lazy">
-      <img class="pal pal-4" src="img/gaji-camera.webp" alt="" aria-hidden="true" loading="lazy">
+      <span class="char pal pal-2" aria-hidden="true"><img src="img/gaji.webp" alt="" width="409" height="640" loading="lazy"><i class="lid" style="--x:35.2%;--y:34.6%;--w:9.1%;--h:6.6%;--c:#964479"></i><i class="lid" style="--x:58.7%;--y:34.9%;--w:8.8%;--h:6.0%;--c:#A95284"></i></span>
+      <span class="char pal pal-4" aria-hidden="true"><img src="img/gaji-camera.webp" alt="" width="382" height="640" loading="lazy"><i class="lid" style="--x:37.2%;--y:35.0%;--w:9.6%;--h:6.1%;--c:#9D447B"></i><i class="lid" style="--x:62.4%;--y:34.9%;--w:9.0%;--h:6.0%;--c:#B25A8C"></i></span>
       <div class="phone" role="img" aria-label="카톡 대화 예시. 고객이 방 확인을 부탁하고, 방가지가 다녀와서 확인서와 사진 14장, 영상을 보내요">
         <div class="screen" aria-hidden="true">
           <div class="status"><span>9:41</span><span>●●●</span></div>
@@ -688,17 +696,17 @@ br.m { display: none; }
       <div class="stat-card">
         <p class="big" data-count="30">30<small>가지+</small></p>
         <h3>직접 해보고 확인합니다</h3>
-        <p>수압, 온수, 배수부터 관리비까지<br>정해진 순서대로 확인합니다.</p>
+        <p>수압, 온수, 배수부터 관리비까지 <br>정해진 순서대로 확인합니다.</p>
       </div>
       <div class="stat-card">
         <p class="big">당일</p>
         <h3>결과는 그날 받습니다</h3>
-        <p>확인서와 사진, 영상을<br>방문 당일 카톡으로 보내드립니다.</p>
+        <p>확인서와 사진, 영상을 <br>방문 당일 카톡으로 보내드립니다.</p>
       </div>
       <div class="stat-card">
         <p class="big">1<small>회</small></p>
         <h3>방문 한 번에 한 번 결제</h3>
-        <p>방문 일정이 확정되면 결제합니다.<br>정기 결제는 없습니다.</p>
+        <p>방문 일정이 확정되면 결제합니다. <br>정기 결제는 없습니다.</p>
       </div>
     </div>
   </section>
@@ -708,7 +716,7 @@ br.m { display: none; }
     <div class="wrap">
       <div class="center-head">
         <p class="eyebrow">방 하나를 보기까지</p>
-        <h2>방 하나 보려면<br>이 <em>다섯 단계</em>를 거쳐야 해요</h2>
+        <h2>방 하나 보려면 <br>이 <em>다섯 단계</em>를 거쳐야 해요</h2>
         <p class="lead">연락하고, 일정을 맞추고, 오가는 데만 며칠이 걸립니다. <br class="d">첫 단계만 해주시면 나머지는 방가지가 한 번에 처리합니다.</p>
       </div>
 
@@ -780,7 +788,7 @@ br.m { display: none; }
     <div class="wrap">
       <div class="center-head">
         <p class="eyebrow">확인서 샘플</p>
-        <h2>사진만으로는 알 수 없는 것까지<br><em>확인서</em>에 담습니다</h2>
+        <h2>사진만으로는 알 수 없는 것까지 <br><em>확인서</em>에 담습니다</h2>
         <p class="lead">30가지가 넘는 항목을 같은 순서로 확인하고 <br class="d">공간별로 정리해 전달합니다.</p>
       </div>
 
@@ -851,7 +859,7 @@ br.m { display: none; }
     <div class="wrap">
       <div class="center-head">
         <p class="eyebrow">상품</p>
-        <h2>필요한 만큼 골라서<br><em>한 번만</em> 결제하세요</h2>
+        <h2>필요한 만큼 골라서 <br><em>한 번만</em> 결제하세요</h2>
         <p class="lead">모든 상품은 방 한 곳, 1회 방문 기준입니다. <br class="d">방문 일정이 확정되면 결제하고, 결제 확인 후 방문합니다.</p>
       </div>
 
@@ -1002,7 +1010,7 @@ br.m { display: none; }
         <h2><em>허락받은 집만,</em><br>확인한 만큼만 기록합니다</h2>
         <p class="lead">방가지는 현장을 확인하고 기록하는 일만 합니다. <br class="d">매물 소개, 가격 협상, 계약은 공인중개사와 진행해 주세요.</p>
         <div class="cta-row">
-          <a class="pill white" href="#buy" data-kakao>카톡으로 문의하기</a>
+          <a class="pill white" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>
           <a class="pill line-dark" href="#faq">자주 묻는 질문</a>
         </div>
       </div>
@@ -1105,9 +1113,9 @@ br.m { display: none; }
   <section class="final">
     <div class="wrap">
       <p class="eyebrow">방가지</p>
-      <h2>이사 오기 전에,<br><em>방가지가 먼저</em> 다녀오겠습니다</h2>
+      <h2>이사 오기 전에, <br><em>방가지가 먼저</em> 다녀오겠습니다</h2>
       <div class="cta-row">
-        <a class="pill black big" href="#buy" data-kakao>카톡으로 문의하기</a>
+        <a class="pill black big" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>
         <a class="pill light big" href="#buy">상품 보기</a>
       </div>
     </div>
@@ -1128,7 +1136,8 @@ br.m { display: none; }
           <div><dt>대표</dt><dd>김민섭</dd></div>
           <div><dt>사업자등록번호</dt><dd>857-55-00842 <a href="http://www.ftc.go.kr/bizCommPop.do?wrkr_no=8575500842" target="_blank" rel="noopener">사업자정보확인</a></dd></div>
           <div><dt>통신판매업 신고</dt><dd>제2026-서울동작-0299호</dd></div>
-          <div><dt>문의</dt><dd>카카오톡 채널 (준비 중)</dd></div>
+          <div><dt>사업장 주소</dt><dd>서울특별시 강남구 역삼로 512, 5층 2460호(대치동, 인테크빌딩)</dd></div>
+          <div><dt>문의</dt><dd><a href="https://pf.kakao.com/_xfxoCxmX" target="_blank" rel="noopener">카카오톡 채널 방가지</a></dd></div>
         </dl>
         <p class="foot-note">방가지는 공인중개사 사무소가 아니며, 매물 중개나 조건 협상, 계약 대행을 하지 않습니다.</p>
       </div>
@@ -1143,8 +1152,8 @@ br.m { display: none; }
     </div>
   </div>
   <div class="friends" aria-hidden="true">
-    <img src="img/gaji-camera.webp" alt="" loading="lazy" class="fr-a">
-    <img src="img/gaji.webp" alt="" loading="lazy" class="fr-b">
+    <span class="char fr fr-a"><img src="img/gaji-camera.webp" alt="" width="382" height="640" loading="lazy"><i class="lid" style="--x:37.2%;--y:35.0%;--w:9.6%;--h:6.1%;--c:#9D447B"></i><i class="lid" style="--x:62.4%;--y:34.9%;--w:9.0%;--h:6.0%;--c:#B25A8C"></i></span>
+    <span class="char fr fr-b"><img src="img/gaji.webp" alt="" width="409" height="640" loading="lazy"><i class="lid" style="--x:35.2%;--y:34.6%;--w:9.1%;--h:6.6%;--c:#964479"></i><i class="lid" style="--x:58.7%;--y:34.9%;--w:8.8%;--h:6.0%;--c:#A95284"></i></span>
   </div>
 </footer>
 
@@ -1161,7 +1170,7 @@ br.m { display: none; }
 <script>
 (() => {
   // 카카오톡 채널 채팅 주소가 생기면 여기에 넣으세요. 예: 'https://pf.kakao.com/_xxxxxx/chat'
-  const KAKAO_CHAT_URL = '';
+  const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xfxoCxmX/chat';
   if (KAKAO_CHAT_URL) {
     document.querySelectorAll('[data-kakao]').forEach((a) => {
       a.href = KAKAO_CHAT_URL;
@@ -1277,6 +1286,10 @@ br.m { display: none; }
     try {
       map = L.map('map', { zoomSnap: 0.25, zoomControl: false, tap: false, gestureHandling: !!window.leafletGestureHandling, gestureHandlingOptions: { text: { touch: '두 손가락으로 지도를 움직이거나 확대해 보세요', scroll: 'Ctrl을 누른 채 스크롤하면 지도가 확대·축소돼요', scrollMac: '⌘를 누른 채 스크롤하면 지도가 확대·축소돼요' }, duration: 1200 } });
       L.control.zoom({ position: 'topright', zoomInTitle: '확대', zoomOutTitle: '축소' }).addTo(map);
+      document.querySelectorAll('#map .leaflet-control-zoom a').forEach((a) => {
+        a.removeAttribute('href'); a.setAttribute('role', 'button'); a.setAttribute('tabindex', '0');
+        a.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); a.click(); } });
+      });
       map.attributionControl.setPrefix('<a href="https://leafletjs.com" target="_blank" rel="noopener">Leaflet</a>');
       L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
         maxZoom: 18,
@@ -1320,7 +1333,7 @@ br.m { display: none; }
     } else if (z === 'z3') {
       body = `<p class="ar-verdict">추후 가능할 예정이에요</p>
         <p class="ar-text">지금은 수지구청역에서 4km 안까지만 다녀요. 출장 지역을 넓히면 이 동네도 갈게요. 카톡으로 남겨주시면 가능해질 때 먼저 알려드릴게요.</p>
-        <a class="pill black" href="#buy" data-kakao>카톡으로 알림 받기</a>`;
+        <a class="pill black" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 알림 받기</a>`;
     } else {
       body = `<p class="ar-verdict">아직 서비스 지역이 아니에요</p>
         <p class="ar-text">지금은 수지구청역 주변만 다녀요. 다른 지역은 나중에 차차 넓혀갈게요.</p>`;
@@ -1368,6 +1381,12 @@ br.m { display: none; }
     $('areaQ').value = b.dataset.q;
     $('areaForm').requestSubmit();
   }));
+  /* ---------- 헤더: 맨 위에서는 투명, 내리면 흰 배경 ---------- */
+  const topBar = document.querySelector('.top');
+  const onScroll = () => topBar.classList.toggle('scrolled', window.scrollY > 8);
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
   /* ---------- 확인서 전체 보기 ---------- */
   const shot = $('reportShot');
   if (shot) $('reportMore').addEventListener('click', () => {
