@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>방가지 운영 도우미</title>
+<meta name="description" content="방가지 운영 도우미">
+<link rel="canonical" href="https://0308paul.github.io/bangaji/ops/">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex, nofollow">
+<style>
+:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<style>
+/* 운영 도우미: 손님 신청서를 붙여넣으면 보낼 문구, 금액, 환불, 장부를 만들어 주는 대표님 전용 휴대폰 도구.
+   위에서 아래로 일하는 순서대로: 신청서 → 주문 정보 → 진행 단계 → 보낼 문구 → 장부. 저장은 이 기기에만. */
+:root {
+  color-scheme: light;
+  --bg: #F5F3F8; --card: #FFFFFF; --ink: #121016; --ink-2: #625D69; --ink-3: #9A95A1; --line: #E7E3EC;
+  --eggplant: #5E2E96; --eggplant-soft: #F0E8F9; --leaf: #2A7F37; --leaf-soft: #E4F3E3; --sun-soft: #FFF4D6; --warn: #9A5800;
+  --font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font); font-size: 16px; line-height: 1.55; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+h1, h2, h3 { margin: 0; }
+p { margin: 0; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--eggplant); outline-offset: 2px; border-radius: 8px; }
+.wrap { max-width: 680px; margin-inline: auto; padding: 0 max(12px, env(safe-area-inset-left, 0px)) 120px; }
+
+.top { position: sticky; top: 0; z-index: 5; background: rgb(255 255 255 / .94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.top-in { max-width: 680px; margin-inline: auto; padding: 10px 14px; display: flex; align-items: center; gap: 10px; }
+.top h1 { font-size: 18px; font-weight: 900; color: var(--eggplant); }
+.top .sum { margin-left: auto; text-align: right; font-size: 13px; color: var(--ink-2); line-height: 1.3; }
+.top .sum b { display: block; font-size: 17px; color: var(--ink); font-variant-numeric: tabular-nums; }
+
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 16px; margin-top: 12px; }
+.card > h2 { font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.card > h2 small { font-size: 12.5px; font-weight: 500; color: var(--ink-3); }
+.hint { font-size: 13.5px; color: var(--ink-2); }
+details.card > summary { list-style: none; cursor: pointer; font-size: 16px; font-weight: 900; display: flex; align-items: center; gap: 8px; }
+details.card > summary::-webkit-details-marker { display: none; }
+details.card > summary::after { content: "열기"; margin-left: auto; font-size: 13px; font-weight: 700; color: var(--eggplant); }
+details.card[open] > summary::after { content: "닫기"; }
+details.card[open] > summary { margin-bottom: 10px; }
+
+.grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.grid .full { grid-column: 1 / -1; }
+label.f { display: grid; gap: 4px; font-size: 13px; font-weight: 700; color: var(--ink-2); min-width: 0; }
+.inp { width: 100%; min-width: 0; border: 1.5px solid var(--line); border-radius: 12px; background: #FFFFFF; padding: 10px 12px; font-size: 16px; font-weight: 500; color: var(--ink); }
+textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
+.inp:focus { border-color: var(--eggplant); outline: none; }
+.check { display: flex; align-items: center; gap: 8px; font-size: 15px; font-weight: 500; color: var(--ink); }
+.check input { width: 20px; height: 20px; accent-color: var(--eggplant); }
+
+.btn { border: 0; border-radius: 999px; padding: 10px 16px; font-size: 15px; font-weight: 700; cursor: pointer; background: var(--eggplant); color: #FFFFFF; min-height: 44px; }
+.btn.line { background: #FFFFFF; color: var(--eggplant); border: 1.5px solid var(--eggplant); }
+.btn.ghost { background: var(--bg); color: var(--ink-2); }
+.btn.sm { min-height: 36px; padding: 6px 12px; font-size: 13.5px; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 10px; }
+
+.steps { display: flex; flex-wrap: wrap; gap: 6px; }
+.steps button { border: 1.5px solid var(--line); background: #FFFFFF; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; color: var(--ink-2); cursor: pointer; min-height: 36px; }
+.steps button[aria-pressed="true"] { background: var(--leaf-soft); border-color: var(--leaf); color: var(--leaf); }
+.steps button[aria-pressed="true"]::before { content: "✓ "; }
+
+.msg { border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; overflow: hidden; }
+.msg-head { display: flex; align-items: center; gap: 8px; padding: 10px 12px; background: var(--bg); }
+.msg-head b { font-size: 14.5px; }
+.msg-head span { font-size: 12.5px; color: var(--ink-3); }
+.msg-head .acts { margin-left: auto; display: flex; gap: 6px; }
+.msg pre { margin: 0; padding: 12px; white-space: pre-wrap; font-family: var(--font); font-size: 14.5px; line-height: 1.6; color: var(--ink); }
+.msg.warn pre { background: var(--sun-soft); }
+
+.refund-out { margin-top: 10px; padding: 12px; border-radius: 12px; background: var(--eggplant-soft); font-weight: 700; }
+
+.ledger { width: 100%; border-collapse: collapse; font-size: 13.5px; margin-top: 6px; }
+.ledger th, .ledger td { border-bottom: 1px solid var(--line); padding: 8px 4px; text-align: left; vertical-align: top; }
+.ledger th { color: var(--ink-3); font-weight: 700; font-size: 12.5px; }
+.ledger td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ledger tfoot td { font-weight: 900; border-bottom: 0; }
+.ledger button { border: 0; background: none; color: var(--eggplant); font-weight: 700; cursor: pointer; padding: 4px; font-size: 13px; }
+.empty { color: var(--ink-3); font-size: 14px; padding: 8px 0; }
+
+.toast { position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: #FFFFFF; padding: 10px 16px; border-radius: 999px; font-size: 14px; font-weight: 700; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.toast.show { opacity: 1; }
+@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } .msg-head { flex-wrap: wrap; } .msg-head .acts { margin-left: 0; width: 100%; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-in">
+    <h1>운영 도우미</h1>
+    <a class="btn ghost sm" href="../check/">현장 체크</a>
+    <p class="sum"><span id="topCode">새 신청</span><b id="topTotal">0원</b></p>
+  </div>
+</header>
+
+<main class="wrap">
+  <details class="card" id="setBox">
+    <summary>입금 계좌 <small class="hint" id="setState">아직 없음</small></summary>
+    <p class="hint">이 휴대폰에만 저장돼요. 사이트에는 올라가지 않아요.</p>
+    <div class="grid" style="margin-top:10px">
+      <label class="f">은행<input class="inp" id="sBank" placeholder="예: 카카오뱅크" autocomplete="off"></label>
+      <label class="f">예금주<input class="inp" id="sHolder" placeholder="예: 김민섭" autocomplete="off"></label>
+      <label class="f full">계좌번호<input class="inp" id="sAccount" inputmode="numeric" placeholder="숫자와 - 만" autocomplete="off"></label>
+    </div>
+  </details>
+
+  <section class="card">
+    <h2>1. 손님 신청서 <small>카톡으로 받은 글 그대로</small></h2>
+    <textarea class="inp" id="paste" placeholder="[방가지 신청] 신청번호 B4K7&#10;상품: 원룸 확인 1곳 (39,000원)&#10;..."></textarea>
+    <div class="row">
+      <button class="btn" type="button" id="readBtn">읽어서 채우기</button>
+      <button class="btn ghost" type="button" id="newBtn">새 신청</button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>2. 주문 정보</h2>
+    <div class="grid">
+      <label class="f">신청번호<input class="inp" id="code" autocomplete="off"></label>
+      <label class="f">손님 이름<input class="inp" id="name" placeholder="카톡 이름" autocomplete="off"></label>
+      <label class="f">방 크기
+        <select class="inp" id="plan"><option value="one">원룸 확인</option><option value="two">투룸 확인</option></select>
+      </label>
+      <label class="f">몇 곳
+        <select class="inp" id="cnt"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+      <label class="f">출장비
+        <select class="inp" id="trip"><option value="0">2km 안 (없음)</option><option value="10000">2~4km (10,000원)</option></select>
+      </label>
+      <label class="check" style="align-self:end;padding-bottom:10px"><input type="checkbox" id="night"> 밤 골목 확인</label>
+      <label class="f full">매물 링크<input class="inp" id="link" autocomplete="off"></label>
+      <label class="f">중개사 이름<input class="inp" id="agent" placeholder="예: ○○부동산 실장님" autocomplete="off"></label>
+      <label class="f">중개사 연락처<input class="inp" id="agentTel" inputmode="tel" autocomplete="off"></label>
+      <label class="f">손님 희망 일정<input class="inp" id="want" autocomplete="off"></label>
+      <label class="f">확정 방문 일시<input class="inp" id="visit" type="datetime-local"></label>
+      <label class="f full">특히 봐줬으면 하는 것<input class="inp" id="req" autocomplete="off"></label>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>3. 진행 단계 <small>누르면 표시돼요</small></h2>
+    <div class="steps" id="steps"></div>
+    <div class="row">
+      <button class="btn" type="button" id="saveBtn">장부에 저장</button>
+      <span class="hint" id="saveState"></span>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>4. 보낼 문구 <small>복사해서 보내기만 하세요</small></h2>
+    <div id="msgs"></div>
+  </section>
+
+  <section class="card">
+    <h2>5. 환불 계산</h2>
+    <div class="grid">
+      <label class="f full">사유
+        <select class="inp" id="rWhy">
+          <option value="before">방문 전 취소</option>
+          <option value="delay">사는 분·집주인 사정으로 미뤄져 환불 선택</option>
+          <option value="noentry">현장에서 못 들어감 / 방이 이미 나감</option>
+          <option value="nophoto">사진 촬영 허락 못 받음</option>
+          <option value="miss">방가지 실수로 기본 항목 빠짐</option>
+        </select>
+      </label>
+      <label class="f" id="rRoomsBox">해당 방 수
+        <select class="inp" id="rRooms"><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </label>
+    </div>
+    <p class="refund-out" id="rOut"></p>
+    <div class="msg"><div class="msg-head"><b>환불 안내</b><span>손님에게</span><div class="acts"><button class="btn sm" type="button" data-copy="rMsg">복사</button></div></div><pre id="rMsg"></pre></div>
+    <div class="row"><button class="btn line sm" type="button" id="rApply">이 금액을 장부 환불로 기록</button></div>
+  </section>
+
+  <section class="card">
+    <h2>6. 장부 <small>이 기기에 저장</small></h2>
+    <div id="ledger"></div>
+    <div class="row">
+      <button class="btn line sm" type="button" id="csvBtn">엑셀용 CSV 내려받기</button>
+    </div>
+    <p class="hint" style="margin-top:10px">결과를 보낸 지 30일이 지난 건은 매물 링크, 중개사 연락처, 요청 내용을 자동으로 지우고 금액 기록만 남겨요 (개인정보 처리방침).</p>
+  </section>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(() => {
+  const $ = (id) => document.getElementById(id);
+  const won = (n) => Number(n || 0).toLocaleString('ko-KR');
+  const PLANS = { one: { name: '원룸 확인', price: 39000, more: 29000, mins: 20 }, two: { name: '투룸 확인', price: 49000, more: 39000, mins: 30 } };
+  const NIGHT = 10000, PHOTO_REFUND = 10000;
+  const STEPS = [['got', '접수'], ['agent', '중개사 연락'], ['perm', '사는 분 허락'], ['fixed', '일정 확정'], ['paid', '입금 확인'], ['visited', '방문'], ['sent', '결과 전달'], ['review', '후기 요청']];
+  const FIELDS = ['code', 'name', 'plan', 'cnt', 'trip', 'link', 'agent', 'agentTel', 'want', 'visit', 'req'];
+  const KEY = 'bangaji-ops-v1', SKEY = 'bangaji-ops-settings';
+
+  const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
+  let settings = load(SKEY, { bank: '', account: '', holder: '' });
+  let book = load(KEY, { orders: [] });
+  let cur = blank();
+
+  function blank() { return { id: '', code: '', name: '', plan: 'one', cnt: '1', trip: '0', night: false, link: '', agent: '', agentTel: '', want: '', visit: '', req: '', steps: {}, refund: 0, created: Date.now() }; }
+  const saveBook = () => localStorage.setItem(KEY, JSON.stringify(book));
+  const roomsTotal = (p, n) => (n > 0 ? p.price + p.more * (n - 1) : 0);
+  const totalOf = (o) => { const p = PLANS[o.plan] || PLANS.one; return roomsTotal(p, Number(o.cnt) || 1) + (o.night ? NIGHT : 0) + (Number(o.trip) || 0); };
+  const planText = (o) => (PLANS[o.plan] || PLANS.one).name + ' ' + (o.cnt || 1) + '곳' + (o.night ? ' + 밤 골목 확인' : '');
+  const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1600); };
+  const visitKo = (v) => {
+    if (!v) return '(방문 일시)';
+    const d = new Date(v);
+    if (isNaN(d)) return v;
+    const h = d.getHours(), m = String(d.getMinutes()).padStart(2, '0');
+    return `${d.getMonth() + 1}월 ${d.getDate()}일(${'일월화수목금토'[d.getDay()]}) ${h < 12 ? '오전' : '오후'} ${h % 12 || 12}:${m}`;
+  };
+  const payName = (o) => (o.code || '') + (o.name || '').replace(/\s/g, '').slice(0, 3);
+
+  /* ---------- 신청서 읽기 ---------- */
+  function parse(text) {
+    const o = {};
+    const g = (re) => { const m = text.match(re); return m ? m[1].trim() : ''; };
+    o.code = g(/신청번호\s*([A-Z0-9]{3,6})/);
+    const prod = text.match(/상품:\s*(원룸|투룸)\s*확인\s*(\d+)\s*곳(\s*\+\s*밤 골목)?/);
+    if (prod) { o.plan = prod[1] === '투룸' ? 'two' : 'one'; o.cnt = prod[2]; o.night = !!prod[3]; }
+    const where = g(/방 위치:\s*([^\n]*)/);
+    if (where) o.trip = /2~4km/.test(where) ? '10000' : '0';
+    const linkLine = g(/(?:매물 링크[^:\n]*):\s*([^\n]*)/);
+    const url = (linkLine.match(/https?:\/\/\S+/) || text.match(/https?:\/\/\S+/) || [''])[0];
+    o.link = url || linkLine;
+    const tel = (linkLine.match(/0\d{1,2}[-\s.]?\d{3,4}[-\s.]?\d{4}/) || [''])[0];
+    if (tel) o.agentTel = tel;
+    o.want = g(/방문 희망[^:\n]*:\s*([^\n]*)/);
+    o.req = g(/특히 봐줬으면[^:\n]*:\s*([^\n]*)/);
+    return o;
+  }
+
+  /* ---------- 화면 ↔ 데이터 ---------- */
+  function toForm() {
+    FIELDS.forEach((f) => { $(f).value = cur[f] || ''; });
+    $('night').checked = !!cur.night;
+    renderSteps(); render();
+  }
+  function fromForm() {
+    FIELDS.forEach((f) => { cur[f] = $(f).value.trim(); });
+    cur.night = $('night').checked;
+  }
+  function renderSteps() {
+    $('steps').innerHTML = STEPS.map(([k, t]) => `<button type="button" data-step="${k}" aria-pressed="${cur.steps[k] ? 'true' : 'false'}">${t}</button>`).join('');
+  }
+
+  /* ---------- 보낼 문구 ---------- */
+  function messages(o) {
+    const p = PLANS[o.plan] || PLANS.one, total = totalOf(o);
+    const link = o.link || '(매물 링크)';
+    const acct = settings.account ? `${settings.bank} ${settings.account} (${settings.holder || '예금주'})` : '(입금 계좌를 위 설정에 넣어주세요)';
+    const list = [];
+    list.push({ t: '접수 확인', to: '손님', body:
+`안녕하세요, 방가지입니다. 신청 잘 받았어요${o.code ? ` (신청번호 ${o.code})` : ''}.
+지금부터 중개사님께 연락해 방문 일정을 잡고, 지금 사시는 분께 출입과 사진 허락을 받을게요. 일정이 확정되면 금액과 결제 방법을 알려드릴게요.
+${o.link ? '' : '매물 링크나 담당 중개사 연락처를 보내주시면 바로 시작할게요.\n'}방문 전에는 언제든 취소하시면 전액 돌려드려요.` });
+    list.push({ t: '중개사님께', to: '문자', sms: o.agentTel, body:
+`안녕하세요${o.agent ? ' ' + o.agent : ''}, 방을 대신 확인해 드리는 방가지(덴시티)입니다.
+${link} 매물을 보시려는 분이 직접 오기 어려우셔서, 제가 대신 방을 보고 본 내용만 전달하려고 합니다. 가격 협상이나 계약에는 관여하지 않고, 계약은 손님이 중개사님과 직접 하십니다.
+${o.want ? o.want + ' 쯤' : '편하신 날'} ${p.mins}분 정도 방문이 가능할까요?
+지금 사시는 분께 출입과 사진(방·창·주방·욕실만, 개인 물건 제외) 허락을 받아주시면 감사하겠습니다.` });
+    list.push({ t: '사는 분께 전할 안내', to: '중개사님 통해', body:
+`[방가지 방문 안내]
+- 이사 오실 분 대신 방 상태만 확인해요. ${p.mins}분 정도 걸려요.
+- 사진은 방, 창, 주방, 욕실만 찍어요. 사람, 가족사진, 우편물, 수납장 안은 찍지 않아요.
+- 물 틀어보기(수압·온수), 창문 열고 닫기, 환풍기 켜보기를 해요. 원하지 않으시는 건 하지 않아요.
+- 대화는 녹음하지 않고, 사진은 이사 오실 분께만 전달해요.
+- 그만해 달라고 하시면 바로 멈출게요.
+불편하신 점은 카카오톡 채널 '방가지'로 알려주세요.` });
+    const big = total >= 100000;
+    list.push({ t: '결제 안내', to: '손님', warn: !settings.account, body:
+`방문 일정이 확정됐어요.
+- 일시: ${visitKo(o.visit)}
+- 상품: ${planText(o)}
+- 금액: ${won(total)}원${Number(o.trip) ? ' (출장비 10,000원 포함)' : ''}
+- 계좌: ${acct}
+- 입금자명: ${payName(o) || '신청번호+이름'}
+입금이 확인되면 방문해요. 방문 전에는 언제든 취소하시면 전액 돌려드려요.
+${big ? '10만 원 이상이라 현금영수증을 발급해 드려요. 받으실 휴대폰 번호를 알려주세요.' : '현금영수증이 필요하시면 휴대폰 번호를 알려주세요.'}` });
+    list.push({ t: '입금 확인', to: '손님', body:
+`입금 확인했어요, 감사합니다. ${visitKo(o.visit)}에 다녀올게요.` });
+    list.push({ t: '방문 전날 안내', to: '손님', body:
+`내일 ${visitKo(o.visit)}에 방문해요.
+현장에 있는 동안 궁금한 점을 카톡으로 보내주시면 바로 확인해 드려요.${o.req ? `\n말씀하신 '${o.req}'도 꼭 보고 올게요.` : ''}
+방문을 마치고 2시간 안에 확인서와 사진을 보내드릴게요.` });
+    list.push({ t: '결과 전달', to: '손님', body:
+`확인서와 사진 보내드려요. 먼저 보실 항목은 확인서 위쪽 '먼저 보세요'에 모아 뒀어요.
+사진에는 지금 사시는 분의 집이 담겨 있어서, 인터넷에 올리지 말고 집 고르실 때만 봐주세요.
+궁금한 점은 편하게 물어보세요. 계약하실 때는 등기부등본과 계약서를 꼭 확인하시고 중개사님과 진행해 주세요.` });
+    list.push({ t: '후기 요청', to: '손님 (2~3일 뒤)', body:
+`방 구하시는 데 도움이 되셨을까요? 짧게 후기를 남겨주시면 큰 힘이 돼요.
+사이트에 소개해도 괜찮으시면 '공개 OK'라고 함께 적어주세요. 주소와 사진은 올리지 않아요.` });
+    return list;
+  }
+
+  /* ---------- 환불 ---------- */
+  function refundCalc(o) {
+    const p = PLANS[o.plan] || PLANS.one, n = Number(o.cnt) || 1, total = totalOf(o);
+    const why = $('rWhy').value, k = Math.min(Number($('rRooms').value) || 1, n);
+    let amt = 0, reason = '';
+    if (why === 'before') { amt = total; reason = '방문 전 취소'; }
+    else if (why === 'delay') { amt = total; reason = '사는 분 사정으로 일정이 미뤄져'; }
+    else if (why === 'nophoto') { amt = PHOTO_REFUND * k; reason = `사진 촬영을 허락받지 못해 방 ${k}곳`; }
+    else {
+      // 못 들어간 방(또는 실수로 빠진 방)만 빼고 다시 계산. 전부 못 봤으면 전액.
+      amt = k >= n ? total : roomsTotal(p, n) - roomsTotal(p, n - k);
+      reason = why === 'noentry' ? `현장에서 방 ${k}곳을 확인하지 못해` : `방가지 실수로 방 ${k}곳의 기본 항목이 빠져`;
+    }
+    return { amt, text:
+`${reason} ${won(amt)}원을 돌려드려요.
+받으실 계좌(은행, 계좌번호, 예금주)를 알려주시면 3영업일 안에 보내드릴게요. 불편을 드려 죄송합니다.` };
+  }
+
+  /* ---------- 장부 ---------- */
+  function prune() {
+    const cut = Date.now() - 30 * 864e5;
+    let changed = false;
+    book.orders.forEach((o) => {
+      if (o.steps && o.steps.sent && o.steps.sent < cut && (o.link || o.agentTel || o.req || o.agent)) {
+        o.link = ''; o.agentTel = ''; o.req = ''; o.agent = ''; o.want = ''; changed = true;
+      }
+    });
+    if (changed) saveBook();
+  }
+  function renderLedger() {
+    if (!book.orders.length) { $('ledger').innerHTML = '<p class="empty">아직 저장한 주문이 없어요.</p>'; return; }
+    const rows = [...book.orders].sort((a, b) => (b.visit || '').localeCompare(a.visit || '') || b.created - a.created);
+    let sum = 0, ref = 0;
+    const tr = rows.map((o) => {
+      const t = totalOf(o), paid = !!o.steps.paid;
+      if (paid) { sum += t; ref += Number(o.refund) || 0; }
+      const st = [...STEPS].reverse().find(([k]) => o.steps[k]);
+      return `<tr><td>${o.visit ? visitKo(o.visit).replace(/\(.\)/, '') : '-'}<br><small>${o.code || ''} ${o.name || ''}</small></td><td>${planText(o)}<br><small>${st ? st[1] : '접수 전'}</small></td><td class="num">${won(t)}${o.refund ? `<br><small>환불 -${won(o.refund)}</small>` : ''}</td><td><button type="button" data-open="${o.id}">열기</button><button type="button" data-del="${o.id}">지우기</button></td></tr>`;
+    }).join('');
+    $('ledger').innerHTML = `<table class="ledger"><thead><tr><th>방문</th><th>상품·단계</th><th style="text-align:right">금액</th><th></th></tr></thead><tbody>${tr}</tbody><tfoot><tr><td colspan="2">입금 확인된 매출 (환불 뺀 금액)</td><td class="num">${won(sum - ref)}</td><td></td></tr></tfoot></table>`;
+  }
+  function csv() {
+    const head = ['접수일', '방문일시', '신청번호', '손님', '상품', '곳수', '밤골목', '출장비', '금액', '입금확인', '환불', '순매출', '단계'];
+    const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const lines = book.orders.map((o) => {
+      const t = totalOf(o), st = [...STEPS].reverse().find(([k]) => o.steps[k]);
+      const paid = o.steps.paid ? new Date(o.steps.paid).toLocaleDateString('ko-KR') : '';
+      return [new Date(o.created).toLocaleDateString('ko-KR'), o.visit ? visitKo(o.visit) : '', o.code, o.name, (PLANS[o.plan] || PLANS.one).name, o.cnt, o.night ? 'O' : '', o.trip, t, paid, o.refund || 0, o.steps.paid ? t - (o.refund || 0) : 0, st ? st[1] : ''].map(q).join(',');
+    });
+    const blob = new Blob(['﻿' + [head.map(q).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `방가지_장부_${new Date().toISOString().slice(0, 10)}.csv`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  }
+  function saveOrder(silent) {
+    fromForm();
+    if (!cur.id) cur.id = 'o' + Date.now().toString(36);
+    const i = book.orders.findIndex((o) => o.id === cur.id);
+    const copy = JSON.parse(JSON.stringify(cur));
+    if (i >= 0) book.orders[i] = copy; else book.orders.push(copy);
+    saveBook(); renderLedger();
+    $('saveState').textContent = '저장됨 ' + new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
+    if (!silent) toast('장부에 저장했어요');
+  }
+
+  /* ---------- 그리기 ---------- */
+  function render() {
+    fromForm();
+    const total = totalOf(cur);
+    $('topCode').textContent = cur.code ? `${cur.code} ${cur.name}` : '새 신청';
+    $('topTotal').textContent = won(total) + '원';
+    $('msgs').innerHTML = messages(cur).map((m, i) => {
+      const sms = m.sms ? `<a class="btn line sm" href="sms:${m.sms.replace(/[^\d]/g, '')}?body=${encodeURIComponent(m.body)}">문자 앱</a>` : '';
+      return `<div class="msg ${m.warn ? 'warn' : ''}"><div class="msg-head"><b>${m.t}</b><span>${m.to}</span><div class="acts">${sms}<button class="btn sm" type="button" data-copy="m${i}">복사</button></div></div><pre id="m${i}"></pre></div>`;
+    }).join('');
+    messages(cur).forEach((m, i) => { $('m' + i).textContent = m.body; });
+    $('rRoomsBox').hidden = ['before', 'delay'].includes($('rWhy').value);
+    const r = refundCalc(cur);
+    $('rOut').textContent = `환불 금액 ${won(r.amt)}원`;
+    $('rMsg').textContent = r.text;
+  }
+
+  /* ---------- 이벤트 ---------- */
+  const copy = async (text) => {
+    try { await navigator.clipboard.writeText(text); return true; }
+    catch (e) {
+      const t = document.createElement('textarea'); t.value = text; t.style.position = 'fixed'; t.style.opacity = '0';
+      document.body.appendChild(t); t.select(); const ok = document.execCommand('copy'); t.remove(); return ok;
+    }
+  };
+  document.addEventListener('click', async (e) => {
+    const c = e.target.closest('[data-copy]');
+    if (c) { const ok = await copy($(c.dataset.copy).textContent); toast(ok ? '복사했어요. 카톡에 붙여넣으세요' : '길게 눌러 직접 복사해 주세요'); return; }
+    const s = e.target.closest('[data-step]');
+    if (s) {
+      const k = s.dataset.step;
+      cur.steps[k] = cur.steps[k] ? 0 : Date.now();
+      if (!cur.steps[k]) delete cur.steps[k];
+      renderSteps(); saveOrder(true); return;
+    }
+    const op = e.target.closest('[data-open]');
+    if (op) { const o = book.orders.find((x) => x.id === op.dataset.open); if (o) { cur = JSON.parse(JSON.stringify(o)); toForm(); window.scrollTo({ top: 0, behavior: 'smooth' }); } return; }
+    const del = e.target.closest('[data-del]');
+    if (del) {
+      if (!confirm('이 주문을 장부에서 지울까요? 되돌릴 수 없어요.')) return;
+      book.orders = book.orders.filter((x) => x.id !== del.dataset.del); saveBook(); renderLedger();
+      if (cur.id === del.dataset.del) { cur = blank(); toForm(); }
+    }
+  });
+  document.querySelectorAll('main input, main select').forEach((el) => el.addEventListener(el.tagName === 'SELECT' || el.type === 'checkbox' || el.type === 'datetime-local' ? 'change' : 'input', render));
+  $('readBtn').addEventListener('click', () => {
+    const text = $('paste').value;
+    if (!text.trim()) { toast('신청서를 먼저 붙여넣어 주세요'); return; }
+    const keep = cur.id ? cur : blank();
+    cur = Object.assign(keep, parse(text));
+    if (!cur.steps.got) cur.steps.got = Date.now();
+    toForm(); toast('신청서를 읽었어요');
+  });
+  $('newBtn').addEventListener('click', () => { cur = blank(); $('paste').value = ''; $('saveState').textContent = ''; toForm(); });
+  $('saveBtn').addEventListener('click', () => saveOrder(false));
+  $('rApply').addEventListener('click', () => { cur.refund = refundCalc(cur).amt; saveOrder(false); });
+  $('csvBtn').addEventListener('click', () => { if (!book.orders.length) { toast('저장한 주문이 없어요'); return; } csv(); });
+
+  ['sBank', 'sAccount', 'sHolder'].forEach((id) => {
+    const key = { sBank: 'bank', sAccount: 'account', sHolder: 'holder' }[id];
+    $(id).value = settings[key] || '';
+    $(id).addEventListener('input', () => { settings[key] = $(id).value.trim(); localStorage.setItem(SKEY, JSON.stringify(settings)); setState(); render(); });
+  });
+  const setState = () => { $('setState').textContent = settings.account ? `${settings.bank} ${settings.account.slice(-4).padStart(settings.account.length > 4 ? 8 : 4, '•')}` : '아직 없음 · 먼저 넣어주세요'; };
+  if (!settings.account) $('setBox').open = true;
+
+  prune(); setState(); toForm(); renderLedger();
+})();
+</script>
+</body>
+</html>

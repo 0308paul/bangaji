@@ -1274,8 +1274,8 @@ br.m { display: none; }
             <p>방문 전에는 언제든 취소하시면 전액 돌려드려요. 사는 분 사정으로 미뤄지면 다른 날로 잡거나 전액 환불 중에 고르시면 돼요. 현장에 갔는데 들어가지 못했거나 방이 이미 나갔다면 그 방은 전액 환불이에요.</p>
           </details>
           <details>
-            <summary>매달 돈이 나가나요?</summary>
-            <p>아니요. 방문할 때마다 한 번씩 결제해요. 방문 일정이 확정되면 계좌이체로 결제하고, 입금이 확인되면 방문해요.</p>
+            <summary>결제는 어떻게 하나요?</summary>
+            <p>방문 일정이 확정되면 대표 명의 계좌로 이체해 주시면 돼요. 입금자명을 신청번호와 이름으로 해주시면 바로 확인돼요. 현금영수증이 필요하시면 말씀해 주세요. 매달 나가는 돈은 없고, 방문할 때마다 한 번씩만 결제해요.</p>
           </details>
           <details>
             <summary>출장 지역 밖도 갈 수 있나요?</summary>
@@ -1413,11 +1413,14 @@ br.m { display: none; }
     return ok;
   };
 
+  // 입금자명에 쓸 신청번호 (헷갈리는 글자 0, O, 1, I 제외)
+  const newCode = () => 'B' + Array.from({ length: 3 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 32)]).join('');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
     const { p, t, n, night, total } = current();
+    const code = newCode();
     const text = [
-      '[방가지 신청]',
+      '[방가지 신청] 신청번호 ' + code,
       '상품: ' + p.name + ' ' + n + '곳' + (night ? ' + 밤 골목 확인' : '') + ' (' + won(total) + '원' + (t.approx ? '부터' : '') + ')',
       '방 위치: ' + t.label,
       '매물 링크 또는 담당 중개사 연락처: ',
@@ -1427,7 +1430,7 @@ br.m { display: none; }
     const copied = copyText(text);
     if (KAKAO_CHAT_URL) {
       window.open(KAKAO_CHAT_URL, '_blank', 'noopener');
-      $('applyMsg').textContent = copied ? '신청 내용을 복사했어요. 카톡 채팅창에 붙여넣어 주세요.' : '카톡 채팅창에 아래 내용을 보내주세요.';
+      $('applyMsg').textContent = (copied ? '신청 내용을 복사했어요. 카톡 채팅창에 붙여넣어 주세요.' : '카톡 채팅창에 아래 내용을 보내주세요.') + ` 신청번호 ${code}`;
       $('applyCopy').hidden = copied;
     } else {
       $('applyMsg').textContent = '카카오톡 채널을 곧 열어요. 신청 내용은 복사해 뒀어요.';
