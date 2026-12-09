@@ -108,6 +108,7 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
 .paper-meta { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; margin: 14px 0 0; font-size: 14.5px; }
 .paper-meta div { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .paper-meta dt { color: var(--ink-2); flex: none; }
+.paper-meta .full { grid-column: 1 / -1; align-items: flex-start; }
 .paper-meta dd { margin: 0; font-weight: 500; font-variant-numeric: tabular-nums; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
 .meta-sel { border: 1.5px solid var(--line); border-radius: 8px; background: #FFFFFF; font-size: 14px; font-weight: 500; padding: 3px 6px; max-width: 100%; }
 .mini-btn { border: 0; border-radius: 999px; background: var(--ink); color: #FFFFFF; font-size: 12.5px; font-weight: 700; padding: 4px 12px; cursor: pointer; }
@@ -241,26 +242,38 @@ a.btn { text-decoration: none; }
 
 <main class="wrap">
   <details class="prep" id="prep" open>
-    <summary><span>출발 전에<small id="prepState">허락과 요청 항목 확인</small></span></summary>
+    <summary><span>출발 전에<small id="prepState">사는 분 허락과 부탁받은 것 확인</small></span></summary>
     <div class="prep-body">
-      <label class="check-row" for="perm"><input type="checkbox" id="perm"> 출입·촬영 허락을 받았어요</label>
+      <label class="check-row" for="perm"><input type="checkbox" id="perm"> 지금 사는 분께 출입 허락을 받았어요</label>
       <div class="field">
         <label class="lab" for="permWho">누구에게, 어떻게</label>
-        <input class="inp" id="permWho" placeholder="예: 중개사에게 문자로 허락받음" autocomplete="off">
+        <input class="inp" id="permWho" placeholder="예: 중개사 통해 사는 분께 문자로 허락받음" autocomplete="off">
       </div>
+      <div class="field">
+        <label class="lab" for="photoScope">사진 허락 범위</label>
+        <input class="inp" id="photoScope" placeholder="예: 방·창·주방·욕실, 옷장 쪽 제외" autocomplete="off">
+      </div>
+      <div class="field">
+        <label class="lab" for="useScope">해봐도 되는 것</label>
+        <input class="inp" id="useScope" placeholder="예: 물·창문 OK, 에어컨 제외" autocomplete="off">
+      </div>
+      <label class="check-row" for="told"><input type="checkbox" id="told"> 사진이 의뢰인에게 전달된다고 말씀드렸어요</label>
+      <label class="check-row" for="nightOpt"><input type="checkbox" id="nightOpt"> 밤 골목 확인을 신청받았어요</label>
       <div class="field" id="reqField">
-        <span class="lab">고객 요청 항목 (최대 3개)</span>
-        <input class="inp" id="req0" placeholder="예: 냉장고 소음" autocomplete="off" aria-label="요청 항목 1">
-        <input class="inp" id="req1" placeholder="예: 햇빛 드는 방향" autocomplete="off" aria-label="요청 항목 2">
-        <input class="inp" id="req2" placeholder="예: 옆집 소리" autocomplete="off" aria-label="요청 항목 3">
+        <span class="lab">고객이 부탁한 것 (최대 3개, 현장 질문도 여기에)</span>
+        <input class="inp" id="req0" placeholder="예: 창밖에 바로 건물이 있는지" autocomplete="off" aria-label="부탁받은 것 1">
+        <input class="inp" id="req1" placeholder="예: 냉장고 소음" autocomplete="off" aria-label="부탁받은 것 2">
+        <input class="inp" id="req2" placeholder="예: 옆집 소리" autocomplete="off" aria-label="부탁받은 것 3">
       </div>
       <ol class="rules">
+        <li><b>사는 분 허락이 먼저.</b> 현장에서 한 번 더 여쭙고, 그만해 달라고 하시면 바로 멈춰요.</li>
+        <li><b>사생활은 찍지 않아요.</b> 사람, 가족사진, 우편물·택배 라벨, 약, 수납장 안, 호수 명판, 도어락 번호는 빼요. 대화는 녹음하지 않아요.</li>
         <li><b>본 대로 적어요.</b> ‘괜찮아 보여요’ 대신 ‘18초’, ‘끊김 없음’처럼.</li>
         <li><b>원인은 짐작하지 않아요.</b> ‘누수 같아요’ 대신 ‘천장 누런 자국 1곳, 사진 5’.</li>
         <li><b>들은 건 출처를, 모르면 미확인.</b></li>
-        <li><b>판단은 하지 않아요.</b> 계약 추천, 시세, 등기부등본 이야기는 빼요.</li>
+        <li><b>판단과 소개는 하지 않아요.</b> 계약 추천, 시세, 다른 방 소개, 가격 흥정은 빼요.</li>
       </ol>
-      <p class="bring">챙길 것: 충전 80% 이상, 보조배터리, 휴대폰 충전기(콘센트 확인용), 덧신, 줄자(통화·실측 상품)</p>
+      <p class="bring">챙길 것: 충전 80% 이상, 보조배터리, 덧신, 줄자</p>
       <details class="drive-set" id="driveSet">
         <summary>구글 드라이브 저장 설정 <span id="driveState">꺼짐</span></summary>
         <div class="drive-body">
@@ -302,9 +315,8 @@ a.btn { text-decoration: none; }
         <div><dt>방문</dt><dd id="mDate">시작 전</dd></div>
         <div><dt>상품</dt><dd>
           <select class="meta-sel" id="plan" aria-label="상품">
-            <option value="basic">기본 확인</option>
-            <option value="photo">사진·영상 방문</option>
-            <option value="call">영상통화·실측</option>
+            <option value="one">원룸 확인</option>
+            <option value="two">투룸 확인</option>
           </select>
         </dd></div>
         <div><dt>현장</dt><dd><span id="mTime">--:--</span><button type="button" class="mini-btn" id="timeBtn">시작</button></dd></div>
@@ -371,73 +383,62 @@ a.btn { text-decoration: none; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 (() => {
-  const KEY = 'bangaji-check-v1';
+  const KEY = 'bangaji-check-v2';
   const PLANS = {
-    basic: { name: '기본 확인', tier: 1, extra: '' },
-    photo: { name: '사진·영상 방문', tier: 2, extra: ', 영상 1분' },
-    call:  { name: '영상통화·실측', tier: 3, extra: ', 영상 1분, 영상통화 10분' }
+    one: { name: '원룸 확인' },
+    two: { name: '투룸 확인' }
   };
-  const SOURCES = ['중개사', '집주인', '지금 사는 분', '안내문', '고지서'];
+  const SOURCES = ['중개사', '집주인', '지금 사는 분', '안내문'];
+  // 기본 31가지 (오는 길 5, 눈으로 7, 해보기 8, 재기 3, 안내받은 내용 8) + 부탁받은 것 + 밤 골목(옵션)
   const SECTIONS = [
-    { id: 'door', name: '현관', items: [
-      { id: 'door-lock', name: '현관문·도어락', how: '문을 열고 닫고, 잠금을 두 번 해보기' },
-      { id: 'door-wall', name: '현관 벽·바닥', how: '찍힘, 얼룩, 벽지 들뜸. 있으면 사진' }
-    ]},
-    { id: 'bath', name: '욕실', items: [
-      { id: 'bath-pressure', name: '샤워기 수압', how: '최대로 틀고 10초 영상. 약하거나 끊기면 주의' },
-      { id: 'bath-hot', name: '온수 나오기까지', how: '온수 쪽 최대로 틀고 따뜻해질 때까지 초 재기', kind: 'num', unit: '초' },
-      { id: 'bath-sink', name: '세면대 배수', how: '마개 막고 물 채운 뒤, 열고 다 빠질 때까지 초 재기', kind: 'num', unit: '초' },
-      { id: 'bath-drain', name: '샤워 배수구', how: '샤워기 1분 틀어두고 물이 고이는지 보기' },
-      { id: 'bath-toilet', name: '변기 물내림', how: '두 번 내리고, 물 차는 소리가 멈추는지 듣기' },
-      { id: 'bath-smell', name: '하수구 냄새', how: '배수구 가까이에서 냄새 맡아보기' },
-      { id: 'bath-mold', name: '곰팡이·물 자국', how: '천장, 실리콘, 모서리. 있으면 사진' },
-      { id: 'bath-fan', name: '환풍기', how: '켜서 돌아가는 소리가 나는지' }
-    ]},
-    { id: 'kitchen', name: '주방', items: [
-      { id: 'k-sink', name: '싱크대 물·배수', how: '온수와 냉수를 틀고 30초 동안 물이 고이는지' },
-      { id: 'k-stove', name: '가스레인지·인덕션', how: '허락받고 한 번 켜보기. 켜지는지만 확인' },
-      { id: 'k-fridge', name: '냉장고', how: '전원, 문 닫힘, 소음' }
-    ]},
-    { id: 'room', name: '방', items: [
-      { id: 'r-wall', name: '벽지', how: '들뜸, 얼룩, 곰팡이. 창 주변과 모서리 꼭 보기' },
-      { id: 'r-floor', name: '바닥', how: '찍힘, 들뜸, 장판 울음' },
-      { id: 'r-ceiling', name: '천장 자국', how: '누런 자국이나 얼룩. 원인은 적지 않기' },
-      { id: 'r-light', name: '조명', how: '스위치를 전부 켜보기' },
-      { id: 'r-outlet', name: '콘센트', how: '충전기를 꽂아 2~3곳 확인' },
-      { id: 'r-aircon', name: '에어컨', how: '켜서 1~2분 뒤 찬바람이 나오는지' },
-      { id: 'r-boiler', name: '보일러 조절기', how: '화면이 켜지는지, 화면 사진. 난방 성능은 판단하지 않기' }
-    ]},
-    { id: 'window', name: '창문', items: [
-      { id: 'w-lock', name: '창문 잠금', how: '모든 창을 잠가보기' },
-      { id: 'w-screen', name: '방충망·창틀 자국', how: '방충망 찢어짐, 창틀 검은 자국' },
-      { id: 'w-dir', name: '큰 창 방향', how: '나침반 앱으로 재기', kind: 'text', ph: '예: 남동향' },
-      { id: 'w-noise', name: '창밖 소음', how: '창 열고 1분 영상. 메모에 요일과 시간 적기' }
-    ]},
-    { id: 'bldg', name: '건물과 주변', items: [
+    { id: 'walk', name: '오는 길과 건물', items: [
+      { id: 'b-walk', name: '역에서 걸어서', how: '역 출구부터 현관까지 실제로 걸은 시간', kind: 'text', ph: '예: 수지구청역 4번 출구에서 9분' },
+      { id: 'b-hill', name: '오르막', how: '평지나 완만하면 양호, 숨이 찰 만큼 가파르면 주의. 메모에 구간' },
       { id: 'b-entry', name: '공동현관·CCTV', how: '비밀번호나 카드 출입인지, 현관과 복도 CCTV' },
-      { id: 'b-signal', name: '휴대폰 신호', how: '방 안에서 통신사와 신호 칸 수', kind: 'text', ph: '예: SKT 3칸' },
-      { id: 'b-trash', name: '분리수거·택배', how: '분리수거장 위치와 상태, 택배 두는 곳' },
-      { id: 'b-walk', name: '역까지 걸어서', how: '지도 앱 도보 시간', kind: 'text', ph: '예: 9분' }
+      { id: 'b-hall', name: '복도·계단', how: '조명, 청결, 쌓인 짐' },
+      { id: 'b-trash', name: '분리수거·택배', how: '분리수거장 위치와 상태, 택배 두는 곳' }
     ]},
-    { id: 'info', name: '들은 내용', items: [
+    { id: 'look', name: '눈으로 보기', items: [
+      { id: 'r-layout', name: '구조·통로', how: '침대·책상 놓을 자리, 문 열리는 방향. 매물 사진과 다른 점 메모' },
+      { id: 'w-dir', name: '큰 창 방향', how: '나침반 앱으로 재기', kind: 'text', ph: '예: 남동향' },
+      { id: 'w-light', name: '채광', how: '불을 끄고 밝기 보기. 메모에 시각' },
+      { id: 'r-surface', name: '벽·천장·바닥 흔적', how: '보이는 곳만. 가구 뒤는 미확인으로 메모' },
+      { id: 'r-mold', name: '곰팡이·결로 흔적', how: '창 주변, 욕실 천장, 모서리. 원인은 적지 않기' },
+      { id: 'smell', name: '냄새', how: '하수구, 곰팡이, 담배 냄새' },
+      { id: 'noise', name: '방문 중 들린 소리', how: '창 닫고 1분 듣기. 메모에 요일과 시각' }
+    ]},
+    { id: 'use', name: '허락받고 해보기', items: [
+      { id: 'bath-pressure', name: '샤워기 수압', how: '최대로 틀어 물줄기 보기. 허락받으면 싱크대와 같이' },
+      { id: 'bath-hot', name: '온수 나오기까지', how: '온수 쪽으로 틀고 따뜻해질 때까지 초 재기', kind: 'num', unit: '초' },
+      { id: 'bath-drain', name: '세면대·샤워 배수', how: '물을 흘려 고이는지 보기' },
+      { id: 'k-sink', name: '싱크대 물·배수', how: '틀어서 30초 동안 고이는지' },
+      { id: 'bath-toilet', name: '변기 물내림', how: '한 번 내리고 물 차는 소리가 멈추는지' },
+      { id: 'bath-fan', name: '환풍기·후드', how: '켜서 돌아가는지' },
+      { id: 'w-lock', name: '창문·방충망', how: '열고 닫고 잠기는지, 방충망 찢어짐' },
+      { id: 'r-aircon', name: '에어컨·보일러 화면', how: '켜지는지만. 성능은 판단하지 않기' }
+    ]},
+    { id: 'measure', name: '재기', items: [
+      { id: 'b-signal', name: '휴대폰 신호', how: '방 안에서 통신사와 신호 칸 수', kind: 'text', ph: '예: SKT 3칸' },
+      { id: 'm1', name: '실측 1', how: '고객이 정한 곳. 짐을 옮기지 않고 잴 수 있는 빈 벽이나 창 폭', kind: 'measure' },
+      { id: 'm2', name: '실측 2', how: '', kind: 'measure' }
+    ]},
+    { id: 'info', name: '안내받은 내용', items: [
       { id: 'i-rent', name: '보증금 / 월세', how: '안내받은 그대로', kind: 'src', ph: '예: 500만 / 48만 원' },
       { id: 'i-fee', name: '관리비', how: '금액과 포함 항목', kind: 'src', ph: '예: 7만 원, 인터넷과 수도 포함' },
-      { id: 'i-util', name: '전기·가스', how: '관리비와 따로 내는지', kind: 'src', ph: '예: 따로 내요' },
-      { id: 'i-elec', name: '전기요금', how: '고지서를 보면 몇 월에 얼마. 못 보면 미확인', kind: 'src', ph: '예: 10월분 21,300원' },
+      { id: 'i-util', name: '공과금 정산', how: '전기·가스·수도를 따로 내는지, 집주인이 걷는지', kind: 'src', ph: '예: 전기·가스 따로' },
+      { id: 'i-extra', name: '추가 비용', how: '퇴실 청소비, 정화조 등 따로 내는 돈', kind: 'src', ph: '예: 퇴실 청소비 5만 원' },
+      { id: 'i-option', name: '옵션', how: '계약에 들어가는 가구와 가전', kind: 'src', ph: '예: 침대, 책상, 냉장고, 세탁기' },
       { id: 'i-move', name: '입주 가능일', how: '', kind: 'src', ph: '예: 1월 10일부터' },
-      { id: 'i-term', name: '최소 계약 기간', how: '', kind: 'src', ph: '예: 1년' }
+      { id: 'i-term', name: '최소 계약 기간', how: '', kind: 'src', ph: '예: 1년' },
+      { id: 'i-park', name: '주차', how: '가능 여부와 비용', kind: 'src', ph: '예: 1대 무료' }
     ]},
-    { id: 'req', name: '요청하신 항목', tier: 2, items: [0, 1, 2].map((n) => (
-      { id: 'q' + n, req: n, name: '요청 항목 ' + (n + 1), how: '고객이 부탁한 내용. 본 대로 메모' }
+    { id: 'req', name: '부탁받은 것', items: [0, 1, 2].map((n) => (
+      { id: 'q' + n, req: n, name: '부탁 ' + (n + 1), how: '고객이 부탁하거나 카톡으로 물어본 것. 본 대로 메모' }
     ))},
-    { id: 'extra', name: '영상통화와 실측', tier: 3, items: [
-      { id: 'x-call', name: '영상통화 10분', how: '고객과 통화하며 같이 보기' },
-      { id: 'x-meter', name: '계량기', how: '전기, 수도, 가스 계량기 사진. 숫자가 보이게' },
-      { id: 'x-option', name: '옵션 목록', how: '있는 옵션을 전부 적고 사진', kind: 'text', ph: '예: 침대, 책상, 옷장, 세탁기' },
-      { id: 'x-scratch', name: '기존 흠집', how: '입주 전부터 있던 흠집을 전부 사진으로' },
-      { id: 'x-m1', name: '실측 1', how: '고객이 정한 곳', kind: 'measure' },
-      { id: 'x-m2', name: '실측 2', how: '', kind: 'measure' },
-      { id: 'x-m3', name: '실측 3', how: '', kind: 'measure' }
+    { id: 'night', name: '밤 골목', opt: 'night', items: [
+      { id: 'n-light', name: '가로등·밝기', how: '건물 앞과 역까지 길. 어두운 구간 메모' },
+      { id: 'n-noise', name: '밤 소음', how: '술집, 도로, 공사 소리. 메모에 시각' },
+      { id: 'n-road', name: '역까지 밤길', how: '걸은 시간과 인적. 사람 얼굴과 차량 번호는 찍지 않기' }
     ]}
   ];
   SECTIONS.forEach((s) => s.items.forEach((it) => { it.kind = it.kind || 'check'; it.sec = s; }));
@@ -453,8 +454,8 @@ a.btn { text-decoration: none; }
 
   /* ---------- state ---------- */
   const blank = () => ({
-    info: { addr: '', plan: 'photo', req: ['', '', ''], perm: false, who: '', start: null, end: null, example: false, hand: '' },
-    items: {}, photos: 0, open: 'door', mode: 'edit'
+    info: { addr: '', plan: 'one', night: false, req: ['', '', ''], perm: false, who: '', photoScope: '', useScope: '', told: false, start: null, end: null, example: false, hand: '' },
+    items: {}, photos: 0, open: 'walk', mode: 'edit'
   });
   let state = blank();
   try {
@@ -465,8 +466,15 @@ a.btn { text-decoration: none; }
   const S = (id) => (state.items[id] = state.items[id] || { st: '', val: '', src: '', note: '', where: '' });
   const $ = (id) => document.getElementById(id);
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
-  const tier = () => (PLANS[state.info.plan] || PLANS.photo).tier;
-  const visibleSecs = () => SECTIONS.filter((s) => (s.tier || 1) <= tier());
+  const planOf = () => PLANS[state.info.plan] || PLANS.one;
+  const secOn = (s) => !s.opt || !!state.info[s.opt];
+  const visibleSecs = () => SECTIONS.filter(secOn);
+  const planName = () => planOf().name + (state.info.night ? ' + 밤 골목' : '');
+  const permTxt = () => {
+    const i = state.info;
+    if (!i.perm) return '기록 없음';
+    return ['출입 허락', i.photoScope.trim() && '사진: ' + i.photoScope.trim(), i.useScope.trim() && '해보기: ' + i.useScope.trim()].filter(Boolean).join(' · ');
+  };
   const visibleItems = () => visibleSecs().flatMap((s) => s.items);
   const itemName = (it) => (it.req !== undefined && state.info.req[it.req].trim()) ? state.info.req[it.req].trim() : it.name;
   const isDone = (it) => {
@@ -524,7 +532,7 @@ a.btn { text-decoration: none; }
         <span class="rdot" aria-hidden="true"></span>${s.name}<span class="rc" data-count></span><span class="chev" aria-hidden="true"></span>
       </button>
       <div class="room-body" id="body-${s.id}">
-        ${s.id === 'req' ? '<p class="room-hint">출발 전에 요청 항목을 적으면 이름이 바뀌어요. 요청이 없는 칸은 해당 없음을 눌러주세요.</p>' : ''}
+        ${s.id === 'req' ? '<p class="room-hint">출발 전이나 현장에서 부탁받은 것을 적으면 이름이 바뀌어요. 없는 칸은 해당 없음을 눌러주세요.</p>' : ''}
         ${s.items.map(itemHTML).join('')}
         <button type="button" class="next" data-next="${s.id}">다음 구역으로</button>
       </div>
@@ -553,7 +561,7 @@ a.btn { text-decoration: none; }
   const syncRooms = () => {
     let done = 0, total = 0;
     SECTIONS.forEach((s) => {
-      const el = $('sec-' + s.id), vis = (s.tier || 1) <= tier();
+      const el = $('sec-' + s.id), vis = secOn(s);
       el.hidden = !vis;
       if (!vis) return;
       const d = s.items.filter(isDone).length;
@@ -584,9 +592,12 @@ a.btn { text-decoration: none; }
     if ($('hand').value !== i.hand) $('hand').value = i.hand;
     if ($('permWho').value !== i.who) $('permWho').value = i.who;
     [0, 1, 2].forEach((n) => { if ($('req' + n).value !== i.req[n]) $('req' + n).value = i.req[n]; });
+    if ($('photoScope').value !== i.photoScope) $('photoScope').value = i.photoScope;
+    if ($('useScope').value !== i.useScope) $('useScope').value = i.useScope;
     $('perm').checked = !!i.perm;
-    $('reqField').hidden = tier() < 2;
-    $('prepState').textContent = i.perm ? '허락 받음' : '허락과 요청 항목 확인';
+    $('told').checked = !!i.told;
+    $('nightOpt').checked = !!i.night;
+    $('prepState').textContent = i.perm ? '허락 받음' : '사는 분 허락과 부탁받은 것 확인';
     $('mDate').textContent = i.start ? dateKo(i.start) : '시작 전';
     $('mTime').textContent = !i.start ? '--:--' : (i.end ? `${hm(i.start)}~${hm(i.end)}` : `${hm(i.start)}부터`);
     $('timeBtn').textContent = !i.start ? '시작' : (i.end ? '다시' : '끝');
@@ -621,7 +632,7 @@ a.btn { text-decoration: none; }
   }
 
   const renderView = () => {
-    const i = state.info, p = PLANS[i.plan] || PLANS.photo, c = counts();
+    const i = state.info, c = counts();
     const warn = c.used.filter((it) => S(it.id).st === '주의');
     const todo = visibleItems().filter((it) => !isDone(it));
     const rooms = visibleSecs().map((s) => {
@@ -636,9 +647,10 @@ a.btn { text-decoration: none; }
       </header>
       <dl class="paper-meta">
         <div><dt>방문</dt><dd>${i.start ? dateKo(i.start) : '기록 없음'}</dd></div>
-        <div><dt>상품</dt><dd>${p.name}</dd></div>
+        <div><dt>상품</dt><dd>${esc(planName())}</dd></div>
         <div><dt>현장</dt><dd>${i.start ? hm(i.start) + '부터' + (i.end ? ' ' + hm(i.end) + '까지' : '') : '기록 없음'}</dd></div>
-        <div><dt>자료</dt><dd>사진 ${state.photos}장${p.extra}</dd></div>
+        <div><dt>자료</dt><dd>사진 ${state.photos}장</dd></div>
+        <div class="full"><dt>허락</dt><dd>${esc(permTxt())}</dd></div>
       </dl>
       <div class="tally"><span class="ok"><b>${c.ok}</b>양호</span><span class="warn"><b>${c.warn}</b>주의</span><span class="unk"><b>${c.unk}</b>미확인</span></div>
       ${warn.length ? `<div class="first"><h4>먼저 보세요</h4><ul class="rows">${warn.map(viewRow).join('')}</ul></div>` : ''}
@@ -676,11 +688,12 @@ a.btn { text-decoration: none; }
     return '';
   };
   const makeText = () => {
-    const i = state.info, p = PLANS[i.plan] || PLANS.photo, c = counts();
+    const i = state.info, c = counts();
     const todo = visibleItems().filter((it) => !isDone(it));
     const out = ['[방가지 현장 확인서]', '주소: ' + (i.addr.trim() || '(주소 미기입)')];
     if (i.start) out.push('방문: ' + dateKo(i.start) + ' (' + hm(i.start) + (i.end ? '~' + hm(i.end) : '') + ')');
-    out.push('상품: ' + p.name + ` (사진 ${state.photos}장${p.extra})`);
+    out.push('상품: ' + planName() + ` (사진 ${state.photos}장)`);
+    out.push('허락: ' + permTxt());
     out.push(`요약: 양호 ${c.ok}, 주의 ${c.warn}, 미확인 ${c.unk}`);
     const warn = c.used.filter((it) => S(it.id).st === '주의');
     if (warn.length) out.push('', '■ 먼저 보세요', ...warn.map(textLine));
@@ -729,6 +742,10 @@ a.btn { text-decoration: none; }
   $('hand').addEventListener('input', (e) => { state.info.hand = e.target.value; save(); });
   $('permWho').addEventListener('input', (e) => { state.info.who = e.target.value; save(); });
   $('perm').addEventListener('change', (e) => { state.info.perm = e.target.checked; save(); syncMeta(); });
+  $('told').addEventListener('change', (e) => { state.info.told = e.target.checked; save(); });
+  $('nightOpt').addEventListener('change', (e) => { state.info.night = e.target.checked; save(); syncMeta(); syncRooms(); });
+  $('photoScope').addEventListener('input', (e) => { state.info.photoScope = e.target.value; save(); });
+  $('useScope').addEventListener('input', (e) => { state.info.useScope = e.target.value; save(); });
   $('plan').addEventListener('change', (e) => { state.info.plan = e.target.value; save(); syncMeta(); syncRooms(); });
   [0, 1, 2].forEach((n) => $('req' + n).addEventListener('input', (e) => { state.info.req[n] = e.target.value; save(); syncItem(ALL.find((x) => x.id === 'q' + n)); }));
   $('timeBtn').addEventListener('click', () => {
@@ -850,7 +867,7 @@ a.btn { text-decoration: none; }
       const canvas = await html2canvas($('board'), { scale: 2, backgroundColor: '#F5F3F8', logging: false });
       const c = counts(), i = state.info;
       const payload = {
-        secret: drive.key, addr: i.addr.trim(), plan: (PLANS[i.plan] || PLANS.photo).name,
+        secret: drive.key, addr: i.addr.trim(), plan: planName(),
         visit: i.start ? dateKo(i.start) : '', ok: c.ok, warn: c.warn, unk: c.unk,
         text: makeText(), image: canvas.toDataURL('image/jpeg', 0.86)
       };
@@ -884,33 +901,41 @@ a.btn { text-decoration: none; }
   });
   const fillExample = (start, end, addr, isExample) => {
     state = blank();
-    Object.assign(state.info, { addr, plan: 'photo', req: ['냉장고 소음', '햇빛 드는 방향', ''], perm: true, who: '중개사에게 문자로 허락받음', start, end, example: isExample, hand: '세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요!' });
-    state.photos = 14;
+    Object.assign(state.info, { addr, plan: 'one', night: false, req: ['창밖에 바로 건물이 있는지', '냉장고 소음', ''], perm: true, who: '중개사 통해 사는 분께 문자로 허락받음',
+      photoScope: '방·창·주방·욕실, 옷장 쪽 제외', useScope: '물·창문·환풍기, 에어컨 제외', told: true, start, end, example: isExample,
+      hand: '세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요! 건물 앞 오르막도 한 번 걸어보시면 좋아요.' });
+    state.photos = 6;
     const set = (id, o) => Object.assign(S(id), o);
-    ['door-lock', 'door-wall', 'bath-drain', 'bath-toilet', 'bath-smell', 'bath-fan', 'k-sink', 'k-fridge', 'r-floor', 'r-ceiling', 'r-light', 'r-aircon', 'w-screen'].forEach((id) => set(id, { st: '양호' }));
-    set('bath-pressure', { st: '양호', note: '최대로 틀어도 끊기지 않아요. 영상 0:12' });
-    set('bath-hot', { st: '양호', val: '18' });
-    set('bath-sink', { st: '주의', val: '40', note: '물이 천천히 빠져요. 사진 4' });
-    set('bath-mold', { st: '양호', note: '실리콘까지 깨끗해요' });
-    set('k-stove', { st: '양호', note: '인덕션 2구 모두 켜져요' });
-    set('r-wall', { st: '주의', note: '현관 옆 한 곳 들뜸. 사진 7' });
-    set('r-outlet', { st: '양호', note: '충전기로 3곳 확인했어요' });
-    set('r-boiler', { st: '양호', note: '화면 사진 10' });
-    set('w-lock', { st: '양호', note: '창 2개 모두 잠겨요' });
-    set('w-dir', { val: '남동향' });
-    set('w-noise', { st: '양호', note: '토요일 오후 2시 기준, 차 소리가 작게 들려요' });
+    ['b-hall', 'smell', 'k-sink', 'bath-toilet'].forEach((id) => set(id, { st: '양호' }));
+    set('b-walk', { val: '수지구청역 4번 출구에서 9분' });
+    set('b-hill', { st: '주의', note: '건물 앞 50m가 가파른 오르막' });
     set('b-entry', { st: '양호', note: '비밀번호 출입, 1층에 CCTV' });
-    set('b-signal', { val: 'SKT 3칸' });
     set('b-trash', { st: '양호', note: '1층 뒤편' });
-    set('b-walk', { val: '9분', note: '편의점은 2분' });
+    set('r-layout', { st: '양호', note: '매물 사진과 같은 구조. 사진 1' });
+    set('w-dir', { val: '남동향' });
+    set('w-light', { st: '양호', note: '오후 2시, 불을 꺼도 밝아요. 사진 2' });
+    set('r-surface', { st: '양호', note: '보이는 곳은 깨끗해요. 옷장 뒤는 보지 못했어요' });
+    set('r-mold', { st: '양호', note: '창 주변, 욕실 천장 깨끗해요. 사진 3' });
+    set('noise', { st: '양호', note: '토요일 오후 2시, 차 소리가 작게 들려요' });
+    set('bath-pressure', { st: '양호', note: '최대로 틀어도 끊기지 않아요' });
+    set('bath-hot', { st: '양호', val: '18' });
+    set('bath-drain', { st: '주의', note: '세면대 물이 천천히 빠져요. 사진 4' });
+    set('bath-fan', { st: '양호', note: '환풍기, 후드 모두 돌아가요' });
+    set('w-lock', { st: '양호', note: '창 2개 모두 잠겨요. 사진 5' });
+    set('r-aircon', { st: '미확인', note: '사는 분이 원하지 않아 켜지 않았어요' });
+    set('b-signal', { val: 'SKT 3칸' });
+    set('m1', { where: '침대 놓을 벽', val: '230' });
+    set('m2', { where: '큰 창 폭', val: '180' });
     set('i-rent', { val: '500만 / 48만 원', src: '중개사' });
-    set('i-fee', { val: '7만 원', src: '안내문', note: '인터넷과 수도 포함' });
-    set('i-util', { val: '따로 내요', src: '집주인' });
-    set('i-elec', { val: '10월분 21,300원', src: '고지서' });
+    set('i-fee', { val: '7만 원', src: '중개사', note: '인터넷과 수도 포함' });
+    set('i-util', { val: '전기·가스 따로', src: '중개사' });
+    set('i-extra', { val: '퇴실 청소비 5만 원', src: '집주인' });
+    set('i-option', { val: '침대, 책상, 냉장고, 세탁기', src: '중개사' });
     set('i-move', { st: '미확인' });
     set('i-term', { val: '1년', src: '중개사' });
-    set('q0', { st: '양호', note: '문을 닫으면 거의 안 들려요' });
-    set('q1', { st: '양호', note: '오후 2시에 큰 창으로 해가 들어와요. 사진 13' });
+    set('i-park', { val: '불가', src: '중개사' });
+    set('q0', { st: '양호', note: '앞 건물과 6m쯤 떨어져 있어요. 사진 6' });
+    set('q1', { st: '양호', note: '문을 닫으면 거의 안 들려요' });
     set('q2', { st: '해당 없음' });
     state.open = '';
     state.mode = 'view';
@@ -925,7 +950,7 @@ a.btn { text-decoration: none; }
 
   // 사이트 '확인서 샘플' 사진을 만들 때만 쓰는 화면 (주소 끝에 ?sample)
   if (new URLSearchParams(location.search).has('sample')) {
-    fillExample(new Date(2026, 11, 12, 14, 2).getTime(), new Date(2026, 11, 12, 14, 31).getTime(), '풍덕천동 ○○빌 302호', false);
+    fillExample(new Date(2026, 11, 12, 14, 2).getTime(), new Date(2026, 11, 12, 14, 24).getTime(), '풍덕천동 ○○빌 302호', false);
     document.body.classList.add('shot');
     syncAll();
     return;
