@@ -4,18 +4,19 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>방가지 · 수지구청역 원룸 현장 확인 대행</title>
-<meta name="description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 2시간 안에 확인서와 사진으로 보내드려요. 원룸 39,000원, 방문 전 취소는 전액 환불.">
-<link rel="canonical" href="https://0308paul.github.io/bangaji/">
+<script>if(location.hostname==='0308paul.github.io'){location.replace('https://bangaji.pages.dev'+location.pathname.replace(/^\/bangaji/,'')+location.search+location.hash)}</script>
+<meta name="description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 2시간 안에 확인서와 사진 7장으로 보내드려요. 원룸·1.5룸 35,000원, 방문하지 못하면 전액 환불.">
+<link rel="canonical" href="https://bangaji.pages.dev/">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="방가지">
 <meta property="og:locale" content="ko_KR">
-<meta property="og:url" content="https://0308paul.github.io/bangaji/">
+<meta property="og:url" content="https://bangaji.pages.dev/">
 <meta property="og:title" content="방가지 | 방 보러 직접 가지 마세요">
-<meta property="og:description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 2시간 안에 확인서와 사진으로 보내드려요. 원룸 39,000원, 방문 전 취소는 전액 환불.">
-<meta property="og:image" content="https://0308paul.github.io/bangaji/og.png">
+<meta property="og:description" content="수지구청역 생활권 원룸, 이사 오기 전에 방가지가 대신 가서 확인하고 2시간 안에 확인서와 사진 7장으로 보내드려요. 원룸·1.5룸 35,000원, 방문하지 못하면 전액 환불.">
+<meta property="og:image" content="https://bangaji.pages.dev/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
@@ -150,9 +151,16 @@ section[id] { scroll-margin-top: 88px; }
 .crew { position: relative; z-index: 1; display: block; width: clamp(300px, 46vw, 620px); height: auto; margin-bottom: clamp(8px, 1.5vw, 20px); }
 .float { animation: bob 3.4s ease-in-out infinite alternate; }
 @keyframes bob { from { transform: translateY(0); } to { transform: translateY(-8px); } }
+.hero-img, .crew3d, .hero-text { translate: 0 var(--py, 0px); }
+.hero.layer .hero-img { animation: layerBg 1.4s cubic-bezier(.2,.7,.2,1) backwards; }
+.hero.layer .crew3d { animation: layerUp .9s .25s cubic-bezier(.2,.8,.2,1) backwards; }
+.hero.layer .hero-text { animation: layerFade .8s .05s ease-out backwards; }
+@keyframes layerBg { from { scale: 1.06; } }
+@keyframes layerUp { from { translate: 0 36px; } }
+@keyframes layerFade { from { translate: 0 14px; } }
 
 /* ---------- common section ---------- */
-.sec { padding-block: clamp(72px, 8vw, 110px); }
+.sec { padding-block: clamp(80px, 8vw, 110px); }
 .sec.gray { background: var(--bg-2); }
 .center-head { text-align: center; max-width: 780px; margin: 0 auto clamp(36px, 4.6vw, 56px); }
 .eyebrow { font-size: 16px; font-weight: 700; color: var(--eggplant); }
@@ -164,7 +172,7 @@ br.m { display: none; }
 @media (max-width: 699px) { br.d { display: none; } br.m { display: inline; } }
 
 /* ---------- intro: phone stage + marquee ---------- */
-.intro { padding-block: clamp(72px, 8vw, 110px) clamp(56px, 6vw, 84px); }
+.intro { padding-block: clamp(80px, 8vw, 110px) clamp(56px, 6vw, 84px); }
 .stage { position: relative; display: flex; justify-content: center; padding-block: 12px 8px; overflow: clip; }
 .pal { position: absolute; z-index: 1; }
 .pal-1 { left: calc(50% - 400px); top: 30px; width: 100px; transform: rotate(-14deg); filter: hue-rotate(28deg) saturate(.7) brightness(1.18); }
@@ -358,7 +366,7 @@ br.m { display: none; }
 .kakao-pill:hover { background: #F5DC00 !important; }
 .apply-msg { font-size: 14.5px; font-weight: 500; color: var(--leaf); margin-top: 10px; text-align: center; }
 .apply-copy { margin: 10px 0 0; white-space: pre-wrap; font-family: var(--font); font-size: 14px; line-height: 1.8; background: var(--bg-2); border-radius: 14px; padding: 12px 14px; }
-.flow4 { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px dashed var(--line); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; counter-reset: f; }
+.flow4 { list-style: none; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px dashed var(--line); display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; counter-reset: f; }
 .flow4 li { counter-increment: f; font-size: 13px; color: var(--ink-2); line-height: 1.4; text-align: center; }
 .flow4 li::before { content: counter(f); display: grid; place-items: center; width: 24px; height: 24px; margin: 0 auto 6px; border-radius: 50%; background: var(--eggplant-soft); color: var(--eggplant); font-weight: 700; font-size: 12.5px; }
 .buy-more { font-size: 14px; color: var(--ink-2); text-align: center; }
@@ -482,7 +490,10 @@ br.m { display: none; }
 .ncard-body small { font-size: 13px; font-weight: 700; color: var(--night-ink-2); }
 .ncard-body h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; }
 .ncard-body p { font-size: 16px; color: var(--night-ink-2); margin-top: 6px; }
-.faq-wrap { margin-top: clamp(72px, 8vw, 110px); }
+.faq-wrap { margin-top: clamp(80px, 8vw, 110px); }
+.notice3 { margin-top: 16px; padding: 22px 24px; border-radius: 28px; background: var(--night-card); }
+.notice3 h3 { font-size: 15px; font-weight: 800; color: var(--night-ink); }
+.notice3 ol { margin: 10px 0 0; padding-left: 20px; display: grid; gap: 8px; font-size: 15.5px; line-height: 1.6; color: var(--night-ink-2); }
 .faq-head { margin-bottom: 20px; }
 .faq-head h2 { font-size: var(--h-sec); font-weight: 590; letter-spacing: -0.03em; }
 .faq details { border-top: 1px solid var(--night-line); }
@@ -562,7 +573,7 @@ br.m { display: none; }
   .paper-meta { grid-template-columns: minmax(0, 1fr); }
   .tally b { font-size: 20px; }
   .shots { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .flow4 { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 14px; }
+  .flow4 { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 14px; }
   .map-panel { position: static; width: auto; max-height: none; margin: 0 0 12px; box-shadow: none; border-radius: 24px; padding: 20px 18px; background: var(--bg-2); }
   .map-card { height: 460px; border-radius: 26px; }
   .cmp { padding: 24px 22px; }
@@ -592,7 +603,7 @@ br.m { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .float, .hero-img, .c3d, .pal, .friends .fr, .pin, .home-pin .pulse, .lid { animation: none !important; }
+  .float, .hero-img, .c3d, .pal, .friends .fr, .pin, .home-pin .pulse, .lid, .crew3d, .hero-text { animation: none !important; translate: none !important; }
   .rv.in { animation: none; }
   .chips-track { animation: none; width: auto; justify-content: center; }
   .chips { -webkit-mask-image: none; mask-image: none; }
@@ -645,17 +656,17 @@ br.m { display: none; }
       <a href="#why">영상통화와 차이</a>
       <a href="#sample">확인서</a>
       <a href="#buy">상품</a>
-      <a href="#area">출장 지역</a>
+      <a href="#area">방문 지역</a>
       <a href="#faq">자주 묻는 질문</a>
     </nav>
-    <a class="pill black sm" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡 문의</a>
+    <a class="pill black sm" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>
   </div>
 </header>
 
 <main id="top">
 
   <!-- 1. HERO -->
-  <section class="hero" aria-label="방가지 소개">
+  <section class="hero layer" aria-label="방가지 소개">
     <div class="hero-card">
       <picture>
         <source srcset="img/hero-bg.webp" type="image/webp">
@@ -672,7 +683,7 @@ br.m { display: none; }
           <a class="pill black big" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>
           <a class="pill white big" href="#buy">상품 보기</a>
         </div>
-        <p class="hero-trust">원룸 <b>39,000원</b> · 방문 전 취소는 전액 환불</p>
+        <p class="hero-trust">원룸·1.5룸 <b>35,000원</b> · 방문하지 못하면 전액 환불</p>
       </div>
     </div>
   </section>
@@ -683,13 +694,13 @@ br.m { display: none; }
       <div class="center-head">
         <p class="eyebrow">소개합니다</p>
         <h2>방 보러 가는 일을 <br class="m">대신 끝내 주는 <br><em>원룸 현장 확인, <br class="m">방가지</em></h2>
-        <p class="lead">수지구청역 생활권 원룸에 방가지가 대신 다녀옵니다. <br class="d">수압과 온수, 관리비까지 확인하고 방문 후 2시간 안에 확인서와 사진으로 전달합니다.</p>
+        <p class="lead">수지구청역 생활권 원룸에 방가지가 대신 다녀옵니다. <br class="d">수압과 온수, 곰팡이까지 17가지를 확인하고 방문 후 2시간 안에 확인서와 사진 7장으로 전달합니다.</p>
       </div>
     </div>
     <div class="stage">
       <span class="char pal pal-2" aria-hidden="true"><img src="img/gaji.webp" alt="" width="409" height="640" loading="lazy"><i class="lid" style="--x:35.2%;--y:34.6%;--w:9.1%;--h:6.6%;--c:#964479"></i><i class="lid" style="--x:58.7%;--y:34.9%;--w:8.8%;--h:6.0%;--c:#A95284"></i></span>
       <span class="char pal pal-4" aria-hidden="true"><img src="img/gaji-camera.webp" alt="" width="382" height="640" loading="lazy"><i class="lid" style="--x:37.2%;--y:35.0%;--w:9.6%;--h:6.1%;--c:#9D447B"></i><i class="lid" style="--x:62.4%;--y:34.9%;--w:9.0%;--h:6.0%;--c:#B25A8C"></i></span>
-      <div class="phone" role="img" aria-label="카톡 대화 예시. 고객이 매물 링크를 보내고, 방가지가 지금 사는 분께 허락받아 방문해요. 방문 중 고객 질문에 답하고, 2시간 안에 확인서와 사진 6장을 보내요">
+      <div class="phone" role="img" aria-label="카톡 대화 예시. 고객이 매물 링크를 보내고, 방가지가 지금 사는 분께 허락받아 방문해요. 방문 중 고객 질문에 답하고, 2시간 안에 확인서와 사진 7장을 보내요">
         <div class="screen" aria-hidden="true">
           <div class="status"><span>9:41</span><span>●●●</span></div>
           <div class="chat-head">
@@ -700,14 +711,14 @@ br.m { display: none; }
             <p class="msg me">수지구청역 근처 원룸 봐주실 수 있나요? 매물 링크 보내드려요!</p>
             <p class="msg them">지금 사는 분께 허락받았어요. 토요일 오후 2시로 확정됐어요!</p>
             <p class="msg me">창밖에 바로 건물이 있나요?</p>
-            <p class="msg them">앞 건물과 꽤 떨어져 있어요. 확인서랑 사진 6장 보내드려요.</p>
+            <p class="msg them">앞 건물과 꽤 떨어져 있어요. 확인서랑 사진 7장 보내드려요.</p>
             <div class="attach">
-              <p class="attach-title">풍덕천동 302호 확인서</p>
+              <p class="attach-title">풍덕천동 ○○빌 확인서</p>
               <div class="attach-row"><span>샤워기 수압</span><span class="mini ok">양호</span></div>
               <div class="attach-row"><span>온수 나오기까지</span><span class="mini ok">18초</span></div>
-              <div class="attach-row"><span>세면대 배수</span><span class="mini warn">주의</span></div>
+              <div class="attach-row"><span>배수·변기</span><span class="mini warn">주의</span></div>
               <div class="attach-row"><span>역까지 걸어서</span><span class="mini ok">9분</span></div>
-              <div class="thumbs"><span></span><span></span><span></span><span>+3</span></div>
+              <div class="thumbs"><span></span><span></span><span></span><span>+4</span></div>
             </div>
             <p class="msg me">세면대는 몰랐네요. 계약 전에 꼭 물어볼게요!</p>
           </div>
@@ -720,21 +731,21 @@ br.m { display: none; }
         <ul class="chip-set">
           <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/></svg></i>수압 확인해 드려요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg></i>온수 나오는 시간 재 드려요</li>
-          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></i>관리비에 뭐가 들었는지 물어봐 드려요</li>
+          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M8 20c-2-3 2-5 0-8s2-5 0-8M13 20c-2-3 2-5 0-8s2-5 0-8M18 20c-2-3 2-5 0-8s2-5 0-8"/></svg></i>곰팡이 흔적 찾아 드려요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M5 20l4-9 4 5 3-3 3 7z"/><circle cx="16" cy="6" r="2"/></svg></i>역까지 직접 걸어봐 드려요</li>
-          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M3 15l12-12 6 6-12 12z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg></i>가구 놓을 자리 재 드려요</li>
+          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>창밖 소리 들어봐 드려요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>현장에서 카톡 질문 받아요</li>
-          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i>밤 골목도 걸어봐 드려요</li>
+          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>도착하면 인증 사진부터 보내요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg></i>허락받은 곳만 사진 찍어요</li>
         </ul>
         <ul class="chip-set" aria-hidden="true">
           <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M12 3s-6 6.5-6 11a6 6 0 0 0 12 0c0-4.5-6-11-6-11z"/></svg></i>수압 확인해 드려요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M10 2h4"/></svg></i>온수 나오는 시간 재 드려요</li>
-          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></i>관리비에 뭐가 들었는지 물어봐 드려요</li>
+          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M8 20c-2-3 2-5 0-8s2-5 0-8M13 20c-2-3 2-5 0-8s2-5 0-8M18 20c-2-3 2-5 0-8s2-5 0-8"/></svg></i>곰팡이 흔적 찾아 드려요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M5 20l4-9 4 5 3-3 3 7z"/><circle cx="16" cy="6" r="2"/></svg></i>역까지 직접 걸어봐 드려요</li>
-          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M3 15l12-12 6 6-12 12z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg></i>가구 놓을 자리 재 드려요</li>
+          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></i>창밖 소리 들어봐 드려요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></i>현장에서 카톡 질문 받아요</li>
-          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i>밤 골목도 걸어봐 드려요</li>
+          <li class="chip"><i><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>도착하면 인증 사진부터 보내요</li>
           <li class="chip"><i><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M9 6l1.5-2h3L15 6"/></svg></i>허락받은 곳만 사진 찍어요</li>
         </ul>
       </div>
@@ -745,9 +756,9 @@ br.m { display: none; }
   <section class="stats" aria-label="방가지 한눈에">
     <div class="wrap stats-in">
       <div class="stat-card">
-        <p class="big" data-count="31">31<small>가지</small></p>
+        <p class="big" data-count="17">17<small>가지</small></p>
         <h3>정해진 순서로 확인합니다</h3>
-        <p>수압과 온수부터 관리비까지 확인하고, <br>허락받지 못한 항목은 미확인으로 남깁니다.</p>
+        <p>수압과 온수부터 곰팡이까지 확인하고, <br>허락받지 못한 항목은 미확인으로 남깁니다.</p>
       </div>
       <div class="stat-card">
         <p class="big" data-count="2">2<small>시간</small></p>
@@ -756,8 +767,8 @@ br.m { display: none; }
       </div>
       <div class="stat-card">
         <p class="big" data-count="100">100<small>%</small></p>
-        <h3>방문 전 취소는 전액 환불</h3>
-        <p>방문 전에는 언제든 돌려드립니다. <br>들어가지 못한 방도 전액 환불입니다.</p>
+        <h3>방문하지 못하면 전액 환불</h3>
+        <p>방문 전 취소도 언제든 돌려드립니다. <br>들어가지 못한 방도 전액 환불입니다.</p>
       </div>
     </div>
   </section>
@@ -788,21 +799,21 @@ br.m { display: none; }
               <span class="who">방가지</span>
             </li>
             <li class="tl-step">
-              <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><b>3</b></span>
-              <h3>조건 묻기</h3>
-              <p>관리비, 공과금, 입주일 확인</p>
-              <span class="who">방가지</span>
-            </li>
-            <li class="tl-step">
-              <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14.5h3M13 14.5h3M8 17.5h3"/></svg><b>4</b></span>
+              <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 14.5h3M13 14.5h3M8 17.5h3"/></svg><b>3</b></span>
               <h3>사는 분 허락받기</h3>
               <p>출입과 사진, 방문 시간 맞추기</p>
               <span class="who">방가지</span>
             </li>
             <li class="tl-step">
-              <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>5</b></span>
+              <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg><b>4</b></span>
               <h3>현장 가서 보기</h3>
-              <p>직접 해보고 사진 찍기</p>
+              <p>17가지 해보고 사진 7장 찍기</p>
+              <span class="who">방가지</span>
+            </li>
+            <li class="tl-step">
+              <span class="dot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9.5 14.5l2 2 4-4"/></svg><b>5</b></span>
+              <h3>확인서 보내기</h3>
+              <p>2시간 안에 카톡으로 전달</p>
               <span class="who">방가지</span>
             </li>
           </ol>
@@ -856,18 +867,18 @@ br.m { display: none; }
         </article>
         <article class="why">
           <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18L14 8l-4 6-2-3z"/><circle cx="17" cy="5" r="1.6"/></svg></i>
-          <h3>역까지 오르막</h3>
-          <p>수지는 언덕이 많아요. 역에서 실제로 걸어와 시간과 경사를 적습니다.</p>
+          <h3>역까지 걸어서</h3>
+          <p>수지는 언덕이 많아요. 역 출구에서 현관까지 실제로 걸어와 걸린 시간을 적습니다.</p>
         </article>
         <article class="why">
-          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/></svg></i>
-          <h3>관리비에 든 것</h3>
-          <p>‘관리비 포함’이 어디까지인지 묻고, 누가 말했는지 함께 적습니다.</p>
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16v12H4zM4 8l2-4h12l2 4M12 8v12"/></svg></i>
+          <h3>하부장과 줄눈</h3>
+          <p>싱크대 하부장 안쪽 모서리와 욕실 줄눈은 화면에 잘 안 잡혀요. 플래시로 비춰 보고 사진으로 남깁니다.</p>
         </article>
-        <article class="why opt-tag">
-          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></i>
-          <h3>밤 골목</h3>
-          <p>같은 날 저녁, 건물 밖과 역까지 길의 밝기와 소음을 따로 확인해요.</p>
+        <article class="why">
+          <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></i>
+          <h3>도착 인증</h3>
+          <p>현장에 도착하면 도착 인증 사진을 먼저 보냅니다. 정말 다녀왔는지 바로 아실 수 있어요.</p>
         </article>
         <article class="why">
           <i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8-8 9-4.6-1-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></i>
@@ -883,10 +894,10 @@ br.m { display: none; }
             <tr><th scope="col"><span class="sr-only">비교 항목</span></th><th scope="col">중개사 영상통화</th><th scope="col">지인 부탁</th><th scope="col" class="me">방가지</th></tr>
           </thead>
           <tbody>
-            <tr><th scope="row">직접 해보기</th><td>보여주는 만큼</td><td>부탁하기 나름</td><td class="me">정해진 31가지</td></tr>
-            <tr><th scope="row">남는 기록</th><td>없음</td><td>사진 몇 장</td><td class="me">확인서와 출처</td></tr>
+            <tr><th scope="row">직접 해보기</th><td>보여주는 만큼</td><td>부탁하기 나름</td><td class="me">정해진 17가지</td></tr>
+            <tr><th scope="row">남는 기록</th><td>없음</td><td>사진 몇 장</td><td class="me">확인서와 사진 7장</td></tr>
             <tr><th scope="row">계약과의 관계</th><td>계약돼야 보수</td><td>없음</td><td class="me">없음, 고정 금액</td></tr>
-            <tr><th scope="row">비용</th><td>무료</td><td>밥 한 끼</td><td class="me">39,000원부터</td></tr>
+            <tr><th scope="row">비용</th><td>무료</td><td>밥 한 끼</td><td class="me">35,000원부터</td></tr>
           </tbody>
         </table>
       </div>
@@ -900,15 +911,15 @@ br.m { display: none; }
       <div class="center-head">
         <p class="eyebrow">확인서 샘플</p>
         <h2>사진만으로는 알 수 없는 것까지 <br><em>확인서</em>에 담습니다</h2>
-        <p class="lead">31가지 항목을 같은 순서로 확인하고, 사는 분이 허락한 범위까지 함께 적어 <br class="d">공간별로 정리해 전달합니다.</p>
+        <p class="lead">17가지 항목을 같은 순서로 확인하고, 사는 분이 허락한 범위에서 찍은 사진 7장과 함께 <br class="d">공간별로 정리해 전달합니다.</p>
       </div>
 
       <figure class="report-shot" id="reportShot">
         <div class="report-frame" id="reportFrame">
           <picture>
             <source srcset="img/sample-report.webp" type="image/webp">
-            <img src="img/sample-report.jpg" width="1360" height="5765" loading="lazy"
-              alt="방가지 현장 확인서 예시. 풍덕천동 ○○빌 302호, 12월 12일 토요일 오후 2시 방문, 원룸 확인, 사진 6장. 허락받은 범위는 방·창·주방·욕실 사진과 물·창문·환풍기 사용. 양호 17, 주의 2, 미확인 2. 먼저 볼 항목은 건물 앞 오르막과 세면대 배수. 오는 길과 건물, 눈으로 보기, 허락받고 해보기, 재기, 안내받은 내용, 부탁받은 것 순서로 정리되어 있어요.">
+            <img src="img/sample-report.jpg" width="1360" height="4130" loading="lazy"
+              alt="방가지 현장 확인서 예시. 풍덕천동 ○○빌, 호수는 의뢰인께만 표시. 12월 12일 토요일 오후 2시 방문, 원룸·1.5룸, 사진 7장. 허락받은 범위는 방·창·주방·욕실 사진과 물·창문·환풍기 사용. 양호 15, 주의 1, 미확인 1. 먼저 볼 항목은 배수·변기: 세면대 물이 천천히 빠짐. 오는 길과 건물 3개, 방 5개, 주방 3개, 욕실 4개, 설비 2개 항목과 부탁받은 것 2개를 공간별로 정리. 역에서 걸어서 9분, 온수 18초, 에어컨은 사는 분이 원하지 않아 미확인.">
           </picture>
         </div>
         <button type="button" class="pill black" id="reportMore" aria-controls="reportFrame" aria-expanded="false">확인서 전체 보기</button>
@@ -934,16 +945,17 @@ br.m { display: none; }
         <article class="feat">
           <div class="feat-art" style="background:#F0E8F9" aria-hidden="true">
             <svg viewBox="0 0 120 120">
-              <path d="M14 22h80a10 10 0 0 1 10 10v40a10 10 0 0 1-10 10H50l-20 18v-18H14a10 10 0 0 1-10-10V32a10 10 0 0 1 10-10Z" fill="#FFFFFF" stroke="#5E2E96" stroke-width="4"/>
-              <path d="M24 42h60M24 56h44" stroke="#C9B6E4" stroke-width="6" stroke-linecap="round"/>
+              <rect x="10" y="18" width="78" height="62" rx="10" fill="#FFFFFF" stroke="#5E2E96" stroke-width="4"/>
+              <circle cx="32" cy="38" r="7" fill="#C9B6E4"/>
+              <path d="M16 74l22-20 14 12 10-8 20 16" fill="none" stroke="#C9B6E4" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
               <rect x="58" y="70" width="58" height="26" rx="13" fill="#5E2E96"/>
-              <text x="87" y="88" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">출처</text>
+              <text x="87" y="88" text-anchor="middle" font-family="Noto Sans KR, sans-serif" font-size="14" font-weight="700" fill="#FFFFFF">7컷</text>
             </svg>
           </div>
           <div class="feat-body">
-            <small>들은 내용</small>
-            <h3>출처까지 함께 적습니다</h3>
-            <p>보증금과 월세, 관리비 포함 항목, 입주일과 계약 기간은 누구에게 들었는지 함께 기록합니다.</p>
+            <small>사진 7장</small>
+            <h3>정해진 7컷, 한 장에 하나</h3>
+            <p>현관 앞, 방 전체, 창밖, 주방, 욕실, 하부장 모서리, 온수 트는 순간. 사는 분이 허락한 곳만 찍습니다.</p>
           </div>
         </article>
         <article class="feat">
@@ -958,7 +970,7 @@ br.m { display: none; }
           <div class="feat-body">
             <small>모르는 것</small>
             <h3>모르는 것은 미확인으로</h3>
-            <p>짐작해서 적지 않습니다. 자료를 받지 못한 항목은 미확인으로 표시하고, 확인되는 대로 추가합니다.</p>
+            <p>짐작해서 적지 않습니다. 확인하지 못한 항목은 미확인, 짐작한 것은 추정으로 표시하고, 확인되는 대로 추가합니다.</p>
           </div>
         </article>
       </div>
@@ -970,39 +982,39 @@ br.m { display: none; }
     <div class="wrap">
       <div class="center-head">
         <p class="eyebrow">상품</p>
-        <h2>필요한 만큼 골라서 <br><em>한 번만</em> 결제하세요</h2>
-        <p class="lead">방 크기와 개수만 고르면 금액이 바로 나옵니다. <br class="d">방문 일정이 확정되면 결제하고, 방문 전에는 언제든 전액 환불됩니다.</p>
+        <h2>가격은 <em>두 가지</em>, <br>옵션도 할인도 없습니다</h2>
+        <p class="lead">방 크기와 개수만 고르면 금액이 바로 나옵니다. <br class="d">카톡으로 일정과 금액을 확정한 뒤 계좌이체로 결제하고, 방문 전에는 언제든 전액 환불됩니다.</p>
       </div>
 
       <div class="buy">
         <div class="box" aria-live="polite">
           <p class="box-kicker">방마다 받으시는 것</p>
-          <h3 id="boxName">원룸 확인</h3>
-          <p class="box-sub" id="boxSub">원룸, 1.5룸, 원룸형 오피스텔</p>
+          <h3 id="boxName">원룸·1.5룸</h3>
+          <p class="box-sub" id="boxSub">원룸, 1.5룸, 오피스텔 원룸형</p>
           <div class="bx-grid">
             <div class="bx">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6z"/><path d="M14 3v5h5M9.5 14.5l2 2 4-4"/></svg>
-              <b>31가지 확인서</b><span class="bx-qty">2시간 안에</span>
+              <b>17가지 확인서</b><span class="bx-qty">2시간 안에</span>
             </div>
             <div class="bx">
               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M21 16l-5-5-8 8"/></svg>
-              <b>허락받은 사진</b><span class="bx-qty" id="photoQty">6장 안팎</span>
+              <b>사진 7장</b><span class="bx-qty">허락받은 곳만</span>
+            </div>
+            <div class="bx">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>
+              <b>도착 인증 사진</b><span class="bx-qty">도착하면 먼저</span>
             </div>
             <div class="bx">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
               <b>실시간 카톡 질문</b><span class="bx-qty">방문하는 동안</span>
             </div>
             <div class="bx">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l12-12 6 6-12 12z"/><path d="M7 11l2 2M10 8l2 2M13 5l2 2"/></svg>
-              <b>원하는 곳 실측</b><span class="bx-qty">2곳</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l4-9 4 5 3-3 3 7z"/><circle cx="16" cy="6" r="2"/></svg>
+              <b>역에서 걸어서</b><span class="bx-qty">걸린 시간</span>
             </div>
             <div class="bx">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20l4-9 4 5 3-3 3 7z"/><circle cx="16" cy="6" r="2"/></svg>
-              <b>역까지 걸어보기</b><span class="bx-qty">시간과 오르막</span>
-            </div>
-            <div class="bx off" id="bxNight">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
-              <b>밤 골목 확인</b><span class="bx-qty">같은 날 저녁</span><span class="bx-off">옵션</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg>
+              <b>현금영수증</b><span class="bx-qty">발급해 드려요</span>
             </div>
           </div>
         </div>
@@ -1013,17 +1025,18 @@ br.m { display: none; }
             <div class="opts">
               <label class="opt" for="plan-one">
                 <input type="radio" name="plan" id="plan-one" value="one" checked>
-                <span class="opt-name">원룸 확인 <span class="best">가장 많이 찾아요</span></span>
-                <span class="opt-desc">원룸, 1.5룸, 원룸형 오피스텔. 현장 약 20분</span>
-                <span class="opt-price">39,000원</span>
+                <span class="opt-name">원룸·1.5룸 <span class="best">가장 많이 찾아요</span></span>
+                <span class="opt-desc">원룸, 1.5룸, 오피스텔 원룸형. 현장 약 15분, 사진 7장</span>
+                <span class="opt-price">35,000원</span>
               </label>
               <label class="opt" for="plan-two">
                 <input type="radio" name="plan" id="plan-two" value="two">
-                <span class="opt-name">투룸 확인</span>
-                <span class="opt-desc">투룸, 복층. 현장 약 30분, 사진 8장 안팎</span>
-                <span class="opt-price">49,000원</span>
+                <span class="opt-name">투룸</span>
+                <span class="opt-desc">투룸, 복층. 현장 약 15분, 사진 7장</span>
+                <span class="opt-price">45,000원</span>
               </label>
             </div>
+            <p class="buy-more" style="margin-top:10px">방 3개 이상이나 아파트는 카톡으로 따로 견적을 드려요.</p>
           </fieldset>
 
           <fieldset>
@@ -1032,78 +1045,48 @@ br.m { display: none; }
               <label class="opt" for="cnt-1">
                 <input type="radio" name="cnt" id="cnt-1" value="1" checked>
                 <span class="opt-name">1곳</span>
-                <span class="opt-desc" data-cnt-price="1">39,000원</span>
+                <span class="opt-desc" data-cnt-price="1">35,000원</span>
               </label>
               <label class="opt" for="cnt-2">
                 <input type="radio" name="cnt" id="cnt-2" value="2">
                 <span class="opt-name">2곳</span>
-                <span class="opt-desc" data-cnt-price="2">68,000원</span>
+                <span class="opt-desc" data-cnt-price="2">70,000원</span>
               </label>
               <label class="opt" for="cnt-3">
                 <input type="radio" name="cnt" id="cnt-3" value="3">
                 <span class="opt-name">3곳</span>
-                <span class="opt-desc" data-cnt-price="3">97,000원</span>
+                <span class="opt-desc" data-cnt-price="3">105,000원</span>
               </label>
             </div>
-            <p class="buy-more" style="margin-top:10px">같은 날 2km 안에서 이어서 보면 두 번째 방부터 10,000원씩 빠져요.</p>
-          </fieldset>
-
-          <fieldset>
-            <legend>3. 밤 골목도 볼까요</legend>
-            <div class="opts">
-              <label class="opt" for="night">
-                <input type="checkbox" name="night" id="night" value="1">
-                <span class="opt-name">밤 골목 확인</span>
-                <span class="opt-desc">같은 날 저녁, 건물 밖과 역까지 길의 밝기와 소음. 집 안에는 들어가지 않아요</span>
-                <span class="opt-price">+10,000원</span>
-              </label>
-            </div>
-          </fieldset>
-
-          <fieldset>
-            <legend>4. 방 위치 <a href="#area">출장 지역 보기</a></legend>
-            <div class="opts row">
-              <label class="opt" for="trip-near">
-                <input type="radio" name="trip" id="trip-near" value="near" checked>
-                <span class="opt-name">2km 안</span>
-                <span class="opt-desc">출장비 없음</span>
-              </label>
-              <label class="opt" for="trip-mid">
-                <input type="radio" name="trip" id="trip-mid" value="mid">
-                <span class="opt-name">2~4km</span>
-                <span class="opt-desc">+10,000원</span>
-              </label>
-              <label class="opt" for="trip-unknown">
-                <input type="radio" name="trip" id="trip-unknown" value="unknown">
-                <span class="opt-name">잘 모르겠어요</span>
-                <span class="opt-desc">주소 보고 알려드려요</span>
-              </label>
-            </div>
+            <p class="buy-more" style="margin-top:10px">여러 곳을 신청해도 곳마다 같은 금액이에요. 출장비와 추가 옵션은 없어요.</p>
           </fieldset>
 
           <div class="summary">
             <p class="sum-label">결제 예정 금액</p>
-            <p class="sum-price"><strong id="sumPrice">39,000</strong><span id="sumWon">원</span></p>
-            <p class="sum-meta" id="sumMeta">원룸 1곳, 출장비 없음</p>
-            <button class="pill big kakao-pill" type="submit"><svg aria-hidden="true"><use href="#kakao-ic"/></svg>카톡으로 신청하기</button>
+            <p class="sum-price"><strong id="sumPrice">35,000</strong><span id="sumWon">원</span></p>
+            <p class="sum-meta" id="sumMeta">원룸·1.5룸 1곳 · 사진 7장</p>
+            <button class="pill big kakao-pill" type="submit"><svg aria-hidden="true"><use href="#kakao-ic"/></svg>카톡으로 문의하기</button>
             <p class="apply-msg" id="applyMsg" role="status" aria-live="polite"></p>
             <pre class="apply-copy" id="applyCopy" hidden></pre>
             <ol class="flow4" aria-label="신청하면 이렇게 진행돼요">
-              <li>카톡으로 매물 링크와 날짜 보내기</li>
-              <li>사는 분 허락, 방문 일정 확정</li>
-              <li>계좌이체로 결제</li>
-              <li>방문 후 2시간 안에 결과 전달</li>
+              <li>카톡 상담</li>
+              <li>일정·금액 확정</li>
+              <li>계좌이체 (전액)</li>
+              <li>방문</li>
+              <li>확인서 전달</li>
             </ol>
           </div>
 
           <ul class="promise" aria-label="방가지의 약속">
             <li class="promise-title">방가지의 약속</li>
+            <li><span><b>방문하지 못하면 전액 환불합니다.</b> 들어가지 못했거나 방이 이미 나간 경우도 그 방은 전액이에요.</span></li>
             <li><span><b>방문 전 취소는 언제든 전액 환불</b>해 드려요.</span></li>
-            <li><span>현장에서 <b>들어가지 못했거나 방이 이미 나갔다면</b> 그 방은 전액 환불이에요.</span></li>
+            <li><span>현장에 도착하면 <b>도착 인증 사진을 먼저</b> 보냅니다.</span></li>
             <li><span>사는 분이 사진을 허락하지 않으면 <b>방마다 10,000원</b>을 돌려드려요.</span></li>
             <li><span>방가지가 실수로 기본 항목을 빠뜨리면 <b>그 방은 전액 환불</b>이에요.</span></li>
+            <li><span><b>현금영수증을 발급합니다.</b> 사업자이신 경우 지출증빙용으로 발급해 드려요.</span></li>
           </ul>
-          <p class="buy-more">4곳 이상이나 쓰리룸은 카톡으로 견적을 받아보세요. <a href="policy/#terms">이용 안내와 환불 규정</a></p>
+          <p class="buy-more">4곳 이상이나 방 3개 이상·아파트는 카톡으로 견적을 받아보세요. <a href="policy/#terms">이용 안내와 환불 규정</a></p>
         </form>
       </div>
     </div>
@@ -1113,9 +1096,9 @@ br.m { display: none; }
   <section class="sec" id="area">
     <div class="wrap">
       <div class="center-head">
-        <p class="eyebrow">출장 지역</p>
+        <p class="eyebrow">방문 지역</p>
         <h2>우리 집도 <em>와주나요?</em></h2>
-        <p class="lead">동 이름이나 역 이름을 검색하면 <br class="d">출장비와 방문 가능 여부를 바로 알려드립니다.</p>
+        <p class="lead">동 이름이나 역 이름을 검색하면 방문 가능 여부를 <br class="d">바로 알려드립니다. 4km 안이면 어디든 같은 금액이에요.</p>
       </div>
     </div>
     <div class="map-shell">
@@ -1136,14 +1119,13 @@ br.m { display: none; }
         </div>
         <div id="areaResult" aria-live="polite"></div>
         <ul class="legend">
-          <li><i style="background:#16A34A"></i><b>2km 안 · 출장비 없음</b><span>원룸 39,000원</span></li>
-          <li><i style="background:#F59E0B"></i><b>2~4km · +10,000원</b><span>원룸 49,000원</span></li>
+          <li><i style="background:#16A34A"></i><b>4km 안 · 방문 가능</b><span>원룸·1.5룸 35,000원</span></li>
           <li><i style="background:#B9B3C0"></i><b>4km 넘는 곳</b><span>추후 가능 예정</span></li>
         </ul>
-        <p class="map-note">수지구청역에서 직선거리로 그린 대략적인 범위예요. 출장비는 예약 한 번에 한 번만 받고, 정확한 금액은 매물 위치를 보고 예약 전에 알려드려요. 검색어는 이 페이지 안에서만 찾고 밖으로 보내지 않아요.</p>
+        <p class="map-note">수지구청역에서 직선거리로 그린 대략적인 범위예요. 출장비는 받지 않아요. 검색어는 이 페이지 안에서만 찾고 밖으로 보내지 않아요.</p>
       </div>
       <div class="map-card">
-        <div id="map" class="map" aria-label="수지구청역 주변 출장 지역 지도"></div>
+        <div id="map" class="map" aria-label="수지구청역 주변 방문 지역 지도"></div>
       </div>
     </div>
   </section>
@@ -1202,7 +1184,7 @@ br.m { display: none; }
           <div class="ncard-body">
             <small>사진</small>
             <h3>사생활은 찍지 않습니다</h3>
-            <p>사람, 가족사진, 우편물, 수납장 안은 찍지 않고 대화는 녹음하지 않습니다. 사진과 주소는 어디에도 올리지 않습니다.</p>
+            <p>얼굴, 차량번호, 개인 서류, 소지품은 찍지 않거나 가리고 대화는 녹음하지 않습니다. 사진과 주소는 의뢰인께만 보냅니다.</p>
           </div>
         </article>
         <article class="ncard">
@@ -1216,10 +1198,19 @@ br.m { display: none; }
           </div>
           <div class="ncard-body">
             <small>결제</small>
-            <h3>방문 전엔 언제든 환불</h3>
-            <p>방문 일정이 확정되면 결제하고, 방문 전에는 언제든 전액 돌려드립니다. 들어가지 못한 방도 전액 환불입니다.</p>
+            <h3>방문 못 하면 전액 환불</h3>
+            <p>일정과 금액이 확정되면 계좌이체로 결제하고, 방문 전에는 언제든 전액 돌려드립니다. 방문하지 못하면 전액 환불합니다.</p>
           </div>
         </article>
+      </div>
+
+      <div class="notice3" role="note" aria-label="방가지 고지">
+        <h3>꼭 알려드려요</h3>
+        <ol>
+          <li>방가지는 현장 확인 결과만 전달합니다. 매물 추천·계약 알선·권리분석은 하지 않습니다.</li>
+          <li>촬영은 거주 중인 세입자의 동의를 받은 범위에서만 하며, 얼굴·차량번호·개인 서류·소지품은 찍지 않거나 가립니다.</li>
+          <li>주소와 동·호수는 의뢰인에게만 전달하고, 홍보물에는 표시하지 않습니다.</li>
+        </ol>
       </div>
 
       <div class="faq-wrap" id="faq">
@@ -1231,11 +1222,19 @@ br.m { display: none; }
           </details>
           <details>
             <summary>정확한 주소를 알려줘야 하나요?</summary>
-            <p>매물 링크나 담당 중개사 연락처면 충분해요. 호수 같은 상세 주소는 방문을 위해 중개사에게 받고, 확인서 말고는 어디에도 남기지 않아요.</p>
+            <p>매물 링크나 담당 중개사 연락처면 충분해요. 호수 같은 상세 주소는 방문을 위해 중개사에게 받고, 확인서에만 적어 의뢰인께 전달해요.</p>
           </details>
           <details>
             <summary>지금 사람이 살고 있는 방도 되나요?</summary>
             <p>네, 대부분 그래요. 중개사를 통해 지금 사는 분께 방문 시간, 사진 찍을 곳, 물을 틀어봐도 되는지 미리 허락받아요. 허락하지 않은 부분은 하지 않고 미확인으로 남겨요.</p>
+          </details>
+          <details>
+            <summary>사람이 사는 집도 사진을 찍나요?</summary>
+            <p>지금 사는 분이 동의한 범위에서만 찍어요. 얼굴, 차량번호, 개인 서류, 소지품은 찍지 않거나 가리고, 싱크대 하부장은 문만 열고 안쪽 모서리만 봐요. 사진은 의뢰인 본인께만 보내고, 홍보에는 따로 동의를 받은 경우에만 써요.</p>
+          </details>
+          <details>
+            <summary>주소나 동·호수가 어디에 공개되나요?</summary>
+            <p>아니요. 주소와 동·호수는 의뢰인에게만 전달하고, 홍보물에는 표시하지 않아요. 현관 앞 호수 사진은 이 집이 맞다는 확인용으로 의뢰인 확인서에만 넣어요.</p>
           </details>
           <details>
             <summary>결과는 언제 받나요?</summary>
@@ -1247,11 +1246,15 @@ br.m { display: none; }
           </details>
           <details>
             <summary>사진은 몇 장 받나요?</summary>
-            <p>원룸은 6장, 투룸은 8장 안팎이에요. 방, 창, 주방, 욕실처럼 허락받은 곳만 찍고 사람과 개인 물건은 빼요. 사진을 아예 못 찍게 되면 방마다 10,000원을 돌려드려요.</p>
+            <p>원룸·투룸 모두 7장이에요. 현관 앞(호수 확인용), 방 전체, 창밖, 주방, 욕실, 싱크대 하부장 안쪽 모서리, 온수 트는 순간을 한 장에 하나씩 찍어요. 허락받지 못한 곳은 빼고, 사진을 아예 못 찍게 되면 방마다 10,000원을 돌려드려요.</p>
           </details>
           <details>
             <summary>여러 방을 비교하고 싶어요</summary>
-            <p>같은 날 2km 안에서 이어서 볼 수 있으면 두 번째 방부터 10,000원씩 빠져요. 원룸 3곳이면 97,000원이에요. 출장비는 예약 한 번에 한 번만 받아요.</p>
+            <p>여러 곳을 한 번에 신청해도 곳마다 같은 금액이에요. 원룸 2곳이면 70,000원이에요. 할인이나 추가 요금은 없어요.</p>
+          </details>
+          <details>
+            <summary>방 3개 이상이나 아파트도 되나요?</summary>
+            <p>넓이에 따라 걸리는 시간이 달라서 카톡으로 따로 견적을 드려요. 매물 링크를 보내주세요.</p>
           </details>
           <details>
             <summary>같이 가 주거나 계약도 대신해 주나요?</summary>
@@ -1266,8 +1269,8 @@ br.m { display: none; }
             <p>계약 여부나 시세, 등기부등본 같은 권리관계는 판단하지 않아요. 계약 전에 등기부등본은 꼭 직접 확인하시고, 계약은 공인중개사와 진행해 주세요.</p>
           </details>
           <details>
-            <summary>월세나 관리비 내용은 정확한가요?</summary>
-            <p>중개사나 집주인이 안내한 내용을 누가 말했는지와 함께 적어요. 자료를 받지 못한 항목은 미확인으로 표시해요. 계약하실 때는 계약서로 꼭 다시 확인해 주세요.</p>
+            <summary>월세나 관리비도 알아봐 주나요?</summary>
+            <p>아니요. 보증금, 월세, 관리비 같은 계약 조건은 확인서에 적지 않아요. 방가지는 현장에서 직접 해보고 본 것만 기록해요. 계약 조건은 중개사 설명과 계약서로 확인해 주세요.</p>
           </details>
           <details>
             <summary>방문이 취소되면 어떻게 되나요?</summary>
@@ -1275,15 +1278,15 @@ br.m { display: none; }
           </details>
           <details>
             <summary>결제는 어떻게 하나요?</summary>
-            <p>방문 일정이 확정되면 대표 명의 계좌로 이체해 주시면 돼요. 입금자명을 신청번호와 이름으로 해주시면 바로 확인돼요. 현금영수증이 필요하시면 말씀해 주세요. 매달 나가는 돈은 없고, 방문할 때마다 한 번씩만 결제해요.</p>
+            <p>카톡으로 상담하고 일정과 금액이 확정되면 대표 명의 계좌로 전액 이체해 주시면 돼요. 입금자명을 신청번호와 이름으로 해주시면 바로 확인돼요. 현금영수증을 발급해 드리고, 사업자이신 경우 지출증빙용으로 발급해 드려요.</p>
           </details>
           <details>
-            <summary>출장 지역 밖도 갈 수 있나요?</summary>
-            <p>수지구청역에서 4km가 넘는 곳은 추후 가능할 예정이에요. 위 출장 지역에서 동 이름을 검색해 보세요.</p>
+            <summary>방문 지역 밖도 갈 수 있나요?</summary>
+            <p>수지구청역에서 4km 안이면 어디든 같은 금액이에요. 4km가 넘는 곳은 추후 가능할 예정이에요. 위 방문 지역에서 동 이름을 검색해 보세요.</p>
           </details>
           <details>
             <summary>개인정보는 어떻게 다루나요?</summary>
-            <p>신청하실 때 받은 연락처와 매물 정보는 방문과 확인서 전달에만 써요. 자세한 내용은 <a href="policy/#privacy">개인정보 처리방침</a>에 있어요.</p>
+            <p>신청하실 때 받은 연락처와 매물 정보는 방문과 확인서 전달에만 쓰고, 다른 곳에 제공하지 않아요. 사진과 확인서는 전달 후 30일 안에 지워요. 자세한 내용은 <a href="policy/#privacy">개인정보 처리방침</a>에 있어요.</p>
           </details>
         </div>
       </div>
@@ -1316,11 +1319,12 @@ br.m { display: none; }
           <div><dt>서비스명</dt><dd>방가지</dd></div>
           <div><dt>대표</dt><dd>김민섭</dd></div>
           <div><dt>사업자등록번호</dt><dd>857-55-00842 <a href="http://www.ftc.go.kr/bizCommPop.do?wrkr_no=8575500842" target="_blank" rel="noopener">사업자정보확인</a></dd></div>
-          <div><dt>통신판매업 신고</dt><dd>제2026-서울동작-0299호</dd></div>
+          <!-- 통신판매업 신고번호: 정부24에서 강남구 변경 신고가 수리되면 새 번호로 다시 넣기 (이전 번호 제2026-서울동작-0299호) -->
           <div><dt>사업장 주소</dt><dd>서울특별시 강남구 역삼로 512, 5층 2460호(대치동, 인테크빌딩)</dd></div>
+          <div><dt>전화</dt><dd><a href="tel:010-2502-1788">010-2502-1788</a></dd></div>
           <div><dt>문의</dt><dd><a href="https://pf.kakao.com/_xfxoCxmX" target="_blank" rel="noopener">카카오톡 채널 방가지</a></dd></div>
         </dl>
-        <p class="foot-note">방가지는 공인중개사 사무소가 아니며, 매물 소개·중개, 조건 협상, 계약 대행, 동행을 하지 않습니다.</p>
+        <p class="foot-note">방가지는 공인중개사 사무소가 아니며, 매물 추천·계약 알선·권리분석은 하지 않습니다. 조건 협상, 계약 대행, 동행도 하지 않습니다. 허락받은 집만 방문합니다.</p>
         <p class="foot-note"><a href="policy/#terms">이용 안내·환불 규정</a> · <a href="policy/#privacy"><b>개인정보 처리방침</b></a></p>
       </div>
       <nav class="foot-links" aria-label="바로가기">
@@ -1328,7 +1332,7 @@ br.m { display: none; }
         <a href="#why">영상통화와 차이</a>
         <a href="#sample">확인서</a>
         <a href="#buy">상품</a>
-        <a href="#area">출장 지역</a>
+        <a href="#area">방문 지역</a>
         <a href="#trust">안심하고 맡기기</a>
         <a href="#faq">자주 묻는 질문</a>
       </nav>
@@ -1342,10 +1346,10 @@ br.m { display: none; }
 
 <div class="mbar">
   <div>
-    <b>원룸 1곳 39,000원</b>
-    <span>방문 전 취소는 전액 환불</span>
+    <b>원룸·1.5룸 35,000원</b>
+    <span>방문하지 못하면 전액 환불</span>
   </div>
-  <a class="pill black" href="#buy">신청하기</a>
+  <a class="pill black" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>
 </div>
 
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
@@ -1364,37 +1368,27 @@ br.m { display: none; }
 
   /* ---------- 상품 고르기 ---------- */
   const PLANS = {
-    one: { name: '원룸 확인', short: '원룸', sub: '원룸, 1.5룸, 원룸형 오피스텔', price: 39000, more: 29000, photos: '6장 안팎' },
-    two: { name: '투룸 확인', short: '투룸', sub: '투룸, 복층', price: 49000, more: 39000, photos: '8장 안팎' }
-  };
-  const NIGHT = 10000;
-  const TRIPS = {
-    near:    { label: '수지구청역 2km 안', fee: 0, meta: '출장비 없음' },
-    mid:     { label: '수지구청역 2~4km', fee: 10000, meta: '출장비 10,000원 포함' },
-    unknown: { label: '잘 모르겠어요', fee: 0, meta: '위치를 보고 최종 금액을 알려드려요', approx: true }
+    one: { name: '원룸·1.5룸', short: '원룸·1.5룸', sub: '원룸, 1.5룸, 오피스텔 원룸형', price: 35000 },
+    two: { name: '투룸', short: '투룸', sub: '투룸, 복층', price: 45000 }
   };
   const won = (n) => n.toLocaleString('ko-KR');
   const $ = (id) => document.getElementById(id);
   const form = $('buyForm');
-  const roomsTotal = (p, n) => p.price + p.more * (n - 1);
+  // 옵션·할인 없이 곳마다 같은 금액
+  const roomsTotal = (p, n) => p.price * n;
 
   const current = () => {
     const p = PLANS[form.elements.plan.value] || PLANS.one;
-    const t = TRIPS[form.elements.trip.value] || TRIPS.near;
     const n = Number(form.elements.cnt.value) || 1;
-    const night = $('night').checked;
-    return { p, t, n, night, total: roomsTotal(p, n) + (night ? NIGHT : 0) + t.fee };
+    return { p, n, total: roomsTotal(p, n) };
   };
   const render = () => {
-    const { p, t, n, night, total } = current();
+    const { p, n, total } = current();
     $('boxName').textContent = p.name;
     $('boxSub').textContent = p.sub;
-    $('photoQty').textContent = p.photos;
-    $('bxNight').classList.toggle('off', !night);
     document.querySelectorAll('[data-cnt-price]').forEach((el) => { el.textContent = won(roomsTotal(p, Number(el.dataset.cntPrice))) + '원'; });
     $('sumPrice').textContent = won(total);
-    $('sumWon').textContent = t.approx ? '원부터' : '원';
-    $('sumMeta').textContent = `${p.short} ${n}곳${night ? ', 밤 골목 확인' : ''}, ${t.meta}`;
+    $('sumMeta').textContent = `${p.short} ${n}곳 · 사진 7장`;
   };
   form.addEventListener('change', render);
   render();
@@ -1417,12 +1411,12 @@ br.m { display: none; }
   const newCode = () => 'B' + Array.from({ length: 3 }, () => '23456789ABCDEFGHJKLMNPQRSTUVWXYZ'[Math.floor(Math.random() * 32)]).join('');
   form.addEventListener('submit', (e) => {
     e.preventDefault();
-    const { p, t, n, night, total } = current();
+    const { p, n, total } = current();
     const code = newCode();
     const text = [
       '[방가지 신청] 신청번호 ' + code,
-      '상품: ' + p.name + ' ' + n + '곳' + (night ? ' + 밤 골목 확인' : '') + ' (' + won(total) + '원' + (t.approx ? '부터' : '') + ')',
-      '방 위치: ' + t.label,
+      '상품: ' + p.name + ' ' + n + '곳 (' + won(total) + '원)',
+      '방 위치 (동 이름): ',
       '매물 링크 또는 담당 중개사 연락처: ',
       '방문 희망 날짜와 시간: ',
       '특히 봐줬으면 하는 것: '
@@ -1430,10 +1424,10 @@ br.m { display: none; }
     const copied = copyText(text);
     if (KAKAO_CHAT_URL) {
       window.open(KAKAO_CHAT_URL, '_blank', 'noopener');
-      $('applyMsg').textContent = (copied ? '신청 내용을 복사했어요. 카톡 채팅창에 붙여넣어 주세요.' : '카톡 채팅창에 아래 내용을 보내주세요.') + ` 신청번호 ${code}`;
+      $('applyMsg').textContent = (copied ? '문의 내용을 복사했어요. 카톡 채팅창에 붙여넣어 주세요.' : '카톡 채팅창에 아래 내용을 보내주세요.') + ` 신청번호 ${code}`;
       $('applyCopy').hidden = copied;
     } else {
-      $('applyMsg').textContent = '카카오톡 채널을 곧 열어요. 신청 내용은 복사해 뒀어요.';
+      $('applyMsg').textContent = '카카오톡 채널을 곧 열어요. 문의 내용은 복사해 뒀어요.';
       $('applyCopy').hidden = false;
     }
     $('applyCopy').textContent = text;
@@ -1441,7 +1435,7 @@ br.m { display: none; }
 
   /* ---------- 출장 지역: 범위와 검색 ---------- */
   const HOME = [37.32254, 127.09475];          // 수지구청역
-  const R1 = 2000, R2 = 4000, R_FAR = 12000;   // 출장비 없음 / +10,000원 / 추후 가능 예정 (미터)
+  const R2 = 4000, R_FAR = 12000;   // 방문 가능 / 추후 가능 예정 (미터)
   const PLACES = [
     ['수지구청역', 37.32254, 127.09475, ['수지구청', '수지구', '수지']], ['풍덕천동', 37.3235, 127.0960, ['풍덕천', '풍덕천1동', '풍덕천2동']],
     ['동천역', 37.33810, 127.10283], ['동천동', 37.3435, 127.0855], ['성복역', 37.31350, 127.08038],
@@ -1461,7 +1455,7 @@ br.m { display: none; }
     const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[0] * t) * Math.cos(b[0] * t) * Math.sin(dLng / 2) ** 2;
     return 2 * R * Math.asin(Math.sqrt(h));
   };
-  const zoneOf = (m) => (m <= R1 ? 'z1' : m <= R2 ? 'z2' : m <= R_FAR ? 'z3' : 'z4');
+  const zoneOf = (m) => (m <= R2 ? 'z1' : m <= R_FAR ? 'z3' : 'z4');
   const km = (m) => (m < 1000 ? Math.round(m / 10) * 10 + 'm' : (m / 1000).toFixed(1) + 'km');
 
   let map = null, pinLayer = null;
@@ -1485,15 +1479,13 @@ br.m { display: none; }
         maxZoom: 18,
         attribution: '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
       }).addTo(map);
-      L.circle(HOME, { radius: R2, color: '#F59E0B', weight: 1.5, opacity: .9, fillColor: '#F59E0B', fillOpacity: 0.07, interactive: false }).addTo(map);
-      L.circle(HOME, { radius: R1, color: '#16A34A', weight: 2, opacity: .95, fillColor: '#22C55E', fillOpacity: 0.12, interactive: false }).addTo(map);
+      L.circle(HOME, { radius: R2, color: '#16A34A', weight: 2, opacity: .95, fillColor: '#22C55E', fillOpacity: 0.1, interactive: false }).addTo(map);
       const ring = (r, angle, cls, text) => {
         const t = Math.PI / 180;
         const ll = [HOME[0] + (r * Math.cos(angle * t)) / 111320, HOME[1] + (r * Math.sin(angle * t)) / (111320 * Math.cos(HOME[0] * t))];
         L.marker(ll, { icon: L.divIcon({ className: '', html: `<span class="ring-label ${cls}">${text}</span>`, iconSize: [0, 0] }), interactive: false, keyboard: false }).addTo(map);
       };
-      ring(R1, 0, 'z1', '2km 안 · 출장비 없음');
-      ring(R2, 0, 'z2', '2~4km · +10,000원');
+      ring(R2, 0, 'z1', '4km 안 · 방문 가능');
       const gajiMini = '<img src="img/gaji-96.png" alt="">';
       L.marker(HOME, { icon: L.divIcon({ className: '', html: `<span class="home-pin"><span class="pulse"></span><span class="mk home">${gajiMini}수지구청역</span></span>`, iconSize: [0, 0] }), interactive: false, keyboard: false, zIndexOffset: 1000 }).addTo(map);
       ['동천역', '성복역', '상현역', '죽전역', '미금역', '단국대학교 죽전캠퍼스', '신봉동'].forEach((n) => {
@@ -1507,22 +1499,20 @@ br.m { display: none; }
     } catch (e) { map = null; }
   }
 
-  const PRICES = { z1: [39000, 49000], z2: [49000, 59000] };
   const showResult = (name, ll) => {
     const m = dist(HOME, ll), z = zoneOf(m);
     let body = '';
-    if (z === 'z1' || z === 'z2') {
-      const p = PRICES[z];
-      body = `<p class="ar-verdict">${z === 'z1' ? '출장비 없음' : '출장비 +10,000원'}</p>
+    if (z === 'z1') {
+      body = `<p class="ar-verdict">방문 가능해요</p>
         <ul class="ar-prices">
-          <li>원룸 1곳<b>${won(p[0])}원</b></li>
-          <li>투룸 1곳<b>${won(p[1])}원</b></li>
+          <li>원룸·1.5룸 1곳<b>${won(PLANS.one.price)}원</b></li>
+          <li>투룸 1곳<b>${won(PLANS.two.price)}원</b></li>
         </ul>
-        <a class="pill black" href="#buy" data-pick="${z === 'z1' ? 'near' : 'mid'}">이 지역으로 신청하기</a>`;
+        <a class="pill black" href="#buy">상품 보기</a>`;
     } else if (z === 'z3') {
       body = `<p class="ar-verdict">추후 가능할 예정이에요</p>
-        <p class="ar-text">지금은 수지구청역에서 4km 안까지만 다녀요. 출장 지역을 넓히면 이 동네도 갈게요. 카톡으로 남겨주시면 가능해질 때 먼저 알려드릴게요.</p>
-        <a class="pill black" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 알림 받기</a>`;
+        <p class="ar-text">지금은 수지구청역에서 4km 안까지만 다녀요. 방문 지역을 넓히면 이 동네도 갈게요. 카톡으로 남겨주시면 가능해질 때 먼저 알려드릴게요.</p>
+        <a class="pill black" href="https://pf.kakao.com/_xfxoCxmX/chat" target="_blank" rel="noopener" data-kakao>카톡으로 문의하기</a>`;
     } else {
       body = `<p class="ar-verdict">아직 서비스 지역이 아니에요</p>
         <p class="ar-text">지금은 수지구청역 주변만 다녀요. 다른 지역은 나중에 차차 넓혀갈게요.</p>`;
@@ -1552,7 +1542,7 @@ br.m { display: none; }
     const local = findLocal(q);
     if (local) { showResult(local.n, local.ll); return; }
     // 검색어는 밖으로 보내지 않아요. 목록에 없으면 동·역 이름으로 다시 찾게 안내해요.
-    $('areaResult').innerHTML = `<div class="ar"><p class="ar-place">목록에 없는 곳이에요</p><p class="ar-text">‘${q.replace(/[<>&"]/g, '')}’ 대신 가까운 동이나 역 이름으로 찾아보세요. 카톡으로 매물 링크를 보내주시면 출장비를 바로 알려드려요.</p><a class="pill black" href="${KAKAO_CHAT_URL}" target="_blank" rel="noopener">카톡으로 물어보기</a></div>`;
+    $('areaResult').innerHTML = `<div class="ar"><p class="ar-place">목록에 없는 곳이에요</p><p class="ar-text">‘${q.replace(/[<>&"]/g, '')}’ 대신 가까운 동이나 역 이름으로 찾아보세요. 카톡으로 매물 링크를 보내주시면 방문 가능한지 바로 알려드려요.</p><a class="pill black" href="${KAKAO_CHAT_URL}" target="_blank" rel="noopener">카톡으로 문의하기</a></div>`;
   });
   document.querySelectorAll('.quick [data-q]').forEach((b) => b.addEventListener('click', () => {
     $('areaQ').value = b.dataset.q;
@@ -1575,6 +1565,19 @@ br.m { display: none; }
 
   /* ---------- 움직임 ---------- */
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 히어로: 배경은 천천히, 캐릭터는 조금 빠르게, 글자는 그 사이 속도로 움직여 층이 나뉘어 보여요
+  const heroCard = document.querySelector('.hero-card');
+  if (!reduce && heroCard) {
+    const layers = [['.hero-img', 0.18], ['.crew3d', -0.1], ['.hero-text', 0.06]].map(([q, k]) => [heroCard.querySelector(q), k]).filter(([el]) => el);
+    let ticking = false;
+    const para = () => {
+      ticking = false;
+      const y = Math.min(window.scrollY, heroCard.offsetHeight);
+      layers.forEach(([el, k]) => el.style.setProperty('--py', (y * k).toFixed(1) + 'px'));
+    };
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(para); } }, { passive: true });
+    para();
+  }
   if (!reduce && 'IntersectionObserver' in window) {
     const io = new IntersectionObserver((ents) => ents.forEach((en) => {
       if (!en.isIntersecting) return;
@@ -1591,11 +1594,6 @@ br.m { display: none; }
     });
   }
 
-  $('areaResult').addEventListener('click', (e) => {
-    const a = e.target.closest('[data-pick]'); if (!a) return;
-    const r = $('trip-' + a.dataset.pick);
-    if (r) { r.checked = true; render(); }
-  });
 })();
 </script>
 </body>

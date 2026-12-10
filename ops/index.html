@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>방가지 운영 도우미</title>
+<script>if(location.hostname==='0308paul.github.io'){location.replace('https://bangaji.pages.dev'+location.pathname.replace(/^\/bangaji/,'')+location.search+location.hash)}</script>
 <meta name="description" content="방가지 운영 도우미">
-<link rel="canonical" href="https://0308paul.github.io/bangaji/ops/">
+<link rel="canonical" href="https://bangaji.pages.dev/ops/">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -118,7 +119,7 @@ textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
 
   <section class="card">
     <h2>1. 손님 신청서 <small>카톡으로 받은 글 그대로</small></h2>
-    <textarea class="inp" id="paste" placeholder="[방가지 신청] 신청번호 B4K7&#10;상품: 원룸 확인 1곳 (39,000원)&#10;..."></textarea>
+    <textarea class="inp" id="paste" placeholder="[방가지 신청] 신청번호 B4K7&#10;상품: 원룸·1.5룸 1곳 (35,000원)&#10;..."></textarea>
     <div class="row">
       <button class="btn" type="button" id="readBtn">읽어서 채우기</button>
       <button class="btn ghost" type="button" id="newBtn">새 신청</button>
@@ -131,15 +132,11 @@ textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
       <label class="f">신청번호<input class="inp" id="code" autocomplete="off"></label>
       <label class="f">손님 이름<input class="inp" id="name" placeholder="카톡 이름" autocomplete="off"></label>
       <label class="f">방 크기
-        <select class="inp" id="plan"><option value="one">원룸 확인</option><option value="two">투룸 확인</option></select>
+        <select class="inp" id="plan"><option value="one">원룸·1.5룸 (35,000원)</option><option value="two">투룸 (45,000원)</option></select>
       </label>
       <label class="f">몇 곳
         <select class="inp" id="cnt"><option>1</option><option>2</option><option>3</option><option>4</option></select>
       </label>
-      <label class="f">출장비
-        <select class="inp" id="trip"><option value="0">2km 안 (없음)</option><option value="10000">2~4km (10,000원)</option></select>
-      </label>
-      <label class="check" style="align-self:end;padding-bottom:10px"><input type="checkbox" id="night"> 밤 골목 확인</label>
       <label class="f full">매물 링크<input class="inp" id="link" autocomplete="off"></label>
       <label class="f">중개사 이름<input class="inp" id="agent" placeholder="예: ○○부동산 실장님" autocomplete="off"></label>
       <label class="f">중개사 연락처<input class="inp" id="agentTel" inputmode="tel" autocomplete="off"></label>
@@ -199,10 +196,11 @@ textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
 (() => {
   const $ = (id) => document.getElementById(id);
   const won = (n) => Number(n || 0).toLocaleString('ko-KR');
-  const PLANS = { one: { name: '원룸 확인', price: 39000, more: 29000, mins: 20 }, two: { name: '투룸 확인', price: 49000, more: 39000, mins: 30 } };
-  const NIGHT = 10000, PHOTO_REFUND = 10000;
+  // 옵션·할인·출장비 없이 곳마다 같은 금액
+  const PLANS = { one: { name: '원룸·1.5룸', price: 35000, mins: 15 }, two: { name: '투룸', price: 45000, mins: 15 } };
+  const PHOTO_REFUND = 10000;
   const STEPS = [['got', '접수'], ['agent', '중개사 연락'], ['perm', '사는 분 허락'], ['fixed', '일정 확정'], ['paid', '입금 확인'], ['visited', '방문'], ['sent', '결과 전달'], ['review', '후기 요청']];
-  const FIELDS = ['code', 'name', 'plan', 'cnt', 'trip', 'link', 'agent', 'agentTel', 'want', 'visit', 'req'];
+  const FIELDS = ['code', 'name', 'plan', 'cnt', 'link', 'agent', 'agentTel', 'want', 'visit', 'req'];
   const KEY = 'bangaji-ops-v1', SKEY = 'bangaji-ops-settings';
 
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) || d; } catch (e) { return d; } };
@@ -210,11 +208,11 @@ textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
   let book = load(KEY, { orders: [] });
   let cur = blank();
 
-  function blank() { return { id: '', code: '', name: '', plan: 'one', cnt: '1', trip: '0', night: false, link: '', agent: '', agentTel: '', want: '', visit: '', req: '', steps: {}, refund: 0, created: Date.now() }; }
+  function blank() { return { id: '', code: '', name: '', plan: 'one', cnt: '1', link: '', agent: '', agentTel: '', want: '', visit: '', req: '', steps: {}, refund: 0, created: Date.now() }; }
   const saveBook = () => localStorage.setItem(KEY, JSON.stringify(book));
-  const roomsTotal = (p, n) => (n > 0 ? p.price + p.more * (n - 1) : 0);
-  const totalOf = (o) => { const p = PLANS[o.plan] || PLANS.one; return roomsTotal(p, Number(o.cnt) || 1) + (o.night ? NIGHT : 0) + (Number(o.trip) || 0); };
-  const planText = (o) => (PLANS[o.plan] || PLANS.one).name + ' ' + (o.cnt || 1) + '곳' + (o.night ? ' + 밤 골목 확인' : '');
+  const roomsTotal = (p, n) => (n > 0 ? p.price * n : 0);
+  const totalOf = (o) => roomsTotal(PLANS[o.plan] || PLANS.one, Number(o.cnt) || 1);
+  const planText = (o) => (PLANS[o.plan] || PLANS.one).name + ' ' + (o.cnt || 1) + '곳';
   const toast = (t) => { const el = $('toast'); el.textContent = t; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 1600); };
   const visitKo = (v) => {
     if (!v) return '(방문 일시)';
@@ -230,10 +228,8 @@ textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
     const o = {};
     const g = (re) => { const m = text.match(re); return m ? m[1].trim() : ''; };
     o.code = g(/신청번호\s*([A-Z0-9]{3,6})/);
-    const prod = text.match(/상품:\s*(원룸|투룸)\s*확인\s*(\d+)\s*곳(\s*\+\s*밤 골목)?/);
-    if (prod) { o.plan = prod[1] === '투룸' ? 'two' : 'one'; o.cnt = prod[2]; o.night = !!prod[3]; }
-    const where = g(/방 위치:\s*([^\n]*)/);
-    if (where) o.trip = /2~4km/.test(where) ? '10000' : '0';
+    const prod = text.match(/상품:\s*(원룸·1\.5룸|원룸|투룸)(?:\s*확인)?\s*(\d+)\s*곳/);
+    if (prod) { o.plan = prod[1] === '투룸' ? 'two' : 'one'; o.cnt = prod[2]; }
     const linkLine = g(/(?:매물 링크[^:\n]*):\s*([^\n]*)/);
     const url = (linkLine.match(/https?:\/\/\S+/) || text.match(/https?:\/\/\S+/) || [''])[0];
     o.link = url || linkLine;
@@ -247,12 +243,10 @@ textarea.inp { min-height: 120px; resize: vertical; line-height: 1.5; }
   /* ---------- 화면 ↔ 데이터 ---------- */
   function toForm() {
     FIELDS.forEach((f) => { $(f).value = cur[f] || ''; });
-    $('night').checked = !!cur.night;
     renderSteps(); render();
   }
   function fromForm() {
     FIELDS.forEach((f) => { cur[f] = $(f).value.trim(); });
-    cur.night = $('night').checked;
   }
   function renderSteps() {
     $('steps').innerHTML = STEPS.map(([k, t]) => `<button type="button" data-step="${k}" aria-pressed="${cur.steps[k] ? 'true' : 'false'}">${t}</button>`).join('');
@@ -272,13 +266,14 @@ ${o.link ? '' : '매물 링크나 담당 중개사 연락처를 보내주시면 
 `안녕하세요${o.agent ? ' ' + o.agent : ''}, 방을 대신 확인해 드리는 방가지(덴시티)입니다.
 ${link} 매물을 보시려는 분이 직접 오기 어려우셔서, 제가 대신 방을 보고 본 내용만 전달하려고 합니다. 가격 협상이나 계약에는 관여하지 않고, 계약은 손님이 중개사님과 직접 하십니다.
 ${o.want ? o.want + ' 쯤' : '편하신 날'} ${p.mins}분 정도 방문이 가능할까요?
-지금 사시는 분께 출입과 사진(방·창·주방·욕실만, 개인 물건 제외) 허락을 받아주시면 감사하겠습니다.` });
+지금 사시는 분께 출입과 사진 7컷(방·창·주방·욕실 등, 개인 물건 제외) 허락을 받아주시면 감사하겠습니다.` });
     list.push({ t: '사는 분께 전할 안내', to: '중개사님 통해', body:
 `[방가지 방문 안내]
 - 이사 오실 분 대신 방 상태만 확인해요. ${p.mins}분 정도 걸려요.
-- 사진은 방, 창, 주방, 욕실만 찍어요. 사람, 가족사진, 우편물, 수납장 안은 찍지 않아요.
-- 물 틀어보기(수압·온수), 창문 열고 닫기, 환풍기 켜보기를 해요. 원하지 않으시는 건 하지 않아요.
-- 대화는 녹음하지 않고, 사진은 이사 오실 분께만 전달해요.
+- 사진은 정해진 7컷만 찍어요: 현관 앞, 방 전체, 창밖, 주방, 욕실, 싱크대 하부장 안쪽 모서리, 온수 트는 순간.
+- 얼굴, 차량번호, 개인 서류, 소지품은 찍지 않거나 가려요. 하부장은 문만 열고 물건은 만지지 않아요.
+- 물 틀어보기(수압·온수), 창문 열고 닫기, 환풍기·후드 켜보기를 해요. 원하지 않으시는 건 하지 않아요.
+- 대화는 녹음하지 않고, 사진은 이사 오실 분께만 전달해요. 주소와 호수는 어디에도 공개하지 않아요.
 - 그만해 달라고 하시면 바로 멈출게요.
 불편하신 점은 카카오톡 채널 '방가지'로 알려주세요.` });
     const big = total >= 100000;
@@ -286,19 +281,23 @@ ${o.want ? o.want + ' 쯤' : '편하신 날'} ${p.mins}분 정도 방문이 가�
 `방문 일정이 확정됐어요.
 - 일시: ${visitKo(o.visit)}
 - 상품: ${planText(o)}
-- 금액: ${won(total)}원${Number(o.trip) ? ' (출장비 10,000원 포함)' : ''}
+- 금액: ${won(total)}원 (전액)
 - 계좌: ${acct}
 - 입금자명: ${payName(o) || '신청번호+이름'}
 입금이 확인되면 방문해요. 방문 전에는 언제든 취소하시면 전액 돌려드려요.
-${big ? '10만 원 이상이라 현금영수증을 발급해 드려요. 받으실 휴대폰 번호를 알려주세요.' : '현금영수증이 필요하시면 휴대폰 번호를 알려주세요.'}` });
+${big ? '10만 원 이상이라 현금영수증을 발급해 드려요. 받으실 휴대폰 번호를 알려주세요.' : '현금영수증을 발급해 드려요. 받으실 휴대폰 번호를 알려주세요.'}
+사업자이시면 사업자등록번호를 알려주세요. 지출증빙용으로 발급해 드려요.` });
     list.push({ t: '입금 확인', to: '손님', body:
 `입금 확인했어요, 감사합니다. ${visitKo(o.visit)}에 다녀올게요.` });
     list.push({ t: '방문 전날 안내', to: '손님', body:
 `내일 ${visitKo(o.visit)}에 방문해요.
 현장에 있는 동안 궁금한 점을 카톡으로 보내주시면 바로 확인해 드려요.${o.req ? `\n말씀하신 '${o.req}'도 꼭 보고 올게요.` : ''}
-방문을 마치고 2시간 안에 확인서와 사진을 보내드릴게요.` });
+현장에 도착하면 도착 인증 사진부터 보내드리고, 방문을 마치고 2시간 안에 확인서와 사진 7장을 보내드릴게요.` });
+    list.push({ t: '도착 알림', to: '손님 (현장에서)', body:
+`방가지예요. 지금 도착했어요! 도착 인증 사진 먼저 보내드려요.
+지금부터 확인을 시작할게요. 궁금한 점은 바로 카톡으로 물어보세요.` });
     list.push({ t: '결과 전달', to: '손님', body:
-`확인서와 사진 보내드려요. 먼저 보실 항목은 확인서 위쪽 '먼저 보세요'에 모아 뒀어요.
+`확인서와 사진 7장 보내드려요. 먼저 보실 항목은 확인서 위쪽 '먼저 보세요'에 모아 뒀어요.
 사진에는 지금 사시는 분의 집이 담겨 있어서, 인터넷에 올리지 말고 집 고르실 때만 봐주세요.
 궁금한 점은 편하게 물어보세요. 계약하실 때는 등기부등본과 계약서를 꼭 확인하시고 중개사님과 진행해 주세요.` });
     list.push({ t: '후기 요청', to: '손님 (2~3일 뒤)', body:
@@ -349,12 +348,12 @@ ${big ? '10만 원 이상이라 현금영수증을 발급해 드려요. 받으�
     $('ledger').innerHTML = `<table class="ledger"><thead><tr><th>방문</th><th>상품·단계</th><th style="text-align:right">금액</th><th></th></tr></thead><tbody>${tr}</tbody><tfoot><tr><td colspan="2">입금 확인된 매출 (환불 뺀 금액)</td><td class="num">${won(sum - ref)}</td><td></td></tr></tfoot></table>`;
   }
   function csv() {
-    const head = ['접수일', '방문일시', '신청번호', '손님', '상품', '곳수', '밤골목', '출장비', '금액', '입금확인', '환불', '순매출', '단계'];
+    const head = ['접수일', '방문일시', '신청번호', '손님', '상품', '곳수', '금액', '입금확인', '환불', '순매출', '단계'];
     const q = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const lines = book.orders.map((o) => {
       const t = totalOf(o), st = [...STEPS].reverse().find(([k]) => o.steps[k]);
       const paid = o.steps.paid ? new Date(o.steps.paid).toLocaleDateString('ko-KR') : '';
-      return [new Date(o.created).toLocaleDateString('ko-KR'), o.visit ? visitKo(o.visit) : '', o.code, o.name, (PLANS[o.plan] || PLANS.one).name, o.cnt, o.night ? 'O' : '', o.trip, t, paid, o.refund || 0, o.steps.paid ? t - (o.refund || 0) : 0, st ? st[1] : ''].map(q).join(',');
+      return [new Date(o.created).toLocaleDateString('ko-KR'), o.visit ? visitKo(o.visit) : '', o.code, o.name, (PLANS[o.plan] || PLANS.one).name, o.cnt, t, paid, o.refund || 0, o.steps.paid ? t - (o.refund || 0) : 0, st ? st[1] : ''].map(q).join(',');
     });
     const blob = new Blob(['﻿' + [head.map(q).join(','), ...lines].join('\r\n')], { type: 'text/csv;charset=utf-8' });
     const a = document.createElement('a');

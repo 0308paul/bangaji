@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>방가지 현장 체크</title>
+<script>if(location.hostname==='0308paul.github.io'){location.replace('https://bangaji.pages.dev'+location.pathname.replace(/^\/bangaji/,'')+location.search+location.hash)}</script>
 <meta name="description" content="방가지 현장 체크리스트">
-<link rel="canonical" href="https://0308paul.github.io/bangaji/check/">
+<link rel="canonical" href="https://bangaji.pages.dev/check/">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -88,6 +89,11 @@ main { padding-block: 14px 60px; display: grid; gap: 14px; }
 .rules { margin: 0; padding: 14px 14px 14px 32px; background: var(--eggplant-soft); border-radius: 14px; display: grid; gap: 6px; font-size: 14px; }
 .rules b { color: var(--eggplant); }
 .bring { font-size: 13.5px; color: var(--ink-2); }
+.cuts { padding: 14px; border: 1.5px solid var(--line); border-radius: 14px; }
+.cuts ol { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 5px; font-size: 14px; }
+.cuts ol b { color: var(--ink); }
+.cuts ol span { color: var(--ink-2); }
+.cuts p { margin: 8px 0 0; font-size: 13px; color: var(--ink-2); }
 
 /* mode tabs */
 .mode { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; background: #E9E4EF; border-radius: 14px; padding: 4px; }
@@ -258,7 +264,6 @@ a.btn { text-decoration: none; }
         <input class="inp" id="useScope" placeholder="예: 물·창문 OK, 에어컨 제외" autocomplete="off">
       </div>
       <label class="check-row" for="told"><input type="checkbox" id="told"> 사진이 의뢰인에게 전달된다고 말씀드렸어요</label>
-      <label class="check-row" for="nightOpt"><input type="checkbox" id="nightOpt"> 밤 골목 확인을 신청받았어요</label>
       <div class="field" id="reqField">
         <span class="lab">고객이 부탁한 것 (최대 3개, 현장 질문도 여기에)</span>
         <input class="inp" id="req0" placeholder="예: 창밖에 바로 건물이 있는지" autocomplete="off" aria-label="부탁받은 것 1">
@@ -267,13 +272,27 @@ a.btn { text-decoration: none; }
       </div>
       <ol class="rules">
         <li><b>사는 분 허락이 먼저.</b> 현장에서 한 번 더 여쭙고, 그만해 달라고 하시면 바로 멈춰요.</li>
-        <li><b>사생활은 찍지 않아요.</b> 사람, 가족사진, 우편물·택배 라벨, 약, 수납장 안, 호수 명판, 도어락 번호는 빼요. 대화는 녹음하지 않아요.</li>
+        <li><b>사생활은 찍지 않아요.</b> 얼굴, 차량번호, 개인 서류, 소지품, 가족사진, 우편물·택배 라벨, 도어락 번호는 찍지 않거나 가려요. 대화는 녹음하지 않아요.</li>
+        <li><b>도착하면 인증 사진부터.</b> 건물 앞에서 한 장 찍어 고객에게 먼저 보내요.</li>
         <li><b>본 대로 적어요.</b> ‘괜찮아 보여요’ 대신 ‘18초’, ‘끊김 없음’처럼.</li>
         <li><b>원인은 짐작하지 않아요.</b> ‘누수 같아요’ 대신 ‘천장 누런 자국 1곳, 사진 5’.</li>
-        <li><b>들은 건 출처를, 모르면 미확인.</b></li>
-        <li><b>판단과 소개는 하지 않아요.</b> 계약 추천, 시세, 다른 방 소개, 가격 흥정은 빼요.</li>
+        <li><b>확인 못 한 건 미확인, 짐작한 건 추정.</b> 짐작이면 메모 앞에 ‘추정’을 붙여요.</li>
+        <li><b>판단과 소개는 하지 않아요.</b> 계약 추천, 순위, 시세, 월세·관리비 같은 계약 조건, 다른 방 소개, 가격 흥정은 빼요.</li>
       </ol>
-      <p class="bring">챙길 것: 충전 80% 이상, 보조배터리, 덧신, 줄자</p>
+      <div class="cuts">
+        <span class="lab">사진 7컷 (이 순서로, 한 컷에 하나)</span>
+        <ol>
+          <li><b>현관 문 앞 복도·호수 명판</b> <span>이 집이 맞다는 증거. 의뢰인 전달본에만 넣고 공개물에서는 가려요</span></li>
+          <li><b>방 전체</b> <span>문에서 창 쪽으로. 크기·채광</span></li>
+          <li><b>창밖</b> <span>층·뷰·소음</span></li>
+          <li><b>주방</b> <span>싱크대·후드. 기름때</span></li>
+          <li><b>욕실</b> <span>실리콘 줄눈·타일. 곰팡이</span></li>
+          <li><b>하부장 안쪽 모서리</b> <span>벌레 자국. 문만 열고 안을 뒤지지 않아요</span></li>
+          <li><b>온수 트는 순간</b> <span>수전·온도계. 온수 확인</span></li>
+        </ol>
+        <p>12장 넘게 채우지 않아요. 사는 분이 허락하지 않은 컷은 빼요.</p>
+      </div>
+      <p class="bring">챙길 것: 충전 80% 이상, 보조배터리, 덧신, 온도계</p>
       <details class="drive-set" id="driveSet">
         <summary>구글 드라이브 저장 설정 <span id="driveState">꺼짐</span></summary>
         <div class="drive-body">
@@ -315,8 +334,8 @@ a.btn { text-decoration: none; }
         <div><dt>방문</dt><dd id="mDate">시작 전</dd></div>
         <div><dt>상품</dt><dd>
           <select class="meta-sel" id="plan" aria-label="상품">
-            <option value="one">원룸 확인</option>
-            <option value="two">투룸 확인</option>
+            <option value="one">원룸·1.5룸</option>
+            <option value="two">투룸</option>
           </select>
         </dd></div>
         <div><dt>현장</dt><dd><span id="mTime">--:--</span><button type="button" class="mini-btn" id="timeBtn">시작</button></dd></div>
@@ -383,63 +402,44 @@ a.btn { text-decoration: none; }
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script>
 (() => {
-  const KEY = 'bangaji-check-v2';
+  const KEY = 'bangaji-check-v3';
   const PLANS = {
-    one: { name: '원룸 확인' },
-    two: { name: '투룸 확인' }
+    one: { name: '원룸·1.5룸' },
+    two: { name: '투룸' }
   };
   const SOURCES = ['중개사', '집주인', '지금 사는 분', '안내문'];
-  // 기본 31가지 (오는 길 5, 눈으로 7, 해보기 8, 재기 3, 안내받은 내용 8) + 부탁받은 것 + 밤 골목(옵션)
+  // 기본 17가지 (건물 3, 방 5, 주방 3, 욕실 4, 설비 2) + 부탁받은 것. 한 항목은 현장에서 20초 안에.
   const SECTIONS = [
     { id: 'walk', name: '오는 길과 건물', items: [
-      { id: 'b-walk', name: '역에서 걸어서', how: '역 출구부터 현관까지 실제로 걸은 시간', kind: 'text', ph: '예: 수지구청역 4번 출구에서 9분' },
-      { id: 'b-hill', name: '오르막', how: '평지나 완만하면 양호, 숨이 찰 만큼 가파르면 주의. 메모에 구간' },
-      { id: 'b-entry', name: '공동현관·CCTV', how: '비밀번호나 카드 출입인지, 현관과 복도 CCTV' },
-      { id: 'b-hall', name: '복도·계단', how: '조명, 청결, 쌓인 짐' },
-      { id: 'b-trash', name: '분리수거·택배', how: '분리수거장 위치와 상태, 택배 두는 곳' }
+      { id: 'b-walk', name: '역에서 걸어서', how: '역 출구에서 스톱워치를 켜고 공동현관에서 멈추기', kind: 'text', ph: '예: 수지구청역 4번 출구에서 9분' },
+      { id: 'b-entry', name: '공동현관·CCTV', how: '비밀번호·카드 출입인지 보고, 현관과 복도 천장에서 CCTV 찾기' },
+      { id: 'b-hall', name: '복도·분리수거', how: '복도 불이 켜지는지, 쌓인 짐, 분리수거장이 넘쳐 있는지 보기 (사진 1)' }
     ]},
-    { id: 'look', name: '눈으로 보기', items: [
-      { id: 'r-layout', name: '구조·통로', how: '침대·책상 놓을 자리, 문 열리는 방향. 매물 사진과 다른 점 메모' },
-      { id: 'w-dir', name: '큰 창 방향', how: '나침반 앱으로 재기', kind: 'text', ph: '예: 남동향' },
-      { id: 'w-light', name: '채광', how: '불을 끄고 밝기 보기. 메모에 시각' },
-      { id: 'r-surface', name: '벽·천장·바닥 흔적', how: '보이는 곳만. 가구 뒤는 미확인으로 메모' },
-      { id: 'r-mold', name: '곰팡이·결로 흔적', how: '창 주변, 욕실 천장, 모서리. 원인은 적지 않기' },
-      { id: 'smell', name: '냄새', how: '하수구, 곰팡이, 담배 냄새' },
-      { id: 'noise', name: '방문 중 들린 소리', how: '창 닫고 1분 듣기. 메모에 요일과 시각' }
+    { id: 'room', name: '방', items: [
+      { id: 'smell', name: '냄새', how: '문을 열자마자 숨 한 번. 하수구·곰팡이·담배 냄새' },
+      { id: 'r-layout', name: '방 구조', how: '문 앞에 서서 방 전체를 보고, 매물 사진과 다른 점 적기 (사진 2)' },
+      { id: 'w-light', name: '창 방향·채광', how: '나침반 앱으로 큰 창 방향을 재고, 불을 끈 채 밝기 보기. 메모에 방향과 시각' },
+      { id: 'noise', name: '창문·소음', how: '창을 열고 닫아 잠기는지, 방충망 구멍 보기. 닫은 채 15초 듣기 (사진 3)' },
+      { id: 'r-mold', name: '벽·천장 곰팡이', how: '창 주변과 천장 모서리를 플래시로 비춰 보기. 원인은 적지 않기' }
     ]},
-    { id: 'use', name: '허락받고 해보기', items: [
-      { id: 'bath-pressure', name: '샤워기 수압', how: '최대로 틀어 물줄기 보기. 허락받으면 싱크대와 같이' },
-      { id: 'bath-hot', name: '온수 나오기까지', how: '온수 쪽으로 틀고 따뜻해질 때까지 초 재기', kind: 'num', unit: '초' },
-      { id: 'bath-drain', name: '세면대·샤워 배수', how: '물을 흘려 고이는지 보기' },
-      { id: 'k-sink', name: '싱크대 물·배수', how: '틀어서 30초 동안 고이는지' },
-      { id: 'bath-toilet', name: '변기 물내림', how: '한 번 내리고 물 차는 소리가 멈추는지' },
-      { id: 'bath-fan', name: '환풍기·후드', how: '켜서 돌아가는지' },
-      { id: 'w-lock', name: '창문·방충망', how: '열고 닫고 잠기는지, 방충망 찢어짐' },
-      { id: 'r-aircon', name: '에어컨·보일러 화면', how: '켜지는지만. 성능은 판단하지 않기' }
+    { id: 'kitchen', name: '주방', items: [
+      { id: 'k-sink', name: '싱크대 물·배수', how: '물을 세게 틀고 20초 동안 고이는지 보기' },
+      { id: 'k-hood', name: '후드·기름때', how: '후드를 켜서 돌아가는지, 손 닿는 겉면의 기름때 보기 (사진 4)' },
+      { id: 'k-cabinet', name: '하부장 벌레 자국', how: '싱크대 아래 문만 열고 안쪽 모서리를 플래시로 보기. 물건은 만지지 않기 (사진 6)' }
     ]},
-    { id: 'measure', name: '재기', items: [
-      { id: 'b-signal', name: '휴대폰 신호', how: '방 안에서 통신사와 신호 칸 수', kind: 'text', ph: '예: SKT 3칸' },
-      { id: 'm1', name: '실측 1', how: '고객이 정한 곳. 짐을 옮기지 않고 잴 수 있는 빈 벽이나 창 폭', kind: 'measure' },
-      { id: 'm2', name: '실측 2', how: '', kind: 'measure' }
+    { id: 'bath', name: '욕실', items: [
+      { id: 'bath-hot', name: '온수 나오기까지', how: '온수 쪽으로 틀고 손이 따뜻해질 때까지 초 재기 (사진 7)', kind: 'num', unit: '초' },
+      { id: 'bath-pressure', name: '샤워기 수압', how: '최대로 틀어 물줄기가 끊기거나 약해지는지 보기' },
+      { id: 'bath-drain', name: '배수·변기', how: '세면대에 물을 흘려 고이는지 보고, 변기를 한 번 내려 물소리가 멈추는지 듣기' },
+      { id: 'bath-mold', name: '실리콘·줄눈·환풍기', how: '실리콘과 타일 줄눈의 검은 자국을 보고, 환풍기를 켜 보기 (사진 5)' }
     ]},
-    { id: 'info', name: '안내받은 내용', items: [
-      { id: 'i-rent', name: '보증금 / 월세', how: '안내받은 그대로', kind: 'src', ph: '예: 500만 / 48만 원' },
-      { id: 'i-fee', name: '관리비', how: '금액과 포함 항목', kind: 'src', ph: '예: 7만 원, 인터넷과 수도 포함' },
-      { id: 'i-util', name: '공과금 정산', how: '전기·가스·수도를 따로 내는지, 집주인이 걷는지', kind: 'src', ph: '예: 전기·가스 따로' },
-      { id: 'i-extra', name: '추가 비용', how: '퇴실 청소비, 정화조 등 따로 내는 돈', kind: 'src', ph: '예: 퇴실 청소비 5만 원' },
-      { id: 'i-option', name: '옵션', how: '계약에 들어가는 가구와 가전', kind: 'src', ph: '예: 침대, 책상, 냉장고, 세탁기' },
-      { id: 'i-move', name: '입주 가능일', how: '', kind: 'src', ph: '예: 1월 10일부터' },
-      { id: 'i-term', name: '최소 계약 기간', how: '', kind: 'src', ph: '예: 1년' },
-      { id: 'i-park', name: '주차', how: '가능 여부와 비용', kind: 'src', ph: '예: 1대 무료' }
+    { id: 'etc', name: '설비', items: [
+      { id: 'r-aircon', name: '에어컨·보일러', how: '리모컨과 보일러 화면이 켜지는지만. 성능은 판단하지 않기' },
+      { id: 'b-signal', name: '휴대폰 신호', how: '방 한가운데서 통신사와 신호 칸 수 보기', kind: 'text', ph: '예: SKT 3칸' }
     ]},
     { id: 'req', name: '부탁받은 것', items: [0, 1, 2].map((n) => (
       { id: 'q' + n, req: n, name: '부탁 ' + (n + 1), how: '고객이 부탁하거나 카톡으로 물어본 것. 본 대로 메모' }
-    ))},
-    { id: 'night', name: '밤 골목', opt: 'night', items: [
-      { id: 'n-light', name: '가로등·밝기', how: '건물 앞과 역까지 길. 어두운 구간 메모' },
-      { id: 'n-noise', name: '밤 소음', how: '술집, 도로, 공사 소리. 메모에 시각' },
-      { id: 'n-road', name: '역까지 밤길', how: '걸은 시간과 인적. 사람 얼굴과 차량 번호는 찍지 않기' }
-    ]}
+    ))}
   ];
   SECTIONS.forEach((s) => s.items.forEach((it) => { it.kind = it.kind || 'check'; it.sec = s; }));
   const ALL = SECTIONS.flatMap((s) => s.items);
@@ -454,7 +454,7 @@ a.btn { text-decoration: none; }
 
   /* ---------- state ---------- */
   const blank = () => ({
-    info: { addr: '', plan: 'one', night: false, req: ['', '', ''], perm: false, who: '', photoScope: '', useScope: '', told: false, start: null, end: null, example: false, hand: '' },
+    info: { addr: '', plan: 'one', req: ['', '', ''], perm: false, who: '', photoScope: '', useScope: '', told: false, start: null, end: null, example: false, hand: '' },
     items: {}, photos: 0, open: 'walk', mode: 'edit'
   });
   let state = blank();
@@ -469,7 +469,7 @@ a.btn { text-decoration: none; }
   const planOf = () => PLANS[state.info.plan] || PLANS.one;
   const secOn = (s) => !s.opt || !!state.info[s.opt];
   const visibleSecs = () => SECTIONS.filter(secOn);
-  const planName = () => planOf().name + (state.info.night ? ' + 밤 골목' : '');
+  const planName = () => planOf().name;
   const permTxt = () => {
     const i = state.info;
     if (!i.perm) return '기록 없음';
@@ -596,7 +596,6 @@ a.btn { text-decoration: none; }
     if ($('useScope').value !== i.useScope) $('useScope').value = i.useScope;
     $('perm').checked = !!i.perm;
     $('told').checked = !!i.told;
-    $('nightOpt').checked = !!i.night;
     $('prepState').textContent = i.perm ? '허락 받음' : '사는 분 허락과 부탁받은 것 확인';
     $('mDate').textContent = i.start ? dateKo(i.start) : '시작 전';
     $('mTime').textContent = !i.start ? '--:--' : (i.end ? `${hm(i.start)}~${hm(i.end)}` : `${hm(i.start)}부터`);
@@ -743,7 +742,6 @@ a.btn { text-decoration: none; }
   $('permWho').addEventListener('input', (e) => { state.info.who = e.target.value; save(); });
   $('perm').addEventListener('change', (e) => { state.info.perm = e.target.checked; save(); syncMeta(); });
   $('told').addEventListener('change', (e) => { state.info.told = e.target.checked; save(); });
-  $('nightOpt').addEventListener('change', (e) => { state.info.night = e.target.checked; save(); syncMeta(); syncRooms(); });
   $('photoScope').addEventListener('input', (e) => { state.info.photoScope = e.target.value; save(); });
   $('useScope').addEventListener('input', (e) => { state.info.useScope = e.target.value; save(); });
   $('plan').addEventListener('change', (e) => { state.info.plan = e.target.value; save(); syncMeta(); syncRooms(); });
@@ -901,40 +899,29 @@ a.btn { text-decoration: none; }
   });
   const fillExample = (start, end, addr, isExample) => {
     state = blank();
-    Object.assign(state.info, { addr, plan: 'one', night: false, req: ['창밖에 바로 건물이 있는지', '냉장고 소음', ''], perm: true, who: '중개사 통해 사는 분께 문자로 허락받음',
+    Object.assign(state.info, { addr, plan: 'one', req: ['창밖에 바로 건물이 있는지', '냉장고 소음', ''], perm: true, who: '중개사 통해 사는 분께 문자로 허락받음',
       photoScope: '방·창·주방·욕실, 옷장 쪽 제외', useScope: '물·창문·환풍기, 에어컨 제외', told: true, start, end, example: isExample,
-      hand: '세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요! 건물 앞 오르막도 한 번 걸어보시면 좋아요.' });
-    state.photos = 6;
+      hand: '세면대 물 빠짐이 좀 느려요. 계약 전에 수리 가능한지 물어보세요!' });
+    state.photos = 7;
     const set = (id, o) => Object.assign(S(id), o);
-    ['b-hall', 'smell', 'k-sink', 'bath-toilet'].forEach((id) => set(id, { st: '양호' }));
+    ['smell', 'b-entry'].forEach((id) => set(id, { st: '양호' }));
     set('b-walk', { val: '수지구청역 4번 출구에서 9분' });
-    set('b-hill', { st: '주의', note: '건물 앞 50m가 가파른 오르막' });
     set('b-entry', { st: '양호', note: '비밀번호 출입, 1층에 CCTV' });
-    set('b-trash', { st: '양호', note: '1층 뒤편' });
-    set('r-layout', { st: '양호', note: '매물 사진과 같은 구조. 사진 1' });
-    set('w-dir', { val: '남동향' });
-    set('w-light', { st: '양호', note: '오후 2시, 불을 꺼도 밝아요. 사진 2' });
-    set('r-surface', { st: '양호', note: '보이는 곳은 깨끗해요. 옷장 뒤는 보지 못했어요' });
-    set('r-mold', { st: '양호', note: '창 주변, 욕실 천장 깨끗해요. 사진 3' });
-    set('noise', { st: '양호', note: '토요일 오후 2시, 차 소리가 작게 들려요' });
+    set('b-hall', { st: '양호', note: '복도 불 켜짐, 분리수거장은 1층 뒤편. 사진 1' });
+    set('r-layout', { st: '양호', note: '매물 사진과 같은 구조. 사진 2' });
+    set('w-light', { st: '양호', note: '남동향, 오후 2시에 불을 꺼도 밝아요' });
+    set('noise', { st: '양호', note: '창 2개 모두 잠겨요. 토요일 오후 2시, 차 소리가 작게 들려요. 사진 3' });
+    set('r-mold', { st: '양호', note: '창 주변, 천장 모서리 깨끗해요' });
+    set('k-sink', { st: '양호', note: '20초 동안 고이지 않아요' });
+    set('k-hood', { st: '양호', note: '후드 돌아가요. 겉면 기름때 없어요. 사진 4' });
+    set('k-cabinet', { st: '양호', note: '안쪽 모서리에 벌레 자국 없어요. 사진 6' });
+    set('bath-hot', { st: '양호', val: '18', note: '사진 7' });
     set('bath-pressure', { st: '양호', note: '최대로 틀어도 끊기지 않아요' });
-    set('bath-hot', { st: '양호', val: '18' });
-    set('bath-drain', { st: '주의', note: '세면대 물이 천천히 빠져요. 사진 4' });
-    set('bath-fan', { st: '양호', note: '환풍기, 후드 모두 돌아가요' });
-    set('w-lock', { st: '양호', note: '창 2개 모두 잠겨요. 사진 5' });
+    set('bath-drain', { st: '주의', note: '세면대 물이 천천히 빠져요. 변기는 물소리가 바로 멈춰요' });
+    set('bath-mold', { st: '양호', note: '줄눈 깨끗해요, 환풍기 돌아가요. 사진 5' });
     set('r-aircon', { st: '미확인', note: '사는 분이 원하지 않아 켜지 않았어요' });
     set('b-signal', { val: 'SKT 3칸' });
-    set('m1', { where: '침대 놓을 벽', val: '230' });
-    set('m2', { where: '큰 창 폭', val: '180' });
-    set('i-rent', { val: '500만 / 48만 원', src: '중개사' });
-    set('i-fee', { val: '7만 원', src: '중개사', note: '인터넷과 수도 포함' });
-    set('i-util', { val: '전기·가스 따로', src: '중개사' });
-    set('i-extra', { val: '퇴실 청소비 5만 원', src: '집주인' });
-    set('i-option', { val: '침대, 책상, 냉장고, 세탁기', src: '중개사' });
-    set('i-move', { st: '미확인' });
-    set('i-term', { val: '1년', src: '중개사' });
-    set('i-park', { val: '불가', src: '중개사' });
-    set('q0', { st: '양호', note: '앞 건물과 6m쯤 떨어져 있어요. 사진 6' });
+    set('q0', { st: '양호', note: '앞 건물과 6m쯤 떨어져 있어요. 사진 3' });
     set('q1', { st: '양호', note: '문을 닫으면 거의 안 들려요' });
     set('q2', { st: '해당 없음' });
     state.open = '';
@@ -942,7 +929,7 @@ a.btn { text-decoration: none; }
   };
   $('exampleBtn').addEventListener('click', () => {
     const now = Date.now();
-    fillExample(now - 29 * 60000, now, '예시) 풍덕천동 ○○빌 302호', true);
+    fillExample(now - 16 * 60000, now, '예시) 풍덕천동 ○○빌 ○○○호', true);
     $('prep').open = false;
     save(); syncAll();
     $('board').scrollIntoView({ block: 'start' });
@@ -950,7 +937,7 @@ a.btn { text-decoration: none; }
 
   // 사이트 '확인서 샘플' 사진을 만들 때만 쓰는 화면 (주소 끝에 ?sample)
   if (new URLSearchParams(location.search).has('sample')) {
-    fillExample(new Date(2026, 11, 12, 14, 2).getTime(), new Date(2026, 11, 12, 14, 24).getTime(), '풍덕천동 ○○빌 302호', false);
+    fillExample(new Date(2026, 11, 12, 14, 2).getTime(), new Date(2026, 11, 12, 14, 17).getTime(), '풍덕천동 ○○빌 (호수는 의뢰인께만)', false);
     document.body.classList.add('shot');
     syncAll();
     return;
